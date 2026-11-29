@@ -5,6 +5,7 @@ import 'package:bicount/features/recurring_fundings/domain/entities/recurring_pl
 import 'package:bicount/features/recurring_fundings/domain/entities/update_recurring_transfert_request_entity.dart';
 import 'package:bicount/features/recurring_fundings/domain/repositories/recurring_transfert_repository.dart';
 import 'package:bicount/features/salary/domain/entities/salary_occurrence_entity.dart';
+import 'package:flutter/foundation.dart';
 
 class RecurringTransfertRepositoryImpl implements RecurringTransfertRepository {
   RecurringTransfertRepositoryImpl({required this.localDataSource});
@@ -77,7 +78,15 @@ class RecurringTransfertRepositoryImpl implements RecurringTransfertRepository {
         walletId: walletId,
         switchToAutomatic: switchToAutomatic,
       );
-    } catch (_) {
+    } catch (error, stackTrace) {
+      if (kDebugMode) {
+        final detail = error is Failure ? error.message : error.toString();
+        final diagnostic =
+            'Salary confirmation failed (${error.runtimeType}): $detail';
+        debugPrint(diagnostic);
+        debugPrintStack(stackTrace: stackTrace);
+        throw MessageFailure(message: diagnostic);
+      }
       throw MessageFailure(
         message: switchToAutomatic
             ? 'Unable to update this recurring salary right now.'

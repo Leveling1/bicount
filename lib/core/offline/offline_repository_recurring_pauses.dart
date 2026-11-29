@@ -5,7 +5,7 @@ extension OfflineRecurringPauses on Repository {
     TransactionModel transaction, {
     required String planId,
     required DateTime expectedDate,
-  }) => _upsert(
+  }) => _upsert<TransactionModel>(
     transaction,
     isCreation: true,
     validate: (tx, uid) async {
