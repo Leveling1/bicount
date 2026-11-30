@@ -76,6 +76,7 @@ class _RecurringPlanFormState extends State<RecurringPlanForm> {
           WalletCornerTheme(
             child: WalletPicker(
               label: _income ? context.l10n.walletTo : context.l10n.walletFrom,
+              useSharedMenu: true,
               value:
                   _walletId ??
                   (_income

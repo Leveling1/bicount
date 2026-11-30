@@ -128,6 +128,7 @@ class _DebtDetailSheetState extends State<DebtDetailSheet> {
                 label: widget.summary.isReceivable
                     ? context.l10n.walletTo
                     : context.l10n.walletFrom,
+                useSharedMenu: true,
                 value: _walletId,
                 onChanged: (id) => setState(() => _walletId = id),
               ),

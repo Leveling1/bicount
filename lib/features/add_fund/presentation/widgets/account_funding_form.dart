@@ -121,6 +121,7 @@ class _AccountFundingFormState extends State<AccountFundingForm> {
                   WalletCornerTheme(
                     child: WalletPicker(
                       label: context.l10n.walletTo,
+                      useSharedMenu: true,
                       value: _walletId ?? widget.initialFunding?.walletId,
                       onChanged: (id) => setState(() => _walletId = id),
                     ),

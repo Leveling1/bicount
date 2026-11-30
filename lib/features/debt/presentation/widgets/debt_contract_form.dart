@@ -138,6 +138,7 @@ class _DebtContractFormState extends State<DebtContractForm> {
               label: widget.isLender
                   ? context.l10n.walletFrom
                   : context.l10n.walletTo,
+              useSharedMenu: true,
               value:
                   _walletId ??
                   (widget.isLender
