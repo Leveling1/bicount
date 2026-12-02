@@ -2,6 +2,7 @@ import 'package:bicount/core/animations/bicount_pressable.dart';
 import 'package:bicount/core/localization/l10n_extensions.dart';
 import 'package:bicount/core/themes/app_dimens.dart';
 import 'package:bicount/core/widgets/custom_bottom_sheet.dart';
+import 'package:bicount/core/widgets/custom_button.dart';
 import 'package:bicount/features/wallet/data/models/wallet_model.dart';
 import 'package:bicount/features/wallet/presentation/bloc/wallet_bloc.dart';
 import 'package:bicount/features/wallet/presentation/widgets/wallet_editor.dart';
@@ -50,41 +51,49 @@ class _WalletScreenState extends State<WalletScreen> {
               final active = state.wallets
                   .where((wallet) => wallet.archivedAt == null)
                   .toList();
-              if (active.length < 2) return const SizedBox.shrink();
-              return BicountPressable.button(
-                builder: (statesController) => IconButton(
-                  statesController: statesController,
-                  tooltip: l10n.walletTransfer,
-                  icon: const Icon(Icons.swap_horiz, size: AppSizes.dp20),
-                  onPressed: () => showCustomBottomSheet<void>(
-                    context: context,
-                    minHeight: 0.95,
-                    child: WalletTransferForm(
-                      wallets: active,
-                      repository: context.read<WalletBloc>().repository,
+              final hasMultiple = active.length >= 2;
+              return Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (hasMultiple)
+                    CustomIconButton(
+                      icon: Icons.swap_horiz,
+                      onPressed: () => showCustomBottomSheet<void>(
+                        context: context,
+                        minHeight: 0.95,
+                        child: WalletTransferForm(
+                          wallets: active,
+                          repository: context.read<WalletBloc>().repository,
+                        ),
+                      ),
                     ),
-                  ),
-                ),
+                  if (hasMultiple)
+                    CustomIconButton(
+                      icon: Icons.add,
+                      onPressed: () => _showEditor(),
+                    )
+                  else
+                    BicountPressable.button(
+                      builder: (statesController) => FilledButton(
+                        statesController: statesController,
+                        style: FilledButton.styleFrom(
+                          backgroundColor: theme.colorScheme.onSurface,
+                          foregroundColor: theme.colorScheme.surface,
+                          minimumSize: const Size(0, AppSizes.dp36),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: AppDimens.paddingSmallMedium,
+                          ),
+                          textStyle: theme.textTheme.labelMedium,
+                        ),
+                        onPressed: () => _showEditor(),
+                        child: Text(l10n.walletNew),
+                      ),
+                    ),
+                ],
               );
             },
           ),
-          BicountPressable.button(
-            builder: (statesController) => FilledButton(
-              statesController: statesController,
-              style: FilledButton.styleFrom(
-                backgroundColor: theme.colorScheme.onSurface,
-                foregroundColor: theme.colorScheme.surface,
-                minimumSize: const Size(0, AppSizes.dp36),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppDimens.paddingSmallMedium,
-                ),
-                textStyle: theme.textTheme.labelMedium,
-              ),
-              onPressed: _showEditor,
-              child: Text(l10n.walletNew),
-            ),
-          ),
-          const SizedBox(width: AppDimens.spacingLarge),
+          const SizedBox(width: AppDimens.paddingMedium),
         ],
       ),
       body: BlocBuilder<WalletBloc, WalletState>(
