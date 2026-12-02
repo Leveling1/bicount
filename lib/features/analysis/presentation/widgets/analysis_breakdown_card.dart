@@ -1,6 +1,7 @@
 import 'package:bicount/core/animations/bicount_pressable.dart';
 import 'package:bicount/core/localization/l10n_extensions.dart';
 import 'package:bicount/core/themes/app_dimens.dart';
+import 'package:bicount/core/widgets/custom_button.dart';
 import 'package:bicount/core/widgets/details_card.dart';
 import 'package:bicount/core/widgets/half_donut_chart.dart';
 import 'package:bicount/features/analysis/domain/entities/analysis_chart.dart';
@@ -60,11 +61,9 @@ class AnalysisBreakdownCard extends StatelessWidget {
             top: 0,
             right: 0,
             child: BicountPressable.button(
-              builder: (statesController) => IconButton(
-                statesController: statesController,
-                tooltip: context.l10n.analysisContactCategories,
+              builder: (statesController) => CustomIconButton(
                 onPressed: () => showAnalysisContactCategories(context, chart),
-                icon: const Icon(Icons.add),
+                icon: Icons.add,
               ),
             ),
           ),

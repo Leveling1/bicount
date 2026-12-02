@@ -1,12 +1,12 @@
 import 'package:bicount/core/animations/bicount_pressable.dart';
 import 'package:bicount/core/localization/l10n_extensions.dart';
+import 'package:bicount/core/themes/app_colors.dart';
 import 'package:bicount/core/themes/app_dimens.dart';
 import 'package:bicount/core/utils/date_format_utils.dart';
+import 'package:bicount/core/utils/formated_text.dart';
 import 'package:bicount/core/utils/number_format_utils.dart';
 import 'package:bicount/features/recurring_fundings/domain/entities/recurring_plan_scope.dart';
 import 'package:bicount/features/recurring_fundings/domain/entities/recurring_plan_summary_entity.dart';
-import 'package:bicount/features/salary/presentation/widgets/salary_status_badge.dart';
-import 'package:bicount/features/subscription/presentation/widgets/meta_pill.dart';
 import 'package:flutter/material.dart';
 
 class RecurringPlanCard extends StatelessWidget {
@@ -23,78 +23,95 @@ class RecurringPlanCard extends StatelessWidget {
   final String referenceCurrencyCode;
   final VoidCallback onTap;
 
+  bool get _isCharge => scope == RecurringPlanScope.charge;
+
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: AppDimens.spacingMedium),
-      child: BicountPressable(
-        color: Theme.of(context).cardColor,
-        onTap: onTap,
-        customBorder: RoundedSuperellipseBorder(
-          borderRadius: BorderRadius.circular(AppDimens.borderRadiusLarge),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(AppDimens.paddingMedium),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
+    final theme = Theme.of(context);
+    final l10n = context.l10n;
+    final sign = _isCharge ? '-' : '+';
+    final color = _isCharge
+        ? AppColors.negativeColorDark
+        : AppColors.primaryColorDark;
+    final icon = summary.isPaused
+        ? Icons.pause
+        : _isCharge
+        ? Icons.arrow_upward
+        : Icons.arrow_downward;
+    final nextDate = summary.nextExpectedDate;
+    final subtitle = [
+      context.frequencyLabel(summary.recurringTransfert.frequency),
+      if (nextDate != null) formatDateWithoutYear(nextDate),
+    ].join(' · ');
+    final status = summary.isPaused
+        ? l10n.recurringPlanPaused
+        : summary.isActive
+        ? l10n.statusActive
+        : l10n.statusInactive;
+    final amount = NumberFormatUtils.formatCurrency(
+      summary.recurringTransfert.amount,
+      currencyCode: summary.recurringTransfert.currency,
+    );
+
+    return BicountPressable(
+      hoverColor: theme.colorScheme.surfaceContainer,
+      customBorder: RoundedSuperellipseBorder(
+        borderRadius: BorderRadius.circular(AppDimens.borderRadiusLarge),
+      ),
+      onTap: onTap,
+      child: Padding(
+        padding: AppDimens.paddingSmallCard,
+        child: Row(
+          children: [
+            CircleAvatar(
+              backgroundColor: theme.cardColor,
+              radius: AppDimens.transactionAvatarRadius,
+              child: SizedBox(
+                width: AppSizes.dp30,
+                height: AppSizes.dp30,
+                child: Icon(icon, color: theme.textTheme.bodyLarge?.color),
+              ),
+            ),
+            AppDimens.spacerWidthMediumSmall,
+            Expanded(
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
-                    child: Text(
-                      summary.recurringTransfert.title,
-                      maxLines: AppDimens.maxLinesShort,
-                      overflow: TextOverflow.ellipsis,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                  ),
-                  const SizedBox(width: AppDimens.spacingSmall),
-                  SalaryStatusBadge(
-                    label: summary.isPaused
-                        ? context.l10n.recurringPlanPaused
-                        : summary.isActive
-                        ? context.l10n.statusActive
-                        : context.l10n.statusInactive,
-                    color: summary.isActive
-                        ? Theme.of(context).primaryColor
-                        : Theme.of(context).hintColor,
-                  ),
-                ],
-              ),
-              const SizedBox(height: AppDimens.spacingExtraSmall),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  if (summary.nextExpectedDate != null) ...[
-                    MetaPill(
-                      icon: Icons.event_outlined,
-                      label: context.l10n.salaryNextPaydayTitle,
-                      value: summary.nextExpectedDate == null
-                          ? '-'
-                          : formatDateWithoutYear(summary.nextExpectedDate!),
-                    ),
-                  ],
                   Text(
-                    context.frequencyLabel(
-                      summary.recurringTransfert.frequency,
+                    FormatedText().capitalizeFirstLetter(
+                      summary.recurringTransfert.title,
                     ),
-                    style: Theme.of(context).textTheme.bodySmall,
+                    maxLines: AppDimens.maxLinesShort,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                  Text(
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: Colors.grey.shade500,
+                      fontSize: AppSizes.dp13,
+                    ),
                   ),
                 ],
               ),
-              const SizedBox(height: AppDimens.spacingSmall),
-              Text(
-                NumberFormatUtils.formatCurrency(
-                  summary.recurringTransfert.amount,
-                  currencyCode: summary.recurringTransfert.currency,
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text(
+                  '$sign $amount',
+                  style: TextStyle(
+                    color: color,
+                    fontWeight: FontWeight.bold,
+                    fontSize: AppSizes.dp16,
+                  ),
                 ),
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
-              ),
-            ],
-          ),
+                Text(status, style: theme.textTheme.bodyMedium),
+              ],
+            ),
+          ],
         ),
       ),
     );

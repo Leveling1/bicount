@@ -2,7 +2,6 @@ import 'package:bicount/core/animations/bicount_pressable.dart';
 import 'package:bicount/core/widgets/app_popup_menu_item.dart';
 import 'package:bicount/core/localization/l10n_extensions.dart';
 import 'package:bicount/core/widgets/custom_app_bar.dart';
-import 'package:bicount/core/widgets/custom_tool_tip.dart';
 import 'package:bicount/features/currency/presentation/bloc/currency_cubit.dart';
 import 'package:bicount/features/main/presentation/bloc/main_bloc.dart';
 import 'package:bicount/features/recurring_fundings/domain/entities/recurring_plan_pause_action.dart';
@@ -10,6 +9,7 @@ import 'package:bicount/features/recurring_fundings/domain/entities/recurring_pl
 import 'package:bicount/features/recurring_fundings/domain/entities/recurring_plan_summary_entity.dart';
 import 'package:bicount/features/recurring_fundings/domain/services/recurring_plan_collection_builder.dart';
 import 'package:bicount/features/recurring_fundings/presentation/widgets/recurring_plan_detail_sheet.dart';
+import 'package:bicount/features/recurring_fundings/presentation/widgets/recurring_plan_app_bar_actions.dart';
 import 'package:bicount/features/recurring_fundings/presentation/widgets/recurring_plan_pause_sheet.dart';
 import 'package:bicount/features/recurring_fundings/presentation/widgets/recurring_plan_screen_content.dart';
 import 'package:flutter/material.dart';
@@ -95,35 +95,32 @@ class RecurringPlanScreen extends StatelessWidget {
     final paused = plans.where((plan) => plan.canResume).toList();
     return [
       if (active.isNotEmpty || paused.isNotEmpty)
-        BicountPressable.control(
-          child: PopupMenuButton<RecurringPlanPauseAction>(
-            tooltip: context.l10n.recurringPlansManagePauses,
-            icon: const Icon(Icons.checklist_rounded),
-            onSelected: (action) => showRecurringPlanPauseSheet(
-              context,
-              action: action,
-              plans: action == RecurringPlanPauseAction.pause ? active : paused,
-              bulk: true,
-            ),
-            itemBuilder: (context) => [
-              if (active.isNotEmpty)
-                AppPopupMenuItem(
-                  value: RecurringPlanPauseAction.pause,
-                  child: Text(context.l10n.recurringPlansPauseCta),
-                ),
-              if (paused.isNotEmpty)
-                AppPopupMenuItem(
-                  value: RecurringPlanPauseAction.resume,
-                  child: Text(context.l10n.recurringPlansResumeCta),
-                ),
-            ],
+        RecurringPlanMenuButton<RecurringPlanPauseAction>(
+          icon: Icons.checklist_rounded,
+          tooltip: context.l10n.recurringPlansManagePauses,
+          onSelected: (action) => showRecurringPlanPauseSheet(
+            context,
+            action: action,
+            plans: action == RecurringPlanPauseAction.pause ? active : paused,
+            bulk: true,
           ),
+          itemBuilder: (context) => [
+            if (active.isNotEmpty)
+              AppPopupMenuItem(
+                value: RecurringPlanPauseAction.pause,
+                child: Text(context.l10n.recurringPlansPauseCta),
+              ),
+            if (paused.isNotEmpty)
+              AppPopupMenuItem(
+                value: RecurringPlanPauseAction.resume,
+                child: Text(context.l10n.recurringPlansResumeCta),
+              ),
+          ],
         ),
-      CustomToolTip(
+      RecurringPlanInfoButton(
         text: scope == RecurringPlanScope.charge
             ? context.l10n.recurringChargesIntro
             : context.l10n.recurringIncomesIntro,
-        child: Icon(Icons.info_outlined),
       ),
     ];
   }

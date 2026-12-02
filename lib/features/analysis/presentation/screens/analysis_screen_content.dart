@@ -7,34 +7,6 @@ class _AnalysisScreenContent extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomScrollView(
       slivers: [
-        // ── Header (title + description) — scrolls away ──
-        /*SliverPadding(
-          padding: const EdgeInsets.fromLTRB(
-            AppDimens.paddingMedium,
-            AppDimens.paddingLarge,
-            AppDimens.paddingMedium,
-            AppDimens.marginLarge,
-          ),
-          sliver: SliverToBoxAdapter(
-            child: BicountReveal(
-              delay: const Duration(milliseconds: 30),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    context.l10n.analysisOverview,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: AppDimens.marginSmall),
-                  Text(
-                    context.l10n.analysisOverviewDescription,
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),*/
         SliverToBoxAdapter(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
