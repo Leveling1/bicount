@@ -815,6 +815,18 @@
   "debtDeleteConfirmTitle": "Supprimer cette dette ?",
   "debtDeleteConfirmDescription": "Cette action supprime le contrat de dette, la transaction initiale liée et tous les remboursements déjà enregistrés pour cette dette.",
   "debtDeleteConfirmCta": "Supprimer la dette",
+  "transactionDebtToRepayTo": "À rembourser à {name}",
+  "@transactionDebtToRepayTo": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "transactionDebtToReceiveFrom": "À recevoir de {name}",
+  "@transactionDebtToReceiveFrom": {
+    "placeholders": {
+      "name": {}
+    }
+  },
   "recurringTypeSalary": "Salaire",
   "recurringTypeOtherIncome": "Autre revenu récurrent",
   "recurringTypeLabel": "Catégorie",

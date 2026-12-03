@@ -1,5 +1,7 @@
 import 'package:bicount/core/animations/bicount_pressable.dart';
+import 'package:bicount/core/constants/transaction_types.dart';
 import 'package:bicount/core/localization/l10n_extensions.dart';
+import 'package:bicount/core/services/transaction_debt_counterparty_service.dart';
 import 'package:bicount/core/services/transaction_direction_service.dart';
 import 'package:bicount/core/themes/app_colors.dart';
 import 'package:bicount/core/utils/number_format_utils.dart';
@@ -40,6 +42,32 @@ class TransactionCard extends StatelessWidget {
     );
   }
 
+  /// The time of the transaction, or for a debt, who the money is owed to or
+  /// by. Falls back to the time when the counterparty cannot be named.
+  String _resolveSubtitle(BuildContext context) {
+    final time = TimeOfDay.fromDateTime(transaction.date).format(context);
+    if (!TransactionTypes.isDebtType(transaction.type)) {
+      return time;
+    }
+    final mainState = context.watch<MainBloc>().state;
+    if (mainState is! MainLoaded) {
+      return time;
+    }
+    final counterparty = const TransactionDebtCounterpartyService().resolve(
+      transaction: transaction,
+      currentUserId: Supabase.instance.client.auth.currentUser!.id,
+      friends: mainState.startData.friends,
+      debts: mainState.startData.debts,
+    );
+    if (counterparty == null) {
+      return time;
+    }
+    final l10n = context.l10n;
+    return counterparty.role == DebtCounterpartyRole.lender
+        ? l10n.transactionDebtToRepayTo(counterparty.name)
+        : l10n.transactionDebtToReceiveFrom(counterparty.name);
+  }
+
   @override
   Widget build(BuildContext context) {
     final sign = (walletTransferDirection ?? _resolveDirection(context)).symbol;
@@ -56,7 +84,7 @@ class TransactionCard extends StatelessWidget {
         ? Icons.arrow_upward
         : Icons.more_horiz;
 
-    String time = TimeOfDay.fromDateTime(transaction.date).format(context);
+    final subtitle = _resolveSubtitle(context);
     final amount = NumberFormatUtils.formatCurrency(
       transaction.amount,
       currencyCode: transaction.currency,
@@ -99,7 +127,9 @@ class TransactionCard extends StatelessWidget {
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                   Text(
-                    time,
+                    subtitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: Colors.grey.shade500,
                       fontSize: AppSizes.dp13,

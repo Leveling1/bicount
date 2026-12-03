@@ -2071,6 +2071,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get debtDeleteConfirmCta => 'Supprimer la dette';
 
   @override
+  String transactionDebtToRepayTo(Object name) {
+    return 'À rembourser à $name';
+  }
+
+  @override
+  String transactionDebtToReceiveFrom(Object name) {
+    return 'À recevoir de $name';
+  }
+
+  @override
   String get recurringTypeSalary => 'Salaire';
 
   @override

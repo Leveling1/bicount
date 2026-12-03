@@ -4067,6 +4067,18 @@ abstract class AppLocalizations {
   /// **'Delete debt'**
   String get debtDeleteConfirmCta;
 
+  /// No description provided for @transactionDebtToRepayTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To repay {name}'**
+  String transactionDebtToRepayTo(Object name);
+
+  /// No description provided for @transactionDebtToReceiveFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'To receive from {name}'**
+  String transactionDebtToReceiveFrom(Object name);
+
   /// No description provided for @recurringTypeSalary.
   ///
   /// In en, this message translates to:
