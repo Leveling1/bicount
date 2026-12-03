@@ -5,6 +5,7 @@ import 'package:bicount/core/widgets/custom_bottom_sheet.dart';
 import 'package:bicount/core/widgets/custom_button.dart';
 import 'package:bicount/features/wallet/data/models/wallet_model.dart';
 import 'package:bicount/features/wallet/presentation/bloc/wallet_bloc.dart';
+import 'package:bicount/features/wallet/presentation/widgets/wallet_delete_menu.dart';
 import 'package:bicount/features/wallet/presentation/widgets/wallet_editor.dart';
 import 'package:bicount/features/wallet/presentation/widgets/wallet_overview_card.dart';
 import 'package:bicount/features/wallet/presentation/widgets/wallet_transfer_form.dart';
@@ -58,6 +59,7 @@ class _WalletScreenState extends State<WalletScreen> {
                   if (hasMultiple)
                     CustomIconButton(
                       icon: Icons.swap_horiz,
+                      tooltip: l10n.walletTransfer,
                       onPressed: () => showCustomBottomSheet<void>(
                         context: context,
                         minHeight: 0.95,
@@ -70,6 +72,7 @@ class _WalletScreenState extends State<WalletScreen> {
                   if (hasMultiple)
                     CustomIconButton(
                       icon: Icons.add,
+                      tooltip: l10n.walletNew,
                       onPressed: () => _showEditor(),
                     )
                   else
@@ -124,6 +127,13 @@ class _WalletScreenState extends State<WalletScreen> {
                         ? null
                         : () => _showEditor(wallet),
                     onTransactions: () => widget.onOpenTransactions(wallet.id),
+                    onDelete: wallet.isDefault
+                        ? null
+                        : () => confirmWalletDelete(
+                            context,
+                            context.read<WalletBloc>().repository,
+                            wallet,
+                          ),
                   ),
                 ),
             ],

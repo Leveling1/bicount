@@ -2209,6 +2209,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get walletError => 'Could not save the wallet change.';
 
   @override
+  String get walletDelete => 'Delete wallet';
+
+  @override
+  String get walletDeleteTitle => 'Delete this wallet?';
+
+  @override
+  String get walletDeleteMessage => 'Every transaction you created in this wallet will be permanently deleted. Transactions created by someone else move back to your Principal wallet. This cannot be undone.';
+
+  @override
+  String get walletDeleteError => 'Could not delete the wallet.';
+
+  @override
   String get walletDifferent => 'Choose two different wallets.';
 
   @override

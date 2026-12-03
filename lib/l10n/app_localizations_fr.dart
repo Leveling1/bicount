@@ -2209,6 +2209,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get walletError => 'Impossible d’enregistrer le changement de portefeuille.';
 
   @override
+  String get walletDelete => 'Supprimer le portefeuille';
+
+  @override
+  String get walletDeleteTitle => 'Supprimer ce portefeuille ?';
+
+  @override
+  String get walletDeleteMessage => 'Toutes les transactions que tu as créées dans ce portefeuille seront supprimées définitivement. Celles créées par quelqu’un d’autre reviennent dans ton portefeuille Principal. Cette action est irréversible.';
+
+  @override
+  String get walletDeleteError => 'Impossible de supprimer le portefeuille.';
+
+  @override
   String get walletDifferent => 'Choisis deux portefeuilles différents.';
 
   @override

@@ -39,7 +39,7 @@ class _WalletRepository implements WalletRepository {
 }
 
 Future<void> _verifyWalletEditorSheets(WidgetTester tester) async {
-  await tester.tap(find.text('New wallet').hitTestable());
+  await tester.tap(find.byTooltip('New wallet').hitTestable());
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 400));
   expect(find.byType(BottomSheet), findsOneWidget);

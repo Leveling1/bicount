@@ -349,15 +349,23 @@ class CustomIconButton extends StatelessWidget {
     required this.onPressed,
     required this.icon,
     this.color,
+    this.tooltip,
   });
 
   final IconData icon;
   final bool loading;
   final VoidCallback? onPressed;
   final Color? color;
+  final String? tooltip;
 
   @override
   Widget build(BuildContext context) {
+    final button = _buildButton(context);
+    final label = tooltip;
+    return label == null ? button : Tooltip(message: label, child: button);
+  }
+
+  Widget _buildButton(BuildContext context) {
     return Container(
       width: AppSizes.dp36,
       height: AppSizes.dp36,

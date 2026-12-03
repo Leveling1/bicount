@@ -152,7 +152,17 @@ Backend requis pour ce lot :
 - non pour la localisation des catégories
 ## Portefeuilles
 
-Le lot de production du 28 novembre 2026 inclut `wallet_accounts`. Il crée les
+La migration `20261202120000_wallet_delete.sql` ajoute le RPC
+`public.delete_wallet(p_wallet_id)`, appliqué en production le 2 décembre 2026.
+Il supprime les opérations créées par le propriétaire dans le portefeuille
+(transferts internes inclus, dettes dont le principal s'y trouve avec leurs
+remboursements), puis le portefeuille. Les opérations créées par un autre compte
+perdent seulement leur référence (`ON DELETE SET NULL`). Le Principal et le
+portefeuille d'un autre compte sont refusés ; un portefeuille inconnu est ignoré
+pour qu'une relance hors ligne reste sans effet. Aucune politique `DELETE` n'est
+ajoutée sur `wallets`.
+
+Le lot de production du 28 novembre 2026 inclut la table `wallets`. Il crée les
 portefeuilles privés, ajoute un portefeuille Principal dans la nouvelle table
 pour chaque profil et ajoute des références facultatives sur les trois tables
 d’opérations. Les opérations historiques conservent des références nulles. Le

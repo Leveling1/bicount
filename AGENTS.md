@@ -1722,6 +1722,22 @@ Carried forward deliberately, not oversights:
   fields and actions. Disable the shared sheet's outer scroll for this editor;
   its header adapts to the available height when the keyboard opens.
 
+- Wallets are live in production since the 28 November 2026 batch;
+  `BICOUNT_WALLETS` defaults to true. The table is `public.wallets`.
+- Deleting a wallet: long press its card on the Wallets screen, choose
+  `Delete wallet`, confirm. The Principal wallet has no menu. The owner's
+  operations in the wallet are deleted, including internal transfers.
+  Operations created by another account only lose their pointer and fall back
+  to the Principal wallet, through `set_transaction_wallet(null)`.
+- `WalletRepositoryImpl.delete` first routes debt-linked operations through
+  `DebtRepositoryImpl.deleteDebtLinkedTransaction` (injected in
+  `main_screen_layout.dart`) so debt totals are rebuilt, then calls
+  `Repository.deleteWallet`. That commits the local deletes and one
+  `wallet_delete` outbox operation in a single transaction. Delivery calls the
+  idempotent RPC `public.delete_wallet(p_wallet_id)`, which refuses another
+  owner's wallet and the Principal. There is deliberately no DELETE policy on
+  `wallets`.
+
 ## Interface Corners
 
 - Use Flutter's rounded superellipse for rectangular UI with rounded corners.

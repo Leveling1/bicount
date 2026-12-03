@@ -4,13 +4,15 @@ import 'package:bicount/core/offline/repository.dart';
 import 'package:bicount/features/transaction/data/models/transaction.model.dart';
 import 'package:bicount/features/wallet/data/data_sources/local_datasource/wallet_balance_store.dart';
 import 'package:bicount/features/wallet/data/models/wallet_model.dart';
+import 'package:bicount/features/wallet/data/repositories/wallet_debt_cleanup.dart';
 import 'package:bicount/features/wallet/domain/repositories/wallet_repository.dart';
 import 'package:uuid/uuid.dart';
 
 class WalletRepositoryImpl implements WalletRepository {
-  WalletRepositoryImpl() : _repository = Repository();
+  WalletRepositoryImpl({this._deleteDebtLinked}) : _repository = Repository();
 
   final Repository _repository;
+  final DeleteDebtLinkedTransaction? _deleteDebtLinked;
 
   WalletModel principal(String uid) => WalletModel(
     id: WalletModel.principalId(uid),
@@ -86,6 +88,24 @@ class WalletRepositoryImpl implements WalletRepository {
       ),
       isCreation: existing == null,
     );
+  }
+
+  @override
+  Future<void> delete(WalletModel wallet) async {
+    final uid = _repository.currentUserId;
+    if (uid == null || wallet.ownerUid != uid || wallet.isDefault) {
+      throw StateError('Wallet is unavailable.');
+    }
+    final deleteDebtLinked = _deleteDebtLinked;
+    if (deleteDebtLinked != null) {
+      await deleteWalletDebtOperations(
+        db: await _repository.database(),
+        uid: uid,
+        walletId: wallet.id,
+        deleteDebtLinked: deleteDebtLinked,
+      );
+    }
+    await _repository.deleteWallet(wallet.id);
   }
 
   @override

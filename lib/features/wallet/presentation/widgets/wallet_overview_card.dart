@@ -9,6 +9,7 @@ import 'package:bicount/core/widgets/wallet/wallet_presentation.dart';
 import 'package:bicount/features/wallet/data/models/wallet_model.dart';
 import 'package:bicount/features/wallet/domain/repositories/wallet_repository.dart';
 import 'package:bicount/features/wallet/presentation/widgets/wallet_balance_text.dart';
+import 'package:bicount/features/wallet/presentation/widgets/wallet_delete_menu.dart';
 import 'package:flutter/material.dart';
 
 class WalletOverviewCard extends StatelessWidget {
@@ -18,12 +19,16 @@ class WalletOverviewCard extends StatelessWidget {
     required this.balances,
     required this.onTransactions,
     required this.onEdit,
+    this.onDelete,
   });
 
   final WalletModel wallet;
   final List<WalletBalance> balances;
   final VoidCallback onTransactions;
   final VoidCallback? onEdit;
+
+  /// Offered through a long press on the card. Null for the Principal wallet.
+  final VoidCallback? onDelete;
 
   static const double aspectRatio = 1.84;
 
@@ -49,11 +54,14 @@ class WalletOverviewCard extends StatelessWidget {
                   ),
                   child: moving
                       ? null
-                      : WalletCardFace(
-                          wallet: wallet,
-                          balance: WalletBalanceText(walletId: wallet.id),
-                          showDetails: true,
-                          onTap: onTransactions,
+                      : _LongPressMenu(
+                          onDelete: onDelete,
+                          child: WalletCardFace(
+                            wallet: wallet,
+                            balance: WalletBalanceText(walletId: wallet.id),
+                            showDetails: true,
+                            onTap: onTransactions,
+                          ),
                         ),
                 ),
               ),
@@ -96,6 +104,35 @@ class WalletOverviewCard extends StatelessWidget {
           ),
         ),
       ],
+    );
+  }
+}
+
+class _LongPressMenu extends StatelessWidget {
+  const _LongPressMenu({required this.onDelete, required this.child});
+
+  final VoidCallback? onDelete;
+  final Widget child;
+
+  Future<void> _open(BuildContext context, Offset position) async {
+    if (await showWalletDeleteMenu(context, position) && context.mounted) {
+      onDelete?.call();
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (onDelete == null) return child;
+    return Semantics(
+      onLongPress: () {
+        final box = context.findRenderObject()! as RenderBox;
+        _open(context, box.localToGlobal(box.size.center(Offset.zero)));
+      },
+      child: GestureDetector(
+        behavior: HitTestBehavior.deferToChild,
+        onLongPressStart: (details) => _open(context, details.globalPosition),
+        child: child,
+      ),
     );
   }
 }

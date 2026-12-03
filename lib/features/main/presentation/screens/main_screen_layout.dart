@@ -123,7 +123,13 @@ extension _MainScreenLayout on _MainScreenState {
         if (!BackendEnvironment.walletsEnabled) return shellWithWhatsNew;
         return BlocProvider(
           create: (context) => WalletBloc(
-            WalletRepositoryImpl(),
+            WalletRepositoryImpl(
+              deleteDebtLinked: (transaction) => context
+                  .read<DebtRepositoryImpl>()
+                  .deleteDebtLinkedTransaction(
+                    TransactionEntity.fromTransaction(transaction),
+                  ),
+            ),
             balanceChanges: context.read<MainBloc>().stream.where(
               (state) => state is MainLoaded,
             ),

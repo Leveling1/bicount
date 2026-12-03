@@ -103,15 +103,7 @@ class _FriendsDirectoryScreenState extends State<FriendsDirectoryScreen> {
                               unlinked: friends.length - linkedCount,
                             ),
                           ),
-                          const SizedBox(height: AppDimens.marginLarge),
-                          BicountReveal(
-                            delay: const Duration(milliseconds: 90),
-                            child: Text(
-                              context.l10n.friendsDirectoryIntro,
-                              style: Theme.of(context).textTheme.bodySmall,
-                            ),
-                          ),
-                          const SizedBox(height: AppDimens.marginLarge),
+                          const SizedBox(height: AppDimens.marginMedium),
                         ]),
                       ),
                     ),

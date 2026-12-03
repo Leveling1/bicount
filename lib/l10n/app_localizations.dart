@@ -4343,6 +4343,30 @@ abstract class AppLocalizations {
   /// **'Could not save the wallet change.'**
   String get walletError;
 
+  /// No description provided for @walletDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete wallet'**
+  String get walletDelete;
+
+  /// No description provided for @walletDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this wallet?'**
+  String get walletDeleteTitle;
+
+  /// No description provided for @walletDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every transaction you created in this wallet will be permanently deleted. Transactions created by someone else move back to your Principal wallet. This cannot be undone.'**
+  String get walletDeleteMessage;
+
+  /// No description provided for @walletDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete the wallet.'**
+  String get walletDeleteError;
+
   /// No description provided for @walletDifferent.
   ///
   /// In en, this message translates to:

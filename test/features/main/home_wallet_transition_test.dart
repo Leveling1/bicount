@@ -97,7 +97,7 @@ void main() {
 
       await tester.tapAt(const Offset(150, 480));
       await tester.pumpAndSettle();
-      expect(find.text('New wallet'), findsNothing);
+      expect(find.byTooltip('New wallet'), findsNothing);
 
       final previewContext = tester.element(find.byKey(preview));
       final geometry = WalletCardFlight.maybeOf(previewContext)!.geometry;
@@ -137,7 +137,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(HomeWalletCards), findsNothing);
       expect(tester.getRect(sharedClip), clipBounds);
-      expect(find.text('New wallet').hitTestable(), findsOneWidget);
+      expect(find.byTooltip('New wallet').hitTestable(), findsOneWidget);
 
       await _verifyWalletEditorSheets(tester);
 
@@ -149,7 +149,7 @@ void main() {
 
       await tester.dragFrom(const Offset(40, 550), const Offset(320, 0));
       await tester.pumpAndSettle();
-      expect(find.text('New wallet'), findsNothing);
+      expect(find.byTooltip('New wallet'), findsNothing);
       expect(tester.getTopLeft(find.byKey(home)).dx, 0);
 
       final shortDrag = await tester.startGesture(const Offset(300, 480));
@@ -157,14 +157,14 @@ void main() {
       await tester.pump(const Duration(milliseconds: 250));
       await shortDrag.up();
       await tester.pumpAndSettle();
-      expect(find.text('New wallet'), findsNothing);
+      expect(find.byTooltip('New wallet'), findsNothing);
 
       await tester.tap(find.byKey(preview));
       await tester.pumpAndSettle();
-      expect(find.text('New wallet').hitTestable(), findsOneWidget);
+      expect(find.byTooltip('New wallet').hitTestable(), findsOneWidget);
       await tester.tap(find.text('Home'));
       await tester.pumpAndSettle();
-      expect(find.text('New wallet'), findsNothing);
+      expect(find.byTooltip('New wallet'), findsNothing);
       await tester.tap(find.byKey(preview));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Analysis'));

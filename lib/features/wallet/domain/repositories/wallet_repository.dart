@@ -21,6 +21,9 @@ abstract interface class WalletRepository {
     required int color,
     bool archived = false,
   });
+  /// Deletes the wallet and the operations its owner created on it. Operations
+  /// created by another account only fall back to the Principal wallet.
+  Future<void> delete(WalletModel wallet);
   Future<void> transfer({
     required WalletModel from,
     required WalletModel to,

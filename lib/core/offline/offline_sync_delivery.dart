@@ -82,6 +82,11 @@ extension on OfflineSync {
             await _client
                 .rpc('set_transaction_wallet', params: operation.payload)
                 .timeout(const Duration(seconds: 8));
+          } else if (operation.action == 'wallet_delete' &&
+              BackendEnvironment.walletsEnabled) {
+            await _client
+                .rpc('delete_wallet', params: operation.payload)
+                .timeout(const Duration(seconds: 8));
           } else if (operation.action == 'fcm_token') {
             await _sendFcmToken(operation.recordId, operation.payload);
           } else if (operation.action == 'delete') {
