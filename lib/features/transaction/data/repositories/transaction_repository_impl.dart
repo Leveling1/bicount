@@ -154,38 +154,29 @@ class TransactionRepositoryImpl extends TransactionRepository {
     if (_isRecurringSalary(transaction)) {
       return false;
     }
-    if (_isRecurringOtherExpense(transaction)) {
-      return !AppExecutionMode.requiresConfirmation(
-        _resolveRecurringExecutionMode(transaction),
-      );
-    }
-
-    return true;
+    return !AppExecutionMode.requiresConfirmation(
+      _resolveRecurringExecutionMode(transaction),
+    );
   }
 
+  /// The user picks the mode for every recurring type. A subscription is
+  /// automatic unless told otherwise; the other types wait for confirmation.
   int _resolveRecurringExecutionMode(
     CreateTransactionRequestEntity transaction,
   ) {
-    if (_isRecurringSubscription(transaction)) {
+    final chosen = transaction.recurringExecutionMode;
+    if (chosen == null && _isRecurringSubscription(transaction)) {
       return AppExecutionMode.backendAutomatic;
     }
 
-    if (_isRecurringSalary(transaction) ||
-        _isRecurringOtherExpense(transaction)) {
-      return AppExecutionMode.normalize(transaction.recurringExecutionMode);
-    }
-
-    return AppExecutionMode.manualConfirmation;
+    return AppExecutionMode.normalize(chosen);
   }
 
+  /// Reminders are the user's choice in both modes.
   bool _resolveRecurringReminderEnabled(
     CreateTransactionRequestEntity transaction,
     int executionMode,
   ) {
-    if (AppExecutionMode.isAutomatic(executionMode)) {
-      return false;
-    }
-
     return transaction.recurringReminderEnabled ?? true;
   }
 
@@ -197,12 +188,6 @@ class TransactionRepositoryImpl extends TransactionRepository {
   bool _isRecurringSubscription(CreateTransactionRequestEntity transaction) {
     return transaction.isRecurring &&
         transaction.recurringTypeId == TransactionTypes.subscriptionCode;
-  }
-
-  bool _isRecurringOtherExpense(CreateTransactionRequestEntity transaction) {
-    return transaction.isRecurring &&
-        transaction.recurringTypeId ==
-            TransactionTypes.otherRecurringExpenseCode;
   }
 }
 

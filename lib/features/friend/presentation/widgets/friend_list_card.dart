@@ -2,7 +2,6 @@ import 'package:bicount/core/constants/friend_const.dart';
 import 'package:bicount/core/localization/l10n_extensions.dart';
 import 'package:bicount/core/services/open_friend_detail.dart';
 import 'package:bicount/core/themes/app_dimens.dart';
-import 'package:bicount/core/widgets/details_card.dart';
 import 'package:bicount/features/friend/presentation/widgets/friend_card.dart';
 import 'package:bicount/features/main/data/models/friends.model.dart';
 import 'package:flutter/material.dart';
@@ -30,18 +29,14 @@ class FriendListCard extends StatelessWidget {
                 context.l10n.friendCurrentEmpty,
                 style: Theme.of(context).textTheme.bodySmall,
               )
-            : DetailsCard(
-                isMargin: false,
-                isPadding: false,
-                child: Column(
-                  children: realFriends.take(4).map((friend) {
-                    return FriendCard(
-                      friend: friend,
-                      onTap: () => openFriendDetail(context, friend),
-                    );
-                  }).toList(),
-                ),
-              ),
+            : Column(
+              children: realFriends.take(4).map((friend) {
+                return FriendCard(
+                  friend: friend,
+                  onTap: () => openFriendDetail(context, friend),
+                );
+              }).toList(),
+            ),
       ],
     );
   }

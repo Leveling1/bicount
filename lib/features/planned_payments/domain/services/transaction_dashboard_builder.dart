@@ -17,6 +17,17 @@ class TransactionDashboardBuilder {
     this.currencyAmountService = const CurrencyAmountService(),
   });
 
+  /// Plan kinds shown under the "Income" and "Expenses" planned-payment
+  /// segments. A subscription only appears once it waits for confirmation.
+  static const Set<int> incomePlanTypes = {
+    TransactionTypes.salaryCode,
+    TransactionTypes.otherRecurringIncomeCode,
+  };
+  static const Set<int> expensePlanTypes = {
+    TransactionTypes.otherRecurringExpenseCode,
+    TransactionTypes.subscriptionCode,
+  };
+
   final RecurringFundingScheduleService scheduleService;
   final CurrencyAmountService currencyAmountService;
 
@@ -24,7 +35,7 @@ class TransactionDashboardBuilder {
     required List<RecurringTransfertModel> recurringTransferts,
     required List<TransactionModel> transactions,
     required CurrencyConfigEntity currencyConfig,
-    Set<int> planTypeIds = const {TransactionTypes.salaryCode},
+    Set<int> planTypeIds = incomePlanTypes,
     DateTime? now,
   }) {
     final today = scheduleService.startOfDay(now ?? DateTime.now());
@@ -62,7 +73,12 @@ class TransactionDashboardBuilder {
             .where(
               (item) =>
                   planTypeIds.contains(item.recurringTransfertTypeId) &&
-                  item.hasSchedule,
+                  item.hasSchedule &&
+                  (item.recurringTransfertTypeId !=
+                          TransactionTypes.subscriptionCode ||
+                      AppExecutionMode.requiresConfirmation(
+                        item.executionMode,
+                      )),
             )
             .toList()
           ..sort((left, right) => left.title.compareTo(right.title));

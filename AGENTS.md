@@ -1801,26 +1801,33 @@ Carried forward deliberately, not oversights:
 
 ## Planned Payments (2026-12-03)
 
-- Execution mode per recurring type: a subscription is always automatic (no
-  switch, no reminder). "Other recurring expense" and salary let the user choose
-  between confirming each occurrence and backend automation, through the shared
-  `TransferFormExecutionSection`. "Other recurring income" stays manual.
-- A plan the user must confirm is saved as a template only. No `transactions`
-  row exists until the occurrence is confirmed, for salaries and other expenses
-  alike. Automatic plans keep their first row created at submission, except
-  salaries.
+- Execution mode per recurring type: all four types (subscription, salary,
+  other expense, other income) let the user choose between confirming each
+  occurrence and backend automation, through the shared
+  `TransferFormExecutionSection`. A subscription defaults to automatic, the
+  others to confirmation; changing the type chip resets that default. The
+  reminder switch is visible in both modes and honored by the repository
+  (`reminder_enabled`), automatic plans included.
+- A plan the user must confirm is saved as a template only, whatever its type.
+  No `transactions` row exists until the occurrence is confirmed. Automatic
+  plans keep their first row created at submission, except salaries.
 - `/recurring-fundings` is titled "Paiements planifiés" / "Planned Payments"
-  (`salaryTrackingTitle`). It shows salaries and planned expenses, split by the
-  shared `SegmentedControlWidget` (optional `labels`). The control only appears
-  when plans of both kinds exist; otherwise the single kind is shown.
-- `TransactionDashboardBuilder.build` takes `planTypeIds` (default: salary). Planned
-  expenses use `otherRecurringExpenseCode` only; subscriptions are managed at
-  `/subscriptions`.
-- Confirming a planned expense writes the chosen wallet on the sender side;
-  salaries keep the beneficiary side.
+  (`salaryTrackingTitle`), split by the shared `SegmentedControlWidget`
+  (optional `labels`) into "Revenus" / "Income" (salary + other income) and
+  "Dépenses" / "Expenses" (other expense + subscriptions). The control only
+  appears when both kinds exist.
+- `TransactionDashboardBuilder.incomePlanTypes` / `expensePlanTypes` define the
+  two kinds; a subscription is listed only while it waits for confirmation
+  (automatic subscriptions stay on `/subscriptions`).
+- Confirming an expense or subscription occurrence writes the chosen wallet on
+  the sender side; income keeps the beneficiary side.
 - The Home card follows whichever kind is due first (pending confirmation wins,
-  tie goes to salaries) and switches title between "Gestion des salaires" and
+  tie goes to income) and switches title between "Gestion des revenus" and
   "Gestion des dépenses planifiées".
+- The app reports its language to `fcm_tokens.locale` (`FcmLocaleSync`) on every
+  token sync and after a language change, so the server writes pushes in that
+  language. The write retries without `locale` if the column is missing, so a
+  rejected column can never leave the device without a token.
 - Files shared by salaries and planned expenses were renamed away from
   `salary_*`: `transaction_confirmation_card`, `transaction_occurrence_card`,
   `transaction_occurrence_sheet`, `transaction_overview_metrics`,
@@ -1830,3 +1837,37 @@ Carried forward deliberately, not oversights:
   `planned_payments_screen.dart`. The whole `salary` feature folder now lives in
   `lib/features/planned_payments` (its dormant legacy bloc and repository keep
   their `salary_*` names).
+
+## Planned Payments Backend Audit (2026-12-03)
+
+Read-only audit of the connected Supabase project, with fixes prepared but not
+applied: `docs/planned_payments_backend_actions.md` (application order),
+`docs/planned_payments_fcm_locale.sql`, `docs/planned_payments_register_plans.sql`,
+`docs/planned_payments_generation_notice.sql` and
+`docs/process_recurring_transfert_notifications.index.ts`.
+
+- automatic occurrences come from `bicount_wallet.generate_due_movements()`,
+  every five minutes, only for plans listed in `bicount_wallet.automatic_plans`
+  with `execution_mode = 1`. That registry is filled on INSERT only
+- the `process_recurring_transfert_notifications` function must honor
+  `reminder_enabled` in both modes and route a plan waiting for confirmation to
+  `/recurring-fundings` with `recurringFundingId` and `expectedDate`
+- an automatic occurrence is notified by `generate_due_movements` itself, with
+  the category `recurring_generated`: the trigger
+  `prevent_stale_recurring_notification` silently drops `recurring_reminder` /
+  `recurring_due` rows whose `expectedDate` is not the plan's `next_due_date`
+
+## Debt Counterparty On Transaction Cards (2026-12-03)
+
+- For a transaction of type `TransactionTypes.debtCode` only, `TransactionCard`
+  shows the counterparty instead of the time: "À rembourser à {name}" when the
+  user is the borrower, "À recevoir de {name}" when the user is the lender.
+  Every other transaction type keeps the time, wallet transfers included.
+- The role comes from the debt contract (`lenderId` / `borrowerId`, matched
+  against the current user participant identity set), not from the money
+  direction. A repayment flows borrower to lender, the reverse of the principal,
+  but belongs to the same debt. Principal and repayments therefore show the same
+  counterparty. The debt is found through `transaction.originId`.
+- `TransactionDebtCounterpartyService` returns null when the debt, the role or
+  the name cannot be resolved, and the card then keeps the time. It never falls
+  back to a raw identifier.

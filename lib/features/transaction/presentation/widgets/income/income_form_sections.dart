@@ -117,6 +117,8 @@ extension _IncomeFormSections on _IncomeFormState {
               }),
               onTypeChanged: (value) => _update(() {
                 _recurringTypeId = value;
+                _recurringExecutionMode = AppExecutionMode.manualConfirmation;
+                _recurringReminderEnabled = true;
               }),
             ),
           ),

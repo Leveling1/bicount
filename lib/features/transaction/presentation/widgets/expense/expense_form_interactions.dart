@@ -102,7 +102,7 @@ extension _ExpenseFormInteractions on _ExpenseFormState {
       _isRecurring = false;
       _recurringFrequency = Frequency.monthly;
       _recurringTypeId = TransactionTypes.subscriptionCode;
-      _recurringExecutionMode = AppExecutionMode.manualConfirmation;
+      _recurringExecutionMode = AppExecutionMode.backendAutomatic;
       _recurringReminderEnabled = true;
       for (final controller in _splitControllers.values) {
         controller.dispose();

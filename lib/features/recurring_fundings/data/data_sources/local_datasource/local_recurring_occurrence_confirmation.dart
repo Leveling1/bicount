@@ -20,7 +20,9 @@ extension on LocalRecurringTransfertDataSourceImpl {
 
     final isExpense =
         currentPlan.recurringTransfertTypeId ==
-        TransactionTypes.otherRecurringExpenseCode;
+            TransactionTypes.otherRecurringExpenseCode ||
+        currentPlan.recurringTransfertTypeId ==
+            TransactionTypes.subscriptionCode;
     final existingTransaction = await _findOccurrenceTransaction(
       currentPlan.recurringTransfertId ?? '',
       occurrence.expectedDate,

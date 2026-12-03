@@ -1,4 +1,7 @@
+import 'dart:async';
+
 import 'package:bicount/core/constants/constants.dart';
+import 'package:bicount/core/localization/data/fcm_locale_sync.dart';
 import 'package:bicount/core/errors/failure.dart';
 import 'package:bicount/core/localization/l10n_extensions.dart';
 import 'package:bicount/core/localization/presentation/cubit/locale_cubit.dart';
@@ -16,6 +19,7 @@ import 'package:bicount/features/settings/presentation/widgets/settings_delete_a
 import 'package:bicount/features/settings/presentation/widgets/settings_option_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 Future<T?> showSettingsSheet<T>(BuildContext context, Widget child) {
   return showCustomBottomSheet<T>(
@@ -53,6 +57,8 @@ void showLanguageSettingsSheet(BuildContext context, LocaleState state) {
       labelBuilder: context.localePreferenceLabel,
       onSelected: (value) async {
         await context.read<LocaleCubit>().selectPreference(value);
+        // The server writes push notifications, so it must learn the choice.
+        unawaited(FcmLocaleSync.push(Supabase.instance.client));
       },
     ),
   );

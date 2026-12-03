@@ -90,7 +90,7 @@ void main() {
   );
 
   test(
-    'recurring salary with automatic mode saves only the template and disables reminders',
+    'recurring salary with automatic mode saves only the template and keeps the reminder choice',
     () async {
       final localDataSource = FakeTransactionLocalDataSource();
       RecurringTransfertModel? savedRecurringTransfert;
@@ -115,7 +115,7 @@ void main() {
         savedRecurringTransfert?.executionMode,
         AppExecutionMode.backendAutomatic,
       );
-      expect(savedRecurringTransfert?.reminderEnabled, isFalse);
+      expect(savedRecurringTransfert?.reminderEnabled, isTrue);
     },
   );
 

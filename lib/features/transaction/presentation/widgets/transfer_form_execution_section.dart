@@ -13,6 +13,7 @@ class TransferFormExecutionControls {
     required this.confirmationHelper,
     required this.reminderTitle,
     required this.reminderHelper,
+    required this.automaticReminderHelper,
   });
 
   final bool requiresConfirmation;
@@ -23,6 +24,9 @@ class TransferFormExecutionControls {
   final String confirmationHelper;
   final String reminderTitle;
   final String reminderHelper;
+
+  /// Reminder helper when the occurrence is recorded without confirmation.
+  final String automaticReminderHelper;
 }
 
 class TransferFormExecutionSection extends StatelessWidget {
@@ -51,19 +55,20 @@ class TransferFormExecutionSection extends StatelessWidget {
             contentPadding: EdgeInsets.zero,
           ),
         ),
-        if (controls.requiresConfirmation)
-          BicountPressable.control(
-            child: SwitchListTile.adaptive(
-              value: controls.reminderEnabled,
-              onChanged: controls.onReminderChanged,
-              title: Text(controls.reminderTitle, style: textTheme.bodyMedium),
-              subtitle: Text(
-                controls.reminderHelper,
-                style: textTheme.bodySmall,
-              ),
-              contentPadding: EdgeInsets.zero,
+        BicountPressable.control(
+          child: SwitchListTile.adaptive(
+            value: controls.reminderEnabled,
+            onChanged: controls.onReminderChanged,
+            title: Text(controls.reminderTitle, style: textTheme.bodyMedium),
+            subtitle: Text(
+              controls.requiresConfirmation
+                  ? controls.reminderHelper
+                  : controls.automaticReminderHelper,
+              style: textTheme.bodySmall,
             ),
+            contentPadding: EdgeInsets.zero,
           ),
+        ),
       ],
     );
   }

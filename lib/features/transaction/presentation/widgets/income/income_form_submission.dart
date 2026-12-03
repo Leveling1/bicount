@@ -101,16 +101,10 @@ extension _IncomeFormSubmission on _IncomeFormState {
             ? _recurringFrequency
             : null,
         recurringTypeId: _isRecurring && !_isDebt ? _recurringTypeId : null,
-        recurringExecutionMode:
-            _isRecurring &&
-                !_isDebt &&
-                _recurringTypeId == TransactionTypes.salaryCode
+        recurringExecutionMode: _isRecurring && !_isDebt
             ? _recurringExecutionMode
             : null,
-        recurringReminderEnabled:
-            _isRecurring &&
-                !_isDebt &&
-                _recurringTypeId == TransactionTypes.salaryCode
+        recurringReminderEnabled: _isRecurring && !_isDebt
             ? _recurringReminderEnabled
             : null,
         isDebt: _isDebt,

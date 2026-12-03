@@ -3281,6 +3281,42 @@ abstract class AppLocalizations {
   /// **'Bicount will ask you to confirm the payment when the due date arrives.'**
   String get recurringExpenseReminderToggleHelper;
 
+  /// No description provided for @subscriptionConfirmBeforeCountingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm each subscription before counting it'**
+  String get subscriptionConfirmBeforeCountingTitle;
+
+  /// No description provided for @subscriptionConfirmBeforeCountingHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn this on to confirm each payment yourself. Otherwise Bicount records it automatically when it is due.'**
+  String get subscriptionConfirmBeforeCountingHelper;
+
+  /// No description provided for @otherIncomeConfirmBeforeCountingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm each income before counting it'**
+  String get otherIncomeConfirmBeforeCountingTitle;
+
+  /// No description provided for @otherIncomeConfirmBeforeCountingHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn this off to let Bicount record each income automatically when it is due.'**
+  String get otherIncomeConfirmBeforeCountingHelper;
+
+  /// No description provided for @otherIncomeReminderToggleHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Bicount will ask you to confirm the income when the due date arrives.'**
+  String get otherIncomeReminderToggleHelper;
+
+  /// No description provided for @recurringAutomaticReminderToggleHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Bicount will notify you when the payment has been recorded.'**
+  String get recurringAutomaticReminderToggleHelper;
+
   /// No description provided for @salaryTrackingTitle.
   ///
   /// In en, this message translates to:
@@ -3434,13 +3470,13 @@ abstract class AppLocalizations {
   /// No description provided for @salaryHomeCardTitle.
   ///
   /// In en, this message translates to:
-  /// **'Salary Management'**
+  /// **'Income Management'**
   String get salaryHomeCardTitle;
 
   /// No description provided for @plannedPaymentsSegmentSalaries.
   ///
   /// In en, this message translates to:
-  /// **'Salaries'**
+  /// **'Income'**
   String get plannedPaymentsSegmentSalaries;
 
   /// No description provided for @plannedPaymentsSegmentExpenses.

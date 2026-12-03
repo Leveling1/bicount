@@ -1,4 +1,3 @@
-import 'package:bicount/core/constants/transaction_types.dart';
 import 'package:bicount/core/localization/runtime_message_localizer.dart';
 import 'package:bicount/core/constants/backend_environment.dart';
 import 'package:bicount/core/themes/app_dimens.dart';
@@ -57,9 +56,9 @@ class HomeScreen extends StatelessWidget {
               recurringTransferts: data.recurringTransferts,
               transactions: data.transactions,
               currencyConfig: currencyConfig,
-              planTypeIds: const {
-                TransactionTypes.salaryCode,
-                TransactionTypes.otherRecurringExpenseCode,
+              planTypeIds: {
+                ...TransactionDashboardBuilder.incomePlanTypes,
+                ...TransactionDashboardBuilder.expensePlanTypes,
               },
             )
             .hasPlans;

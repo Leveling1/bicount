@@ -94,7 +94,7 @@ class _ExpenseFormState extends State<ExpenseForm>
   bool canEditAllFields = true;
   int _recurringFrequency = Frequency.monthly;
   int _recurringTypeId = TransactionTypes.subscriptionCode;
-  int _recurringExecutionMode = AppExecutionMode.manualConfirmation;
+  int _recurringExecutionMode = AppExecutionMode.backendAutomatic;
   bool _recurringReminderEnabled = true;
 
   @override

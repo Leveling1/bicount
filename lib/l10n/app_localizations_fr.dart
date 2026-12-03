@@ -1662,6 +1662,24 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recurringExpenseReminderToggleHelper => 'Bicount vous demandera de confirmer le paiement à la date prévue.';
 
   @override
+  String get subscriptionConfirmBeforeCountingTitle => 'Confirmer chaque abonnement avant de le compter';
+
+  @override
+  String get subscriptionConfirmBeforeCountingHelper => 'Activez cette option pour confirmer chaque paiement vous-même. Sinon Bicount l\'enregistre automatiquement à l\'échéance.';
+
+  @override
+  String get otherIncomeConfirmBeforeCountingTitle => 'Confirmer chaque revenu avant de le compter';
+
+  @override
+  String get otherIncomeConfirmBeforeCountingHelper => 'Désactivez cette option pour que Bicount enregistre automatiquement chaque revenu à l\'échéance.';
+
+  @override
+  String get otherIncomeReminderToggleHelper => 'Bicount vous demandera de confirmer le revenu à la date prévue.';
+
+  @override
+  String get recurringAutomaticReminderToggleHelper => 'Bicount vous préviendra lorsque le paiement aura été enregistré.';
+
+  @override
   String get salaryTrackingTitle => 'Paiements planifiés';
 
   @override
@@ -1747,10 +1765,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get salaryAutomaticModeEnabledSuccess => 'Le suivi récurrent est repassé en mode automatique.';
 
   @override
-  String get salaryHomeCardTitle => 'Gestion des salaires';
+  String get salaryHomeCardTitle => 'Gestion des revenus';
 
   @override
-  String get plannedPaymentsSegmentSalaries => 'Salaires';
+  String get plannedPaymentsSegmentSalaries => 'Revenus';
 
   @override
   String get plannedPaymentsSegmentExpenses => 'Dépenses';

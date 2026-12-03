@@ -152,6 +152,8 @@ extension _ExpenseFormSections on _ExpenseFormState {
               }),
               onTypeChanged: (value) => _update(() {
                 _recurringTypeId = value;
+                _recurringExecutionMode = _defaultRecurringExecutionMode(value);
+                _recurringReminderEnabled = true;
               }),
             ),
           ),

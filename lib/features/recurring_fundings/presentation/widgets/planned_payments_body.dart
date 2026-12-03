@@ -1,4 +1,3 @@
-import 'package:bicount/core/constants/transaction_types.dart';
 import 'package:bicount/core/localization/l10n_extensions.dart';
 import 'package:bicount/core/services/smooth_switcher.dart';
 import 'package:bicount/core/themes/app_dimens.dart';
@@ -24,10 +23,10 @@ class PlannedPaymentsBody extends StatelessWidget {
 
   static const TransactionDashboardBuilder _builder =
       TransactionDashboardBuilder();
-  static const Set<int> _salaryTypes = {TransactionTypes.salaryCode};
-  static const Set<int> _expenseTypes = {
-    TransactionTypes.otherRecurringExpenseCode,
-  };
+  static const Set<int> _salaryTypes =
+      TransactionDashboardBuilder.incomePlanTypes;
+  static const Set<int> _expenseTypes =
+      TransactionDashboardBuilder.expensePlanTypes;
 
   final MainLoaded state;
   final CurrencyConfigEntity currencyConfig;

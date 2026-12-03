@@ -35,11 +35,10 @@ class TransactionOccurrenceEntity extends Equatable {
   bool get isUpcoming => state == AppSalaryOccurrenceState.upcoming;
   bool get isExpense =>
       recurringTransfert.recurringTransfertTypeId ==
-      TransactionTypes.otherRecurringExpenseCode;
+          TransactionTypes.otherRecurringExpenseCode ||
+      recurringTransfert.recurringTransfertTypeId ==
+          TransactionTypes.subscriptionCode;
   bool get requiresConfirmation =>
-      (recurringTransfert.recurringTransfertTypeId ==
-              TransactionTypes.salaryCode ||
-          isExpense) &&
       AppExecutionMode.requiresConfirmation(recurringTransfert.executionMode);
   bool get remindersEnabled =>
       !recurringTransfert.isPaused && recurringTransfert.reminderEnabled;

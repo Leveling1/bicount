@@ -1,5 +1,4 @@
 import 'package:bicount/core/animations/bicount_pressable.dart';
-import 'package:bicount/core/constants/transaction_types.dart';
 import 'package:bicount/core/localization/l10n_extensions.dart';
 import 'package:bicount/core/themes/app_dimens.dart';
 import 'package:bicount/core/themes/other_theme.dart';
@@ -64,7 +63,7 @@ class HomeTransactionStatusCard extends StatelessWidget {
       recurringTransferts: data.recurringTransferts,
       transactions: data.transactions,
       currencyConfig: currencyConfig,
-      planTypeIds: const {TransactionTypes.otherRecurringExpenseCode},
+      planTypeIds: TransactionDashboardBuilder.expensePlanTypes,
     );
     final isExpense = _prefersExpense(salary, expense);
     final dashboard = isExpense ? expense : salary;

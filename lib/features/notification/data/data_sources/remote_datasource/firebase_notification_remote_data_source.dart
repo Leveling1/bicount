@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:app_links/app_links.dart';
 import 'package:bicount/core/constants/app_config.dart';
 import 'package:bicount/core/constants/backend_environment.dart';
+import 'package:bicount/core/localization/data/fcm_locale_sync.dart';
 import 'package:bicount/core/offline/repository.dart';
 import 'package:bicount/features/notification/data/data_sources/remote_datasource/notification_remote_datasource.dart';
 import 'package:bicount/features/notification/domain/entities/app_notification_entity.dart';
@@ -128,46 +129,27 @@ class FirebaseNotificationRemoteDataSource
       'updated_at': DateTime.now().toUtc().toIso8601String(),
     };
 
+    // The language column is additive on the backend. A rejected write must
+    // never leave the device unreachable, so retry without it.
+    final withLocale = {
+      ...payload,
+      'locale': await FcmLocaleSync.resolveCode(),
+    };
     try {
-      final existingRows = List<Map<String, dynamic>>.from(
-        await supabase
-            .from('fcm_tokens')
-            .select('token_id')
-            .eq('user_uid', userId)
-            .timeout(const Duration(seconds: 3)),
-      );
+      await _writeDeviceToken(userId, withLocale);
+      return;
+    } catch (_) {
+      // Fall through to the legacy payload.
+    }
+    await _writeDeviceTokenOrQueue(userId, payload);
+  }
 
-      if (existingRows.isNotEmpty) {
-        final primaryTokenId = existingRows.first['token_id'] as String?;
-
-        if (primaryTokenId != null && primaryTokenId.isNotEmpty) {
-          await supabase
-              .from('fcm_tokens')
-              .update(payload)
-              .eq('token_id', primaryTokenId)
-              .timeout(const Duration(seconds: 3));
-
-          await supabase
-              .from('fcm_tokens')
-              .delete()
-              .eq('user_uid', userId)
-              .neq('token_id', primaryTokenId)
-              .timeout(const Duration(seconds: 3));
-          return;
-        }
-
-        await supabase
-            .from('fcm_tokens')
-            .update(payload)
-            .eq('user_uid', userId)
-            .timeout(const Duration(seconds: 3));
-        return;
-      }
-
-      await supabase
-          .from('fcm_tokens')
-          .insert(payload)
-          .timeout(const Duration(seconds: 3));
+  Future<void> _writeDeviceTokenOrQueue(
+    String userId,
+    Map<String, dynamic> payload,
+  ) async {
+    try {
+      await _writeDeviceToken(userId, payload);
     } catch (_) {
       try {
         await Repository().queueFcmToken(userId: userId, row: payload);
@@ -175,6 +157,51 @@ class FirebaseNotificationRemoteDataSource
         // Authentication may already have ended during token refresh.
       }
     }
+  }
+
+  Future<void> _writeDeviceToken(
+    String userId,
+    Map<String, dynamic> payload,
+  ) async {
+    final existingRows = List<Map<String, dynamic>>.from(
+      await supabase
+          .from('fcm_tokens')
+          .select('token_id')
+          .eq('user_uid', userId)
+          .timeout(const Duration(seconds: 3)),
+    );
+
+    if (existingRows.isNotEmpty) {
+      final primaryTokenId = existingRows.first['token_id'] as String?;
+
+      if (primaryTokenId != null && primaryTokenId.isNotEmpty) {
+        await supabase
+            .from('fcm_tokens')
+            .update(payload)
+            .eq('token_id', primaryTokenId)
+            .timeout(const Duration(seconds: 3));
+
+        await supabase
+            .from('fcm_tokens')
+            .delete()
+            .eq('user_uid', userId)
+            .neq('token_id', primaryTokenId)
+            .timeout(const Duration(seconds: 3));
+        return;
+      }
+
+      await supabase
+          .from('fcm_tokens')
+          .update(payload)
+          .eq('user_uid', userId)
+          .timeout(const Duration(seconds: 3));
+      return;
+    }
+
+    await supabase
+        .from('fcm_tokens')
+        .insert(payload)
+        .timeout(const Duration(seconds: 3));
   }
 
   Future<void> _syncAllUsersTopicMembership(

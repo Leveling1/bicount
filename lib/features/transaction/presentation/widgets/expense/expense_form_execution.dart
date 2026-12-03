@@ -1,30 +1,36 @@
 part of '../expense_form.dart';
 
 extension _ExpenseFormExecution on _ExpenseFormState {
-  /// Subscriptions are always automatic, so only the other recurring
-  /// expenses let the user choose between confirmation and automation.
-  TransferFormExecutionControls? _executionControls(BuildContext context) {
-    if (_recurringTypeId != TransactionTypes.otherRecurringExpenseCode) {
-      return null;
-    }
+  /// A subscription starts automatic, any other recurring expense starts
+  /// waiting for confirmation. The user can change either.
+  int _defaultRecurringExecutionMode(int recurringTypeId) {
+    return recurringTypeId == TransactionTypes.subscriptionCode
+        ? AppExecutionMode.backendAutomatic
+        : AppExecutionMode.manualConfirmation;
+  }
 
+  TransferFormExecutionControls _executionControls(BuildContext context) {
     final l10n = context.l10n;
+    final isSubscription =
+        _recurringTypeId == TransactionTypes.subscriptionCode;
     return TransferFormExecutionControls(
       requiresConfirmation: AppExecutionMode.requiresConfirmation(
         _recurringExecutionMode,
       ),
       reminderEnabled: _recurringReminderEnabled,
-      confirmationTitle: l10n.recurringExpenseConfirmBeforeCountingTitle,
-      confirmationHelper: l10n.recurringExpenseConfirmBeforeCountingHelper,
+      confirmationTitle: isSubscription
+          ? l10n.subscriptionConfirmBeforeCountingTitle
+          : l10n.recurringExpenseConfirmBeforeCountingTitle,
+      confirmationHelper: isSubscription
+          ? l10n.subscriptionConfirmBeforeCountingHelper
+          : l10n.recurringExpenseConfirmBeforeCountingHelper,
       reminderTitle: l10n.recurringExpenseReminderToggleTitle,
       reminderHelper: l10n.recurringExpenseReminderToggleHelper,
+      automaticReminderHelper: l10n.recurringAutomaticReminderToggleHelper,
       onRequiresConfirmationChanged: (value) => _update(() {
         _recurringExecutionMode = value
             ? AppExecutionMode.manualConfirmation
             : AppExecutionMode.backendAutomatic;
-        if (!value) {
-          _recurringReminderEnabled = false;
-        }
       }),
       onReminderChanged: (value) => _update(() {
         _recurringReminderEnabled = value;
@@ -36,13 +42,7 @@ extension _ExpenseFormExecution on _ExpenseFormState {
     if (!_isRecurring || _isDebt) {
       return null;
     }
-    if (_recurringTypeId == TransactionTypes.subscriptionCode) {
-      return AppExecutionMode.backendAutomatic;
-    }
-    if (_recurringTypeId == TransactionTypes.otherRecurringExpenseCode) {
-      return _recurringExecutionMode;
-    }
-    return null;
+    return _recurringExecutionMode;
   }
 
   bool? get _selectedRecurringReminderEnabled {
