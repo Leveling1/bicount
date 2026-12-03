@@ -2,14 +2,14 @@ import 'package:bicount/core/widgets/custom_bottom_sheet.dart';
 import 'package:bicount/features/recurring_fundings/presentation/bloc/recurring_transfert_bloc.dart';
 import 'package:bicount/features/recurring_fundings/presentation/bloc/recurring_transfert_event.dart';
 import 'package:bicount/features/recurring_fundings/presentation/bloc/recurring_transfert_state.dart';
-import 'package:bicount/features/salary/domain/entities/salary_occurrence_entity.dart';
-import 'package:bicount/features/salary/presentation/widgets/salary_occurrence_sheet.dart';
+import 'package:bicount/features/planned_payments/domain/entities/transaction_occurrence_entity.dart';
+import 'package:bicount/features/planned_payments/presentation/widgets/transaction_occurrence_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 Future<void> openOccurrenceSheet(
   BuildContext context,
-  SalaryOccurrenceEntity occurrence,
+  TransactionOccurrenceEntity occurrence,
 ) {
   final bloc = context.read<RecurringTransfertBloc>();
 
@@ -34,7 +34,7 @@ Future<void> openOccurrenceSheet(
               _ => '',
             };
 
-            return SalaryOccurrenceSheet(
+            return TransactionOccurrenceSheet(
               occurrence: occurrence,
               isLoading:
                   targetId == occurrence.occurrenceId ||

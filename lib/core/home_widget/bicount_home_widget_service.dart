@@ -49,6 +49,7 @@ class BicountHomeWidgetService extends ChangeNotifier {
       'bicount_widget_recent_item_amount_label';
   static const _recentItemAmountColorKey =
       'bicount_widget_recent_item_amount_color';
+
   /// Tells the native side which card to draw. Without it, "signed out" and
   /// "signed in with nothing yet" both arrive as a set of empty strings.
   static const _stateKey = 'bicount_widget_state';
@@ -325,15 +326,15 @@ class BicountHomeWidgetService extends ChangeNotifier {
     );
     await HomeWidget.saveWidgetData<String>(
       _monthDailyIncomeKey,
-      entry.monthDailyIncome.map((value) => value.toString()).join(
-        _listDelimiter,
-      ),
+      entry.monthDailyIncome
+          .map((value) => value.toString())
+          .join(_listDelimiter),
     );
     await HomeWidget.saveWidgetData<String>(
       _monthDailyExpenseKey,
-      entry.monthDailyExpense.map((value) => value.toString()).join(
-        _listDelimiter,
-      ),
+      entry.monthDailyExpense
+          .map((value) => value.toString())
+          .join(_listDelimiter),
     );
     await HomeWidget.saveWidgetData<String>(
       _monthCurveLabelKey,

@@ -1650,7 +1650,19 @@ class AppLocalizationsFr extends AppLocalizations {
   String get salaryReminderToggleHelper => 'Bicount vous demandera si le salaire a bien été reçu à la date prévue.';
 
   @override
-  String get salaryTrackingTitle => 'Rentrées régulières';
+  String get recurringExpenseConfirmBeforeCountingTitle => 'Confirmer chaque paiement avant de le compter';
+
+  @override
+  String get recurringExpenseConfirmBeforeCountingHelper => 'Désactivez cette option pour que Bicount enregistre automatiquement chaque paiement à l\'échéance.';
+
+  @override
+  String get recurringExpenseReminderToggleTitle => 'Me rappeler à l\'échéance';
+
+  @override
+  String get recurringExpenseReminderToggleHelper => 'Bicount vous demandera de confirmer le paiement à la date prévue.';
+
+  @override
+  String get salaryTrackingTitle => 'Paiements planifiés';
 
   @override
   String get salaryEmptyState => 'Créez un fond récurrent depuis Ajouter des fonds pour suivre les paiements attendus et les crédits confirmés.';
@@ -1736,6 +1748,47 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get salaryHomeCardTitle => 'Gestion des salaires';
+
+  @override
+  String get plannedPaymentsSegmentSalaries => 'Salaires';
+
+  @override
+  String get plannedPaymentsSegmentExpenses => 'Dépenses';
+
+  @override
+  String get plannedExpensePlansTitle => 'Dépenses planifiées';
+
+  @override
+  String get plannedExpenseRecentTitle => 'Paiements récents';
+
+  @override
+  String get plannedExpenseStatusPaid => 'Payé';
+
+  @override
+  String plannedExpensePaidOn(Object date) {
+    return 'Payé le $date';
+  }
+
+  @override
+  String get plannedExpenseConfirmPaymentCta => 'Confirmer le paiement effectué';
+
+  @override
+  String get plannedExpenseSetExactAmountPaid => 'Indiquez le montant exact payé.';
+
+  @override
+  String get plannedExpenseKeepAutomaticCta => 'Arrêter les rappels et enregistrer automatiquement';
+
+  @override
+  String get plannedExpenseAutomaticModeHelper => 'Ce paiement sera compté maintenant et les prochains seront enregistrés par le flux automatique du backend.';
+
+  @override
+  String get plannedExpenseReminderDisabledHelper => 'Les rappels sont déjà désactivés pour ce paiement.';
+
+  @override
+  String get plannedExpenseHomeCardTitle => 'Gestion des dépenses planifiées';
+
+  @override
+  String get plannedExpenseHomeCardNext => 'Prochain paiement planifié';
 
   @override
   String get salaryHomeCardAttention => 'Montant en attente';
@@ -2078,10 +2131,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get analysisWalletBalancesUnavailable => 'Les soldes des portefeuilles sont indisponibles.';
 
   @override
-  String get analysisRecurringCalendar => 'Calendrier des récurrences';
+  String get analysisRecurringCalendar => 'Calendrier budgétaire';
 
   @override
-  String get analysisRecurringBudget => 'Budget récurrent';
+  String get analysisRecurringBudget => 'Budget mensuel';
 
   @override
   String get analysisRecurringBudgetMonth => 'Mois';

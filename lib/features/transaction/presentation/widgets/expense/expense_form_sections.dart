@@ -133,6 +133,7 @@ extension _ExpenseFormSections on _ExpenseFormState {
               isRecurring: _isRecurring,
               frequency: _recurringFrequency,
               recurringTypeId: _recurringTypeId,
+              executionControls: _executionControls(context),
               typeOptions: TransactionTypes.expenseTypes,
               subtitle: context.l10n.recurringToggleSubtitleExpense,
               enabled: canEditAllFields,

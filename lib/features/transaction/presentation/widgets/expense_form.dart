@@ -3,6 +3,7 @@ import 'package:bicount/core/constants/backend_environment.dart';
 import 'package:bicount/features/wallet/presentation/widgets/wallet_picker.dart';
 import 'package:bicount/core/constants/constants.dart';
 import 'package:bicount/core/constants/friend_const.dart';
+import 'package:bicount/core/constants/state_app.dart';
 import 'package:bicount/core/constants/subscription_const.dart';
 import 'package:bicount/core/constants/transaction_types.dart';
 import 'package:bicount/core/errors/failure.dart';
@@ -23,6 +24,7 @@ import 'package:bicount/features/transaction/presentation/widgets/split_preview_
 import 'package:bicount/features/transaction/presentation/widgets/transfer_form_beneficiaries_section.dart';
 import 'package:bicount/features/transaction/presentation/widgets/transfer_form_beneficiary_list.dart';
 import 'package:bicount/features/transaction/presentation/widgets/transfer_form_debt_section.dart';
+import 'package:bicount/features/transaction/presentation/widgets/transfer_form_execution_section.dart';
 import 'package:bicount/features/transaction/presentation/widgets/transfer_form_recurring_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -33,6 +35,7 @@ import '../../../../core/themes/app_dimens.dart';
 import '../bloc/transaction_bloc.dart';
 import 'transaction_form_helpers.dart';
 
+part 'expense/expense_form_execution.dart';
 part 'expense/expense_form_helpers.dart';
 part 'expense/expense_form_interactions.dart';
 part 'expense/expense_form_prefill.dart';
@@ -91,6 +94,8 @@ class _ExpenseFormState extends State<ExpenseForm>
   bool canEditAllFields = true;
   int _recurringFrequency = Frequency.monthly;
   int _recurringTypeId = TransactionTypes.subscriptionCode;
+  int _recurringExecutionMode = AppExecutionMode.manualConfirmation;
+  bool _recurringReminderEnabled = true;
 
   @override
   UserModel? get transactionFormUser => widget.user;

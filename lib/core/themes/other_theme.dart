@@ -69,8 +69,7 @@ class OtherTheme extends ThemeExtension<OtherTheme> {
       analysisRevenue: analysisRevenue ?? this.analysisRevenue,
       analysisSalary: analysisSalary ?? this.analysisSalary,
       analysisExpense: analysisExpense ?? this.analysisExpense,
-      analysisSubscription:
-          analysisSubscription ?? this.analysisSubscription,
+      analysisSubscription: analysisSubscription ?? this.analysisSubscription,
       analysisDebt: analysisDebt ?? this.analysisDebt,
       analysisRepayment: analysisRepayment ?? this.analysisRepayment,
       analysisOther: analysisOther ?? this.analysisOther,
@@ -93,11 +92,7 @@ class OtherTheme extends ThemeExtension<OtherTheme> {
       service: Color.lerp(service, other.service, t),
       error: Color.lerp(error, other.error, t),
       success: Color.lerp(success, other.success, t),
-      analysisRevenue: Color.lerp(
-        analysisRevenue,
-        other.analysisRevenue,
-        t,
-      ),
+      analysisRevenue: Color.lerp(analysisRevenue, other.analysisRevenue, t),
       analysisSalary: Color.lerp(analysisSalary, other.analysisSalary, t),
       analysisExpense: Color.lerp(analysisExpense, other.analysisExpense, t),
       analysisSubscription: Color.lerp(

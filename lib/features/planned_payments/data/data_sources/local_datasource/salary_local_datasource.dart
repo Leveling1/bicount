@@ -1,6 +1,8 @@
-import 'package:bicount/features/salary/domain/entities/salary_occurrence_entity.dart';
+import 'package:bicount/features/planned_payments/domain/entities/transaction_occurrence_entity.dart';
 
 abstract class SalaryLocalDataSource {
-  Future<void> confirmSalaryOccurrence(SalaryOccurrenceEntity occurrence);
-  Future<void> continueSalaryAutomatically(SalaryOccurrenceEntity occurrence);
+  Future<void> confirmSalaryOccurrence(TransactionOccurrenceEntity occurrence);
+  Future<void> continueSalaryAutomatically(
+    TransactionOccurrenceEntity occurrence,
+  );
 }

@@ -1650,7 +1650,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get salaryReminderToggleHelper => 'Bicount will ask if the salary has been received when the due date arrives.';
 
   @override
-  String get salaryTrackingTitle => 'Regular Inflows';
+  String get recurringExpenseConfirmBeforeCountingTitle => 'Confirm each payment before counting it';
+
+  @override
+  String get recurringExpenseConfirmBeforeCountingHelper => 'Turn this off to let Bicount record each payment automatically when it is due.';
+
+  @override
+  String get recurringExpenseReminderToggleTitle => 'Remind me on the due date';
+
+  @override
+  String get recurringExpenseReminderToggleHelper => 'Bicount will ask you to confirm the payment when the due date arrives.';
+
+  @override
+  String get salaryTrackingTitle => 'Planned Payments';
 
   @override
   String get salaryEmptyState => 'Create a recurring funding from Add funds to follow expected payments and confirmed credits.';
@@ -1736,6 +1748,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get salaryHomeCardTitle => 'Salary Management';
+
+  @override
+  String get plannedPaymentsSegmentSalaries => 'Salaries';
+
+  @override
+  String get plannedPaymentsSegmentExpenses => 'Expenses';
+
+  @override
+  String get plannedExpensePlansTitle => 'Scheduled Expenses';
+
+  @override
+  String get plannedExpenseRecentTitle => 'Recent Payments';
+
+  @override
+  String get plannedExpenseStatusPaid => 'Paid';
+
+  @override
+  String plannedExpensePaidOn(Object date) {
+    return 'Paid on $date';
+  }
+
+  @override
+  String get plannedExpenseConfirmPaymentCta => 'Confirm payment made';
+
+  @override
+  String get plannedExpenseSetExactAmountPaid => 'Set the exact amount paid.';
+
+  @override
+  String get plannedExpenseKeepAutomaticCta => 'Stop reminders and record automatically';
+
+  @override
+  String get plannedExpenseAutomaticModeHelper => 'This payment will be counted now and future payments will be recorded by the automatic backend flow.';
+
+  @override
+  String get plannedExpenseReminderDisabledHelper => 'Reminders are already disabled for this payment.';
+
+  @override
+  String get plannedExpenseHomeCardTitle => 'Planned Expense Management';
+
+  @override
+  String get plannedExpenseHomeCardNext => 'Next planned payment';
 
   @override
   String get salaryHomeCardAttention => 'Pending amount';
@@ -2078,10 +2131,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get analysisWalletBalancesUnavailable => 'Wallet balances are unavailable.';
 
   @override
-  String get analysisRecurringCalendar => 'Recurring calendar';
+  String get analysisRecurringCalendar => 'Budget calendar';
 
   @override
-  String get analysisRecurringBudget => 'Recurring budget';
+  String get analysisRecurringBudget => 'Monthly budget';
 
   @override
   String get analysisRecurringBudgetMonth => 'Month';

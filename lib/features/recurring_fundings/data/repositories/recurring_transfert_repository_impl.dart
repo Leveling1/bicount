@@ -4,7 +4,7 @@ import 'package:bicount/features/recurring_fundings/data/models/recurring_transf
 import 'package:bicount/features/recurring_fundings/domain/entities/recurring_plan_pause_action.dart';
 import 'package:bicount/features/recurring_fundings/domain/entities/update_recurring_transfert_request_entity.dart';
 import 'package:bicount/features/recurring_fundings/domain/repositories/recurring_transfert_repository.dart';
-import 'package:bicount/features/salary/domain/entities/salary_occurrence_entity.dart';
+import 'package:bicount/features/planned_payments/domain/entities/transaction_occurrence_entity.dart';
 import 'package:flutter/foundation.dart';
 
 class RecurringTransfertRepositoryImpl implements RecurringTransfertRepository {
@@ -64,7 +64,7 @@ class RecurringTransfertRepositoryImpl implements RecurringTransfertRepository {
 
   @override
   Future<void> confirmSalaryOccurrence(
-    SalaryOccurrenceEntity occurrence, {
+    TransactionOccurrenceEntity occurrence, {
     required double confirmedAmount,
     required String confirmedCurrency,
     String? walletId,

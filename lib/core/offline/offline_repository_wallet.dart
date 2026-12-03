@@ -132,8 +132,9 @@ extension OfflineRepositoryWallet on Repository {
           codec.localTable,
           {
             operation.payload['p_is_sender'] == true
-                ? 'sender_wallet_id'
-                : 'beneficiary_wallet_id': null,
+                    ? 'sender_wallet_id'
+                    : 'beneficiary_wallet_id':
+                null,
           },
           where: 'tid = ?',
           whereArgs: [operation.recordId],

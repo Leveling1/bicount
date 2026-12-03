@@ -1,5 +1,5 @@
 import 'package:bicount/features/main/domain/entities/main_entity.dart';
-import 'package:bicount/features/salary/presentation/widgets/home_salary_status_card.dart';
+import 'package:bicount/features/planned_payments/presentation/widgets/home_transaction_status_card.dart';
 import 'package:flutter/material.dart';
 
 class HomeRecurringFundingsStatusCard extends StatelessWidget {
@@ -14,6 +14,6 @@ class HomeRecurringFundingsStatusCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return HomeSalaryStatusCard(data: data, onTap: onTap);
+    return HomeTransactionStatusCard(data: data, onTap: onTap);
   }
 }

@@ -6,15 +6,15 @@ import 'package:bicount/core/utils/date_format_utils.dart';
 import 'package:bicount/core/utils/number_format_utils.dart';
 import 'package:bicount/core/widgets/custom_amount_field.dart';
 import 'package:bicount/core/widgets/details_card.dart';
-import 'package:bicount/features/salary/domain/entities/salary_occurrence_entity.dart';
-import 'package:bicount/features/salary/presentation/widgets/salary_status_badge.dart';
+import 'package:bicount/features/planned_payments/domain/entities/transaction_occurrence_entity.dart';
+import 'package:bicount/features/planned_payments/presentation/widgets/transaction_status_badge.dart';
 import 'package:bicount/features/wallet/presentation/widgets/wallet_picker.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/widgets/custom_button.dart';
 
-class SalaryOccurrenceSheet extends StatefulWidget {
-  const SalaryOccurrenceSheet({
+class TransactionOccurrenceSheet extends StatefulWidget {
+  const TransactionOccurrenceSheet({
     super.key,
     required this.occurrence,
     required this.isLoading,
@@ -22,7 +22,7 @@ class SalaryOccurrenceSheet extends StatefulWidget {
     required this.onAutomaticModePressed,
   });
 
-  final SalaryOccurrenceEntity occurrence;
+  final TransactionOccurrenceEntity occurrence;
   final bool isLoading;
   final void Function(
     double confirmedAmount,
@@ -38,10 +38,12 @@ class SalaryOccurrenceSheet extends StatefulWidget {
   onAutomaticModePressed;
 
   @override
-  State<SalaryOccurrenceSheet> createState() => _SalaryOccurrenceSheetState();
+  State<TransactionOccurrenceSheet> createState() =>
+      _TransactionOccurrenceSheetState();
 }
 
-class _SalaryOccurrenceSheetState extends State<SalaryOccurrenceSheet> {
+class _TransactionOccurrenceSheetState
+    extends State<TransactionOccurrenceSheet> {
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _amountController;
   late final TextEditingController _currencyController;
@@ -103,8 +105,11 @@ class _SalaryOccurrenceSheetState extends State<SalaryOccurrenceSheet> {
             style: Theme.of(context).textTheme.headlineLarge,
           ),
           const SizedBox(height: AppDimens.spacingSmall),
-          SalaryStatusBadge(
-            label: context.salaryOccurrenceStateLabel(occurrence.state),
+          TransactionStatusBadge(
+            label: context.salaryOccurrenceStateLabel(
+              occurrence.state,
+              isExpense: occurrence.isExpense,
+            ),
             color: Theme.of(context).primaryColor,
           ),
           DetailsCard(
@@ -129,7 +134,9 @@ class _SalaryOccurrenceSheetState extends State<SalaryOccurrenceSheet> {
                 if (occurrence.receivedDate != null) ...[
                   const SizedBox(height: AppDimens.spacingExtraSmall),
                   Text(
-                    context.l10n.salaryReceivedOn(
+                    context.occurrencePaidOn(
+                      occurrence.isExpense,
+
                       formatDate(occurrence.receivedDate!),
                     ),
                   ),
@@ -157,39 +164,53 @@ class _SalaryOccurrenceSheetState extends State<SalaryOccurrenceSheet> {
             ),
             const SizedBox(height: AppDimens.spacingSmall),
             Text(
-              context.l10n.transactionSetExactAmountReceived,
+              occurrence.isExpense
+                  ? context.l10n.plannedExpenseSetExactAmountPaid
+                  : context.l10n.transactionSetExactAmountReceived,
               style: Theme.of(context).textTheme.bodySmall,
             ),
             if (BackendEnvironment.walletsEnabled) ...[
               AppDimens.spacerMedium,
               WalletCornerTheme(
                 child: WalletPicker(
-                  label: context.l10n.walletTo,
+                  label: occurrence.isExpense
+                      ? context.l10n.walletFrom
+                      : context.l10n.walletTo,
                   useSharedMenu: true,
                   value:
                       _walletId ??
-                      occurrence.recurringTransfert.beneficiaryWalletId,
+                      (occurrence.isExpense
+                          ? occurrence.recurringTransfert.senderWalletId
+                          : occurrence.recurringTransfert.beneficiaryWalletId),
                   onChanged: (id) => setState(() => _walletId = id),
                 ),
               ),
             ],
             const SizedBox(height: AppDimens.spacingMedium),
             CustomButton(
-              text: context.l10n.salaryConfirmPaymentCta,
+              text: occurrence.isExpense
+                  ? context.l10n.plannedExpenseConfirmPaymentCta
+                  : context.l10n.salaryConfirmPaymentCta,
               onPressed: () => _submit(widget.onConfirmPressed),
               loading: widget.isLoading,
             ),
             const SizedBox(height: AppDimens.spacingSmall),
             CustomOutlinedButton(
               onPressed: () => _submit(widget.onAutomaticModePressed),
-              text: context.l10n.salaryKeepAutomaticCta,
+              text: occurrence.isExpense
+                  ? context.l10n.plannedExpenseKeepAutomaticCta
+                  : context.l10n.salaryKeepAutomaticCta,
               loading: widget.isLoading,
             ),
             const SizedBox(height: AppDimens.spacingSmall),
             Text(
               occurrence.remindersEnabled
-                  ? context.l10n.salaryAutomaticModeHelper
-                  : context.l10n.salaryReminderDisabledHelper,
+                  ? (occurrence.isExpense
+                        ? context.l10n.plannedExpenseAutomaticModeHelper
+                        : context.l10n.salaryAutomaticModeHelper)
+                  : (occurrence.isExpense
+                        ? context.l10n.plannedExpenseReminderDisabledHelper
+                        : context.l10n.salaryReminderDisabledHelper),
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ],

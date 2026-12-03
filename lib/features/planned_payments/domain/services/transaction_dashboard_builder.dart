@@ -5,14 +5,14 @@ import 'package:bicount/features/currency/domain/entities/currency_config_entity
 import 'package:bicount/features/currency/domain/services/currency_amount_service.dart';
 import 'package:bicount/features/recurring_fundings/data/models/recurring_transfert.model.dart';
 import 'package:bicount/features/recurring_fundings/domain/services/recurring_plan_schedule.dart';
-import 'package:bicount/features/salary/domain/entities/salary_dashboard_entity.dart';
-import 'package:bicount/features/salary/domain/entities/salary_occurrence_entity.dart';
-import 'package:bicount/features/salary/domain/entities/salary_plan_summary_entity.dart';
+import 'package:bicount/features/planned_payments/domain/entities/transaction_dashboard_entity.dart';
+import 'package:bicount/features/planned_payments/domain/entities/transaction_occurrence_entity.dart';
+import 'package:bicount/features/planned_payments/domain/entities/transaction_plan_summary_entity.dart';
 import 'package:bicount/features/transaction/data/models/transaction.model.dart';
 import 'package:intl/intl.dart';
 
-class SalaryDashboardBuilder {
-  const SalaryDashboardBuilder({
+class TransactionDashboardBuilder {
+  const TransactionDashboardBuilder({
     this.scheduleService = const RecurringFundingScheduleService(),
     this.currencyAmountService = const CurrencyAmountService(),
   });
@@ -20,10 +20,11 @@ class SalaryDashboardBuilder {
   final RecurringFundingScheduleService scheduleService;
   final CurrencyAmountService currencyAmountService;
 
-  SalaryDashboardEntity build({
+  TransactionDashboardEntity build({
     required List<RecurringTransfertModel> recurringTransferts,
     required List<TransactionModel> transactions,
     required CurrencyConfigEntity currencyConfig,
+    Set<int> planTypeIds = const {TransactionTypes.salaryCode},
     DateTime? now,
   }) {
     final today = scheduleService.startOfDay(now ?? DateTime.now());
@@ -48,9 +49,9 @@ class SalaryDashboardBuilder {
           .add(scheduleService.startOfDay(occurrenceDate));
     }
 
-    final plans = <SalaryPlanSummaryEntity>[];
-    final attention = <SalaryOccurrenceEntity>[];
-    final received = <SalaryOccurrenceEntity>[];
+    final plans = <TransactionPlanSummaryEntity>[];
+    final attention = <TransactionOccurrenceEntity>[];
+    final received = <TransactionOccurrenceEntity>[];
     double dueTodayAmount = 0;
     double overdueAmount = 0;
     int dueTodayCount = 0;
@@ -60,8 +61,7 @@ class SalaryDashboardBuilder {
         recurringTransferts
             .where(
               (item) =>
-                  item.recurringTransfertTypeId ==
-                      TransactionTypes.salaryCode &&
+                  planTypeIds.contains(item.recurringTransfertTypeId) &&
                   item.hasSchedule,
             )
             .toList()
@@ -113,7 +113,7 @@ class SalaryDashboardBuilder {
       );
 
       plans.add(
-        SalaryPlanSummaryEntity(
+        TransactionPlanSummaryEntity(
           recurringTransfert: plan,
           nextExpectedDate: plan.isPaused
               ? null
@@ -154,7 +154,7 @@ class SalaryDashboardBuilder {
               current == null || value.isBefore(current) ? value : current,
         );
 
-    return SalaryDashboardEntity(
+    return TransactionDashboardEntity(
       plans: plans,
       attentionOccurrences: attention,
       recentReceivedOccurrences: received.take(6).toList(growable: false),
@@ -166,7 +166,7 @@ class SalaryDashboardBuilder {
     );
   }
 
-  List<SalaryOccurrenceEntity> _buildPlanOccurrences({
+  List<TransactionOccurrenceEntity> _buildPlanOccurrences({
     required RecurringTransfertModel recurringTransfert,
     required Map<String, TransactionModel> transactionsByOccurrenceKey,
     required CurrencyConfigEntity currencyConfig,
@@ -198,7 +198,7 @@ class SalaryDashboardBuilder {
     ];
   }
 
-  SalaryOccurrenceEntity _buildOccurrence({
+  TransactionOccurrenceEntity _buildOccurrence({
     required RecurringTransfertModel recurringTransfert,
     required DateTime expectedDate,
     required Map<String, TransactionModel> transactionsByOccurrenceKey,
@@ -222,7 +222,7 @@ class SalaryDashboardBuilder {
             currencyConfig,
           );
 
-    return SalaryOccurrenceEntity(
+    return TransactionOccurrenceEntity(
       occurrenceId: occurrenceId,
       recurringTransfert: recurringTransfert,
       receivedTransaction: receivedTransaction,
@@ -246,7 +246,7 @@ class SalaryDashboardBuilder {
   }
 
   DateTime? _resolveNextExpectedDate({
-    required List<SalaryOccurrenceEntity> occurrences,
+    required List<TransactionOccurrenceEntity> occurrences,
     required DateTime today,
   }) {
     for (final occurrence in occurrences) {

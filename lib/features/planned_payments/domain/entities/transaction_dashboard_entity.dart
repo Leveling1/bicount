@@ -1,9 +1,9 @@
-import 'package:bicount/features/salary/domain/entities/salary_occurrence_entity.dart';
-import 'package:bicount/features/salary/domain/entities/salary_plan_summary_entity.dart';
+import 'package:bicount/features/planned_payments/domain/entities/transaction_occurrence_entity.dart';
+import 'package:bicount/features/planned_payments/domain/entities/transaction_plan_summary_entity.dart';
 import 'package:equatable/equatable.dart';
 
-class SalaryDashboardEntity extends Equatable {
-  const SalaryDashboardEntity({
+class TransactionDashboardEntity extends Equatable {
+  const TransactionDashboardEntity({
     required this.plans,
     required this.attentionOccurrences,
     required this.recentReceivedOccurrences,
@@ -14,9 +14,9 @@ class SalaryDashboardEntity extends Equatable {
     required this.nextExpectedDate,
   });
 
-  final List<SalaryPlanSummaryEntity> plans;
-  final List<SalaryOccurrenceEntity> attentionOccurrences;
-  final List<SalaryOccurrenceEntity> recentReceivedOccurrences;
+  final List<TransactionPlanSummaryEntity> plans;
+  final List<TransactionOccurrenceEntity> attentionOccurrences;
+  final List<TransactionOccurrenceEntity> recentReceivedOccurrences;
   final double dueTodayAmount;
   final double overdueAmount;
   final int dueTodayCount;

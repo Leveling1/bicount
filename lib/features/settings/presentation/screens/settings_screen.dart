@@ -35,9 +35,7 @@ class SettingsScreen extends StatelessWidget {
       },
       child: Scaffold(
         appBar: CustomAppBar(title: context.l10n.settingsTitle),
-        body: SafeArea(
-          child: const SettingsContent(),
-        ),
+        body: SafeArea(child: const SettingsContent()),
       ),
     );
   }

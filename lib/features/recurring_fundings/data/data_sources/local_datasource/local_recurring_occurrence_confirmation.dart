@@ -2,7 +2,7 @@ part of 'local_recurring_transfert_data_source_impl.dart';
 
 extension on LocalRecurringTransfertDataSourceImpl {
   Future<void> _confirmOccurrence(
-    SalaryOccurrenceEntity occurrence, {
+    TransactionOccurrenceEntity occurrence, {
     required double confirmedAmount,
     required String confirmedCurrency,
     String? walletId,
@@ -18,6 +18,9 @@ extension on LocalRecurringTransfertDataSourceImpl {
       throw StateError('Recurring occurrence is unavailable.');
     }
 
+    final isExpense =
+        currentPlan.recurringTransfertTypeId ==
+        TransactionTypes.otherRecurringExpenseCode;
     final existingTransaction = await _findOccurrenceTransaction(
       currentPlan.recurringTransfertId ?? '',
       occurrence.expectedDate,
@@ -33,9 +36,13 @@ extension on LocalRecurringTransfertDataSourceImpl {
         name: currentPlan.title,
         type: currentPlan.recurringTransfertTypeId,
         beneficiaryId: currentPlan.beneficiaryId,
-        beneficiaryWalletId: walletId ?? currentPlan.beneficiaryWalletId,
+        beneficiaryWalletId: isExpense
+            ? currentPlan.beneficiaryWalletId
+            : walletId ?? currentPlan.beneficiaryWalletId,
         senderId: currentPlan.senderId,
-        senderWalletId: currentPlan.senderWalletId,
+        senderWalletId: isExpense
+            ? walletId ?? currentPlan.senderWalletId
+            : currentPlan.senderWalletId,
         date: _scheduleService
             .mergeDateWithCurrentTime(occurrence.expectedDate)
             .toIso8601String(),
@@ -80,10 +87,12 @@ extension on LocalRecurringTransfertDataSourceImpl {
         amount: currentPlan.amount,
         currency: currentPlan.currency,
         senderId: currentPlan.senderId,
-        senderWalletId: currentPlan.senderWalletId,
+        senderWalletId:
+            (switchToAutomatic && isExpense ? walletId : null) ??
+            currentPlan.senderWalletId,
         beneficiaryId: currentPlan.beneficiaryId,
         beneficiaryWalletId:
-            (switchToAutomatic ? walletId : null) ??
+            (switchToAutomatic && !isExpense ? walletId : null) ??
             currentPlan.beneficiaryWalletId,
         frequency: currentPlan.frequency,
         startDate: currentPlan.startDate,

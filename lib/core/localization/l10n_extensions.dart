@@ -92,14 +92,19 @@ extension L10nBuildContextX on BuildContext {
     }
   }
 
-  String salaryOccurrenceStateLabel(int state) {
+  String occurrencePaidOn(bool isExpense, String date) =>
+      isExpense ? l10n.plannedExpensePaidOn(date) : l10n.salaryReceivedOn(date);
+
+  String salaryOccurrenceStateLabel(int state, {bool isExpense = false}) {
     switch (AppSalaryOccurrenceState.normalize(state)) {
       case AppSalaryOccurrenceState.dueToday:
         return l10n.salaryStatusDueToday;
       case AppSalaryOccurrenceState.overdue:
         return l10n.salaryStatusOverdue;
       case AppSalaryOccurrenceState.received:
-        return l10n.salaryStatusReceived;
+        return isExpense
+            ? l10n.plannedExpenseStatusPaid
+            : l10n.salaryStatusReceived;
       case AppSalaryOccurrenceState.upcoming:
       default:
         return l10n.salaryStatusUpcoming;

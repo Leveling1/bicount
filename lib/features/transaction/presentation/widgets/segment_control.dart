@@ -17,9 +17,16 @@ class SegmentedControlController extends ChangeNotifier {
 }
 
 class SegmentedControlWidget extends StatefulWidget {
-  const SegmentedControlWidget({super.key, required this.controller});
+  const SegmentedControlWidget({
+    super.key,
+    required this.controller,
+    this.labels,
+  });
 
   final SegmentedControlController controller;
+
+  /// Two segment labels. Defaults to the expense and income labels.
+  final List<String>? labels;
 
   @override
   State<SegmentedControlWidget> createState() => _SegmentedControlWidgetState();
@@ -151,13 +158,15 @@ class _SegmentedControlWidgetState extends State<SegmentedControlWidget> {
                         children: [
                           Expanded(
                             child: _buildSegment(
-                              context.l10n.transactionTypeExpense,
+                              widget.labels?[0] ??
+                                  context.l10n.transactionTypeExpense,
                               0,
                             ),
                           ),
                           Expanded(
                             child: _buildSegment(
-                              context.l10n.transactionTypeIncome,
+                              widget.labels?[1] ??
+                                  context.l10n.transactionTypeIncome,
                               1,
                             ),
                           ),

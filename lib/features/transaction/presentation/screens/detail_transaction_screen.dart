@@ -18,8 +18,8 @@ import 'package:bicount/features/debt/presentation/screens/debt_screen_helpers.d
 import 'package:bicount/features/main/presentation/bloc/main_bloc.dart';
 import 'package:bicount/features/recurring_fundings/data/repositories/recurring_transfert_repository_impl.dart';
 import 'package:bicount/features/recurring_fundings/presentation/bloc/recurring_transfert_bloc.dart';
-import 'package:bicount/features/salary/domain/entities/salary_occurrence_entity.dart';
-import 'package:bicount/features/salary/domain/services/salary_dashboard_builder.dart';
+import 'package:bicount/features/planned_payments/domain/entities/transaction_occurrence_entity.dart';
+import 'package:bicount/features/planned_payments/domain/services/transaction_dashboard_builder.dart';
 import 'package:bicount/features/transaction/presentation/bloc/transaction_bloc.dart';
 import 'package:bicount/features/transaction/presentation/widgets/transaction_detail_content.dart';
 import 'package:bicount/features/transaction/presentation/widgets/expense_form.dart';

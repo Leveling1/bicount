@@ -119,6 +119,8 @@ extension _ExpenseFormSubmission on _ExpenseFormState {
             ? _recurringFrequency
             : null,
         recurringTypeId: _isRecurring && !_isDebt ? _recurringTypeId : null,
+        recurringExecutionMode: _selectedRecurringExecutionMode,
+        recurringReminderEnabled: _selectedRecurringReminderEnabled,
         isDebt: _isDebt,
         debtDueDate: _isDebt ? resolveFormDateToIso(_debtDueDate.text) : null,
         debtExpectedRepaymentAmount: _isDebt ? expectedRepaymentAmount : null,

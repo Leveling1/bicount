@@ -8,7 +8,7 @@ import 'package:bicount/features/main/domain/entities/main_entity.dart';
 import 'package:bicount/features/recurring_fundings/domain/entities/recurring_plan_scope.dart';
 import 'package:bicount/features/recurring_fundings/domain/entities/recurring_plan_summary_entity.dart';
 import 'package:bicount/features/recurring_fundings/presentation/widgets/recurring_plan_pause_history.dart';
-import 'package:bicount/features/salary/presentation/widgets/salary_status_badge.dart';
+import 'package:bicount/features/planned_payments/presentation/widgets/transaction_status_badge.dart';
 import 'package:bicount/features/subscription/presentation/widgets/meta_pill.dart';
 import 'package:bicount/features/transaction/presentation/widgets/transaction_detail_actions.dart';
 import 'package:flutter/material.dart';
@@ -55,7 +55,7 @@ class RecurringPlanDetailView extends StatelessWidget {
           style: Theme.of(context).textTheme.headlineLarge,
         ),
         const SizedBox(height: AppDimens.spacingSmall),
-        SalaryStatusBadge(
+        TransactionStatusBadge(
           label: summary.isPaused
               ? context.l10n.recurringPlanPaused
               : summary.isActive

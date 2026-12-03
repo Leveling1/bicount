@@ -146,16 +146,32 @@ class TransactionRepositoryImpl extends TransactionRepository {
     return transaction.recurringTypeId ?? transaction.transactionType;
   }
 
+  /// A plan the user must confirm is only a template at creation time. Its
+  /// first occurrence is counted once confirmed, never before.
   bool _shouldSaveRecurringLedgerRows(
     CreateTransactionRequestEntity transaction,
   ) {
-    return !_isRecurringSalary(transaction);
+    if (_isRecurringSalary(transaction)) {
+      return false;
+    }
+    if (_isRecurringOtherExpense(transaction)) {
+      return !AppExecutionMode.requiresConfirmation(
+        _resolveRecurringExecutionMode(transaction),
+      );
+    }
+
+    return true;
   }
 
   int _resolveRecurringExecutionMode(
     CreateTransactionRequestEntity transaction,
   ) {
-    if (_isRecurringSalary(transaction)) {
+    if (_isRecurringSubscription(transaction)) {
+      return AppExecutionMode.backendAutomatic;
+    }
+
+    if (_isRecurringSalary(transaction) ||
+        _isRecurringOtherExpense(transaction)) {
       return AppExecutionMode.normalize(transaction.recurringExecutionMode);
     }
 
@@ -166,8 +182,7 @@ class TransactionRepositoryImpl extends TransactionRepository {
     CreateTransactionRequestEntity transaction,
     int executionMode,
   ) {
-    if (_isRecurringSalary(transaction) &&
-        AppExecutionMode.isAutomatic(executionMode)) {
+    if (AppExecutionMode.isAutomatic(executionMode)) {
       return false;
     }
 
@@ -177,6 +192,17 @@ class TransactionRepositoryImpl extends TransactionRepository {
   bool _isRecurringSalary(CreateTransactionRequestEntity transaction) {
     return transaction.isRecurring &&
         transaction.recurringTypeId == TransactionTypes.salaryCode;
+  }
+
+  bool _isRecurringSubscription(CreateTransactionRequestEntity transaction) {
+    return transaction.isRecurring &&
+        transaction.recurringTypeId == TransactionTypes.subscriptionCode;
+  }
+
+  bool _isRecurringOtherExpense(CreateTransactionRequestEntity transaction) {
+    return transaction.isRecurring &&
+        transaction.recurringTypeId ==
+            TransactionTypes.otherRecurringExpenseCode;
   }
 }
 

@@ -58,7 +58,11 @@ void showLanguageSettingsSheet(BuildContext context, LocaleState state) {
   );
 }
 
-void showCurrencySettingsSheet(BuildContext context, CurrencyState state, int connectionState) {
+void showCurrencySettingsSheet(
+  BuildContext context,
+  CurrencyState state,
+  int connectionState,
+) {
   showSettingsSheet(
     context,
     SettingsOptionSheet<AppCurrencyEntity>(

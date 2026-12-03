@@ -71,7 +71,9 @@ extension on _DetailTransactionScreenState {
   // A salary transaction is only ever recorded once its occurrence has
   // already been confirmed, so this looks for the *next* occurrence of the
   // same recurring plan that is still awaiting confirmation.
-  SalaryOccurrenceEntity? _findPendingSalaryOccurrence(BuildContext context) {
+  TransactionOccurrenceEntity? _findPendingSalaryOccurrence(
+    BuildContext context,
+  ) {
     final transactionDetail = widget.transaction.transactionDetail;
     if (transactionDetail.type != TransactionTypes.salaryCode) {
       return null;
@@ -88,7 +90,7 @@ extension on _DetailTransactionScreenState {
     }
 
     final currencyConfig = context.read<CurrencyCubit>().state.config;
-    final dashboard = const SalaryDashboardBuilder().build(
+    final dashboard = const TransactionDashboardBuilder().build(
       recurringTransferts: mainState.startData.recurringTransferts,
       transactions: mainState.startData.transactions,
       currencyConfig: currencyConfig,

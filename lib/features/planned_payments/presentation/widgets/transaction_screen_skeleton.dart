@@ -2,8 +2,8 @@ import 'package:bicount/core/themes/app_dimens.dart';
 import 'package:bicount/core/widgets/bicount_skeleton.dart';
 import 'package:flutter/material.dart';
 
-class SalaryScreenSkeleton extends StatelessWidget {
-  const SalaryScreenSkeleton({super.key});
+class TransactionScreenSkeleton extends StatelessWidget {
+  const TransactionScreenSkeleton({super.key});
 
   @override
   Widget build(BuildContext context) {

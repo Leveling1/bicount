@@ -4,6 +4,7 @@ import 'package:bicount/core/constants/transaction_types.dart';
 import 'package:bicount/core/localization/l10n_extensions.dart';
 import 'package:bicount/core/themes/app_dimens.dart';
 import 'package:bicount/core/widgets/custom_choice_chip.dart';
+import 'package:bicount/features/transaction/presentation/widgets/transfer_form_execution_section.dart';
 import 'package:flutter/material.dart';
 
 /// Recurring toggle + animated frequency / type selectors shared by both
@@ -20,10 +21,7 @@ class TransferFormRecurringSection extends StatelessWidget {
     required this.onTypeChanged,
     required this.subtitle,
     this.enabled = true,
-    this.salaryRequiresConfirmation,
-    this.salaryReminderEnabled,
-    this.onSalaryRequiresConfirmationChanged,
-    this.onSalaryReminderChanged,
+    this.executionControls,
   });
 
   final bool isRecurring;
@@ -35,10 +33,9 @@ class TransferFormRecurringSection extends StatelessWidget {
   final ValueChanged<int> onTypeChanged;
   final String subtitle;
   final bool enabled;
-  final bool? salaryRequiresConfirmation;
-  final bool? salaryReminderEnabled;
-  final ValueChanged<bool>? onSalaryRequiresConfirmationChanged;
-  final ValueChanged<bool>? onSalaryReminderChanged;
+
+  /// Execution-mode switches. Null when the plan type has a fixed mode.
+  final TransferFormExecutionControls? executionControls;
 
   @override
   Widget build(BuildContext context) {
@@ -69,14 +66,10 @@ class TransferFormRecurringSection extends StatelessWidget {
               ? _RecurringOptions(
                   frequency: frequency,
                   recurringTypeId: recurringTypeId,
-                  salaryRequiresConfirmation: salaryRequiresConfirmation,
-                  salaryReminderEnabled: salaryReminderEnabled,
+                  executionControls: executionControls,
                   typeOptions: typeOptions,
                   onFrequencyChanged: onFrequencyChanged,
                   onTypeChanged: onTypeChanged,
-                  onSalaryRequiresConfirmationChanged:
-                      onSalaryRequiresConfirmationChanged,
-                  onSalaryReminderChanged: onSalaryReminderChanged,
                 )
               : const SizedBox.shrink(),
         ),
@@ -92,10 +85,7 @@ class _RecurringOptions extends StatelessWidget {
     required this.typeOptions,
     required this.onFrequencyChanged,
     required this.onTypeChanged,
-    this.salaryRequiresConfirmation,
-    this.salaryReminderEnabled,
-    this.onSalaryRequiresConfirmationChanged,
-    this.onSalaryReminderChanged,
+    this.executionControls,
   });
 
   final int frequency;
@@ -103,19 +93,11 @@ class _RecurringOptions extends StatelessWidget {
   final List<int> typeOptions;
   final ValueChanged<int> onFrequencyChanged;
   final ValueChanged<int> onTypeChanged;
-  final bool? salaryRequiresConfirmation;
-  final bool? salaryReminderEnabled;
-  final ValueChanged<bool>? onSalaryRequiresConfirmationChanged;
-  final ValueChanged<bool>? onSalaryReminderChanged;
+  final TransferFormExecutionControls? executionControls;
 
   @override
   Widget build(BuildContext context) {
-    final showSalaryControls =
-        recurringTypeId == TransactionTypes.salaryCode &&
-        salaryRequiresConfirmation != null &&
-        salaryReminderEnabled != null &&
-        onSalaryRequiresConfirmationChanged != null &&
-        onSalaryReminderChanged != null;
+    final controls = executionControls;
 
     return Padding(
       padding: const EdgeInsets.only(top: AppDimens.paddingSmall),
@@ -132,71 +114,12 @@ class _RecurringOptions extends StatelessWidget {
             options: typeOptions,
             onChanged: onTypeChanged,
           ),
-          if (showSalaryControls) ...[
+          if (controls != null) ...[
             AppDimens.spacerMedium,
-            _SalaryExecutionSection(
-              requiresConfirmation: salaryRequiresConfirmation!,
-              reminderEnabled: salaryReminderEnabled!,
-              onRequiresConfirmationChanged:
-                  onSalaryRequiresConfirmationChanged!,
-              onReminderChanged: onSalaryReminderChanged!,
-            ),
+            TransferFormExecutionSection(controls: controls),
           ],
         ],
       ),
-    );
-  }
-}
-
-class _SalaryExecutionSection extends StatelessWidget {
-  const _SalaryExecutionSection({
-    required this.requiresConfirmation,
-    required this.reminderEnabled,
-    required this.onRequiresConfirmationChanged,
-    required this.onReminderChanged,
-  });
-
-  final bool requiresConfirmation;
-  final bool reminderEnabled;
-  final ValueChanged<bool> onRequiresConfirmationChanged;
-  final ValueChanged<bool> onReminderChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: [
-        BicountPressable.control(
-          child: SwitchListTile.adaptive(
-            value: requiresConfirmation,
-            onChanged: onRequiresConfirmationChanged,
-            title: Text(
-              context.l10n.salaryConfirmBeforeCountingTitle,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-            subtitle: Text(
-              context.l10n.salaryConfirmBeforeCountingHelper,
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            contentPadding: EdgeInsets.zero,
-          ),
-        ),
-        if (requiresConfirmation)
-          BicountPressable.control(
-            child: SwitchListTile.adaptive(
-              value: reminderEnabled,
-              onChanged: onReminderChanged,
-              title: Text(
-                context.l10n.salaryReminderToggleTitle,
-                style: Theme.of(context).textTheme.bodyMedium,
-              ),
-              subtitle: Text(
-                context.l10n.salaryReminderToggleHelper,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              contentPadding: EdgeInsets.zero,
-            ),
-          ),
-      ],
     );
   }
 }

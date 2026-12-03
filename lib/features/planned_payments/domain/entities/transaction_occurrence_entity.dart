@@ -4,8 +4,8 @@ import 'package:bicount/features/recurring_fundings/data/models/recurring_transf
 import 'package:bicount/features/transaction/data/models/transaction.model.dart';
 import 'package:equatable/equatable.dart';
 
-class SalaryOccurrenceEntity extends Equatable {
-  const SalaryOccurrenceEntity({
+class TransactionOccurrenceEntity extends Equatable {
+  const TransactionOccurrenceEntity({
     required this.occurrenceId,
     required this.recurringTransfert,
     required this.expectedDate,
@@ -33,9 +33,13 @@ class SalaryOccurrenceEntity extends Equatable {
   bool get isOverdue => state == AppSalaryOccurrenceState.overdue;
   bool get isDueToday => state == AppSalaryOccurrenceState.dueToday;
   bool get isUpcoming => state == AppSalaryOccurrenceState.upcoming;
-  bool get requiresConfirmation =>
+  bool get isExpense =>
       recurringTransfert.recurringTransfertTypeId ==
-          TransactionTypes.salaryCode &&
+      TransactionTypes.otherRecurringExpenseCode;
+  bool get requiresConfirmation =>
+      (recurringTransfert.recurringTransfertTypeId ==
+              TransactionTypes.salaryCode ||
+          isExpense) &&
       AppExecutionMode.requiresConfirmation(recurringTransfert.executionMode);
   bool get remindersEnabled =>
       !recurringTransfert.isPaused && recurringTransfert.reminderEnabled;

@@ -15,7 +15,7 @@ class LocalNotificationDataSourceImpl implements NotificationLocalDataSource {
 
   @override
   Future<void> cancelSubscriptionReminder(String subscriptionId) async {
-    await plugin.cancel(id:_subscriptionNotificationId(subscriptionId));
+    await plugin.cancel(id: _subscriptionNotificationId(subscriptionId));
   }
 
   @override
@@ -33,7 +33,10 @@ class LocalNotificationDataSourceImpl implements NotificationLocalDataSource {
     );
 
     await plugin.initialize(
-      settings:const InitializationSettings(android: androidSettings, iOS: iosSettings),
+      settings: const InitializationSettings(
+        android: androidSettings,
+        iOS: iosSettings,
+      ),
       onDidReceiveNotificationResponse: (response) {
         final payload = response.payload;
         if (payload == null || payload.isEmpty) {
@@ -114,13 +117,13 @@ class LocalNotificationDataSourceImpl implements NotificationLocalDataSource {
     );
 
     await plugin.zonedSchedule(
-     id: _subscriptionNotificationId(
+      id: _subscriptionNotificationId(
         subscription.subscriptionId ?? subscription.sid,
       ),
-     title: notification.title,
-   body:   notification.body,
-   scheduledDate:   tz.TZDateTime.from(scheduledDate, tz.local),
-    notificationDetails:  NotificationDetails(
+      title: notification.title,
+      body: notification.body,
+      scheduledDate: tz.TZDateTime.from(scheduledDate, tz.local),
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           'subscription_reminders',
           'Subscription reminders',
@@ -141,10 +144,10 @@ class LocalNotificationDataSourceImpl implements NotificationLocalDataSource {
     AppNotificationEntity notification,
   ) async {
     await plugin.show(
-    id:  DateTime.now().millisecondsSinceEpoch ~/ 1000,
-      title:notification.title,
-    body:  notification.body,
-     notificationDetails: NotificationDetails(
+      id: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+      title: notification.title,
+      body: notification.body,
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           'bicount_foreground',
           'Bicount live events',

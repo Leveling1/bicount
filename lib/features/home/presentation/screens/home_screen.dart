@@ -1,3 +1,4 @@
+import 'package:bicount/core/constants/transaction_types.dart';
 import 'package:bicount/core/localization/runtime_message_localizer.dart';
 import 'package:bicount/core/constants/backend_environment.dart';
 import 'package:bicount/core/themes/app_dimens.dart';
@@ -10,7 +11,7 @@ import 'package:bicount/features/home/presentation/widgets/home_recent_activity_
 import 'package:bicount/features/home/presentation/widgets/home_sliver_header.dart';
 import 'package:bicount/features/main/domain/entities/main_entity.dart';
 import 'package:bicount/features/recurring_fundings/presentation/widgets/home_recurring_fundings_status_card.dart';
-import 'package:bicount/features/salary/domain/services/salary_dashboard_builder.dart';
+import 'package:bicount/features/planned_payments/domain/services/transaction_dashboard_builder.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -51,11 +52,15 @@ class HomeScreen extends StatelessWidget {
           data: data,
           currencyConfig: currencyConfig,
         );
-        final showRecurringStatusCard = const SalaryDashboardBuilder()
+        final showRecurringStatusCard = const TransactionDashboardBuilder()
             .build(
               recurringTransferts: data.recurringTransferts,
               transactions: data.transactions,
               currencyConfig: currencyConfig,
+              planTypeIds: const {
+                TransactionTypes.salaryCode,
+                TransactionTypes.otherRecurringExpenseCode,
+              },
             )
             .hasPlans;
         final theme = Theme.of(context);

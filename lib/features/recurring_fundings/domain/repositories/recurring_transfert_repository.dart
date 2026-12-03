@@ -1,7 +1,7 @@
 import 'package:bicount/features/recurring_fundings/data/models/recurring_transfert.model.dart';
 import 'package:bicount/features/recurring_fundings/domain/entities/recurring_plan_pause_action.dart';
 import 'package:bicount/features/recurring_fundings/domain/entities/update_recurring_transfert_request_entity.dart';
-import 'package:bicount/features/salary/domain/entities/salary_occurrence_entity.dart';
+import 'package:bicount/features/planned_payments/domain/entities/transaction_occurrence_entity.dart';
 
 abstract class RecurringTransfertRepository {
   Future<void> updateRecurringTransfert(
@@ -19,7 +19,7 @@ abstract class RecurringTransfertRepository {
     RecurringTransfertModel recurringTransfert,
   );
   Future<void> confirmSalaryOccurrence(
-    SalaryOccurrenceEntity occurrence, {
+    TransactionOccurrenceEntity occurrence, {
     required double confirmedAmount,
     required String confirmedCurrency,
     String? walletId,

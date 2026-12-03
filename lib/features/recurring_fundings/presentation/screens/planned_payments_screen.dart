@@ -1,29 +1,24 @@
-import 'package:bicount/core/animations/bicount_pressable.dart';
 import 'package:bicount/core/localization/l10n_extensions.dart';
 import 'package:bicount/core/localization/runtime_message_localizer.dart';
 import 'package:bicount/core/services/notification_helper.dart';
 import 'package:bicount/core/services/open_occurrence_sheet.dart';
-import 'package:bicount/core/themes/app_dimens.dart';
 import 'package:bicount/core/widgets/custom_app_bar.dart';
 import 'package:bicount/features/currency/presentation/bloc/currency_cubit.dart';
 import 'package:bicount/features/main/presentation/bloc/main_bloc.dart';
-import 'package:bicount/features/recurring_fundings/domain/entities/recurring_plan_scope.dart';
 import 'package:bicount/features/recurring_fundings/presentation/bloc/recurring_transfert_bloc.dart';
 import 'package:bicount/features/recurring_fundings/presentation/bloc/recurring_transfert_state.dart';
-import 'package:bicount/features/recurring_fundings/presentation/widgets/recurring_plan_detail_sheet.dart';
-import 'package:bicount/features/salary/domain/entities/salary_dashboard_entity.dart';
-import 'package:bicount/features/salary/domain/services/salary_dashboard_builder.dart';
-import 'package:bicount/features/salary/presentation/widgets/salary_confirmation_card.dart';
-import 'package:bicount/features/salary/presentation/widgets/salary_occurrence_card.dart';
-import 'package:bicount/features/salary/presentation/widgets/salary_overview_metrics.dart';
-import 'package:bicount/features/salary/presentation/widgets/salary_plan_card.dart';
-import 'package:bicount/features/salary/presentation/widgets/salary_screen_skeleton.dart';
+import 'package:bicount/features/recurring_fundings/presentation/widgets/planned_payments_body.dart';
+import 'package:bicount/features/recurring_fundings/presentation/widgets/planned_payments_error_state.dart';
+import 'package:bicount/features/recurring_fundings/presentation/widgets/planned_payments_focus.dart';
+import 'package:bicount/features/transaction/presentation/widgets/segment_control.dart';
+import 'package:bicount/features/planned_payments/domain/entities/transaction_dashboard_entity.dart';
+import 'package:bicount/features/planned_payments/presentation/widgets/transaction_screen_skeleton.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-class RecurringSalaryScreen extends StatefulWidget {
-  const RecurringSalaryScreen({
+class PlannedPaymentsScreen extends StatefulWidget {
+  const PlannedPaymentsScreen({
     super.key,
     this.focusRecurringFundingId,
     this.focusExpectedDate,
@@ -33,13 +28,18 @@ class RecurringSalaryScreen extends StatefulWidget {
   final String? focusExpectedDate;
 
   @override
-  State<RecurringSalaryScreen> createState() => _RecurringSalaryScreenState();
+  State<PlannedPaymentsScreen> createState() => _PlannedPaymentsScreenState();
 }
 
-class _RecurringSalaryScreenState extends State<RecurringSalaryScreen> {
-  static const SalaryDashboardBuilder _dashboardBuilder =
-      SalaryDashboardBuilder();
+class _PlannedPaymentsScreenState extends State<PlannedPaymentsScreen> {
+  final SegmentedControlController _kind = SegmentedControlController();
   bool _hasOpenedFocusedOccurrence = false;
+
+  @override
+  void dispose() {
+    _kind.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -57,21 +57,18 @@ class _RecurringSalaryScreenState extends State<RecurringSalaryScreen> {
                 automaticallyImplyLeading: false,
               ),
               body: switch (state) {
-                MainLoaded() => _buildContent(
-                  context,
-                  _dashboardBuilder.build(
-                    recurringTransferts: state.startData.recurringTransferts,
-                    transactions: state.startData.transactions,
-                    currencyConfig: currencyConfig,
-                  ),
-                  recurringState,
-                  state.startData.referenceCurrencyCode,
+                MainLoaded() => PlannedPaymentsBody(
+                  state: state,
+                  currencyConfig: currencyConfig,
+                  kind: _kind,
+                  onDashboardsBuilt: (salary, expense) =>
+                      _openFocusedOccurrenceIfNeeded(context, salary, expense),
                 ),
-                MainError() => _ErrorState(
+                MainError() => PlannedPaymentsErrorState(
                   onRetry: () =>
                       context.read<MainBloc>().add(GetAllStartData()),
                 ),
-                _ => const SalaryScreenSkeleton(),
+                _ => const TransactionScreenSkeleton(),
               },
             );
           },
@@ -93,87 +90,10 @@ class _RecurringSalaryScreenState extends State<RecurringSalaryScreen> {
     );
   }
 
-  Widget _buildContent(
-    BuildContext context,
-    SalaryDashboardEntity dashboard,
-    RecurringTransfertState recurringState,
-    String referenceCurrencyCode,
-  ) {
-    _openFocusedOccurrenceIfNeeded(context, dashboard, recurringState);
-    if (!dashboard.hasPlans) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(AppDimens.paddingLarge),
-          child: Text(
-            context.l10n.salaryEmptyState,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-        ),
-      );
-    }
-
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(AppDimens.paddingMedium),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SalaryOverviewMetrics(
-            dashboard: dashboard,
-            currencyCode: referenceCurrencyCode,
-          ),
-          if (dashboard.attentionOccurrences.isNotEmpty) ...[
-            const SizedBox(height: AppDimens.spacingLarge),
-            Text(
-              context.l10n.salaryAttentionSectionTitle,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: AppDimens.spacingSmall),
-            ...dashboard.attentionOccurrences.map(
-              (occurrence) => SalaryConfirmationCard(
-                occurrence: occurrence,
-                onTap: () => openOccurrenceSheet(context, occurrence),
-              ),
-            ),
-          ],
-          const SizedBox(height: AppDimens.spacingLarge),
-          Text(
-            context.l10n.salaryPlansTitle,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          const SizedBox(height: AppDimens.spacingSmall),
-          ...dashboard.plans.map(
-            (plan) => SalaryPlanCard(
-              plan: plan,
-              currencyCode: referenceCurrencyCode,
-              onTap: () => showRecurringPlanDetailSheet(
-                context,
-                scope: RecurringPlanScope.income,
-                recurringTransfertId:
-                    plan.recurringTransfert.recurringTransfertId ?? '',
-              ),
-            ),
-          ),
-          if (dashboard.recentReceivedOccurrences.isNotEmpty) ...[
-            const SizedBox(height: AppDimens.spacingLarge),
-            Text(
-              context.l10n.salaryRecentPaymentsTitle,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: AppDimens.spacingSmall),
-            ...dashboard.recentReceivedOccurrences.map(
-              (occurrence) => SalaryOccurrenceCard(occurrence: occurrence),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
   void _openFocusedOccurrenceIfNeeded(
     BuildContext context,
-    SalaryDashboardEntity dashboard,
-    RecurringTransfertState recurringState,
+    TransactionDashboardEntity salary,
+    TransactionDashboardEntity expense,
   ) {
     if (_hasOpenedFocusedOccurrence) {
       return;
@@ -184,29 +104,26 @@ class _RecurringSalaryScreenState extends State<RecurringSalaryScreen> {
     if (recurringFundingId == null ||
         recurringFundingId.isEmpty ||
         expectedDate == null ||
-        expectedDate.isEmpty ||
-        (dashboard.attentionOccurrences.isEmpty &&
-            dashboard.recentReceivedOccurrences.isEmpty)) {
+        expectedDate.isEmpty) {
       return;
     }
 
-    final occurrences = [
-      ...dashboard.attentionOccurrences,
-      ...dashboard.recentReceivedOccurrences,
-    ];
-    final target = occurrences.firstWhere(
-      (occurrence) =>
-          occurrence.recurringTransfert.recurringTransfertId ==
-              recurringFundingId &&
-          occurrence.expectedDate.toIso8601String().startsWith(expectedDate),
-      orElse: () => occurrences.first,
+    final target = resolveFocusedOccurrence(
+      salary: salary,
+      expense: expense,
+      recurringFundingId: recurringFundingId,
+      expectedDate: expectedDate,
     );
+    if (target == null) {
+      return;
+    }
 
     _hasOpenedFocusedOccurrence = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) {
         return;
       }
+      _kind.setSelectedIndex(target.isExpense ? 1 : 0);
       openOccurrenceSheet(context, target);
     });
   }
@@ -230,24 +147,5 @@ class _RecurringSalaryScreenState extends State<RecurringSalaryScreen> {
         localizeRuntimeMessage(context, state.message),
       );
     }
-  }
-}
-
-class _ErrorState extends StatelessWidget {
-  const _ErrorState({required this.onRetry});
-
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: BicountPressable.button(
-        builder: (statesController) => FilledButton(
-          statesController: statesController,
-          onPressed: onRetry,
-          child: Text(context.l10n.commonRetry),
-        ),
-      ),
-    );
   }
 }

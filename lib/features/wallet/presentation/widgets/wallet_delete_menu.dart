@@ -44,9 +44,7 @@ Future<void> confirmWalletDelete(
       try {
         await repository.delete(wallet);
       } catch (_) {
-        messenger.showSnackBar(
-          SnackBar(content: Text(l10n.walletDeleteError)),
-        );
+        messenger.showSnackBar(SnackBar(content: Text(l10n.walletDeleteError)));
       }
     },
   );

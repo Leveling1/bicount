@@ -1,8 +1,8 @@
 import 'package:bicount/core/services/offline_finance_local_service.dart';
 import 'package:bicount/features/currency/data/repositories/currency_repository_impl.dart';
 import 'package:bicount/features/recurring_fundings/data/data_sources/local_datasource/local_recurring_transfert_data_source_impl.dart';
-import 'package:bicount/features/salary/data/data_sources/local_datasource/salary_local_datasource.dart';
-import 'package:bicount/features/salary/domain/entities/salary_occurrence_entity.dart';
+import 'package:bicount/features/planned_payments/data/data_sources/local_datasource/salary_local_datasource.dart';
+import 'package:bicount/features/planned_payments/domain/entities/transaction_occurrence_entity.dart';
 
 class LocalSalaryDataSourceImpl implements SalaryLocalDataSource {
   LocalSalaryDataSourceImpl({
@@ -17,7 +17,7 @@ class LocalSalaryDataSourceImpl implements SalaryLocalDataSource {
 
   @override
   Future<void> confirmSalaryOccurrence(
-    SalaryOccurrenceEntity occurrence,
+    TransactionOccurrenceEntity occurrence,
   ) async {
     await _delegate.confirmSalaryOccurrence(
       occurrence,
@@ -28,7 +28,7 @@ class LocalSalaryDataSourceImpl implements SalaryLocalDataSource {
 
   @override
   Future<void> continueSalaryAutomatically(
-    SalaryOccurrenceEntity occurrence,
+    TransactionOccurrenceEntity occurrence,
   ) async {
     await _delegate.confirmSalaryOccurrence(
       occurrence,

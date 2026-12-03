@@ -1,4 +1,4 @@
-import 'package:bicount/features/recurring_fundings/presentation/screens/recurring_salary_screen.dart';
+import 'package:bicount/features/recurring_fundings/presentation/screens/planned_payments_screen.dart';
 import 'package:flutter/material.dart';
 
 class SalaryScreen extends StatelessWidget {
@@ -13,7 +13,7 @@ class SalaryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return RecurringSalaryScreen(
+    return PlannedPaymentsScreen(
       focusRecurringFundingId: focusRecurringFundingId,
       focusExpectedDate: focusExpectedDate,
     );

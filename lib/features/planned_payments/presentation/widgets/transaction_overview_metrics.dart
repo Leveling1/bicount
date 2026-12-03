@@ -4,18 +4,20 @@ import 'package:bicount/core/themes/other_theme.dart';
 import 'package:bicount/core/utils/date_format_utils.dart';
 import 'package:bicount/core/utils/number_format_utils.dart';
 import 'package:bicount/core/widgets/details_card.dart';
-import 'package:bicount/features/salary/domain/entities/salary_dashboard_entity.dart';
+import 'package:bicount/features/planned_payments/domain/entities/transaction_dashboard_entity.dart';
 import 'package:flutter/material.dart';
 
-class SalaryOverviewMetrics extends StatelessWidget {
-  const SalaryOverviewMetrics({
+class TransactionOverviewMetrics extends StatelessWidget {
+  const TransactionOverviewMetrics({
     super.key,
     required this.dashboard,
     required this.currencyCode,
+    this.plansLabel,
   });
 
-  final SalaryDashboardEntity dashboard;
+  final TransactionDashboardEntity dashboard;
   final String currencyCode;
+  final String? plansLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +43,8 @@ class SalaryOverviewMetrics extends StatelessWidget {
           value: dashboard.nextExpectedDate == null
               ? '-'
               : formatDateWithoutYear(dashboard.nextExpectedDate!),
-          helper: '${dashboard.plans.length} ${context.l10n.salaryPlansTitle}',
+          helper:
+              '${dashboard.plans.length} ${plansLabel ?? context.l10n.salaryPlansTitle}',
           color: primaryColor,
         ),
         dashboard.dueTodayAmount != 0.0

@@ -12,8 +12,8 @@ import 'package:bicount/features/main/domain/entities/main_entity.dart';
 import 'package:bicount/features/recurring_fundings/domain/entities/recurring_plan_scope.dart';
 import 'package:bicount/features/recurring_fundings/domain/entities/recurring_plan_summary_entity.dart';
 import 'package:bicount/features/recurring_fundings/domain/services/recurring_plan_collection_builder.dart';
-import 'package:bicount/features/salary/domain/entities/salary_occurrence_entity.dart';
-import 'package:bicount/features/salary/domain/services/salary_dashboard_builder.dart';
+import 'package:bicount/features/planned_payments/domain/entities/transaction_occurrence_entity.dart';
+import 'package:bicount/features/planned_payments/domain/services/transaction_dashboard_builder.dart';
 import 'package:bicount/features/transaction/data/models/transaction.model.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -23,7 +23,7 @@ import 'package:intl/intl.dart';
 /// mirrors the app's own light/dark palette instead of hardcoded values.
 class BicountHomeWidgetEntryBuilder {
   const BicountHomeWidgetEntryBuilder({
-    this.salaryDashboardBuilder = const SalaryDashboardBuilder(),
+    this.salaryDashboardBuilder = const TransactionDashboardBuilder(),
     this.recurringPlanCollectionBuilder =
         const RecurringPlanCollectionBuilder(),
     this.directionService = const TransactionDirectionService(),
@@ -31,7 +31,7 @@ class BicountHomeWidgetEntryBuilder {
     this.currencyAmountService = const CurrencyAmountService(),
   });
 
-  final SalaryDashboardBuilder salaryDashboardBuilder;
+  final TransactionDashboardBuilder salaryDashboardBuilder;
   final RecurringPlanCollectionBuilder recurringPlanCollectionBuilder;
   final TransactionDirectionService directionService;
 
@@ -57,7 +57,9 @@ class BicountHomeWidgetEntryBuilder {
           AppColors.secondaryTextColorLight,
     );
     final buttonTextColor = _colorValue(
-      isDarkTheme ? AppColors.surfaceColorLight : AppColors.backgroundColorLight,
+      isDarkTheme
+          ? AppColors.surfaceColorLight
+          : AppColors.backgroundColorLight,
     );
     final positiveColor = _colorValue(Theme.of(context).primaryColor);
     final negativeColor = _colorValue(Theme.of(context).colorScheme.error);
@@ -179,12 +181,14 @@ class BicountHomeWidgetEntryBuilder {
   }
 
   List<TransactionModel> _thisMonthTransactions(MainEntity data, DateTime now) {
-    return data.transactions.where((transaction) {
-      final date = DateTime.tryParse(transaction.date)?.toLocal();
-      return date != null &&
-          date.year == now.year &&
-          date.month == now.month;
-    }).toList(growable: false);
+    return data.transactions
+        .where((transaction) {
+          final date = DateTime.tryParse(transaction.date)?.toLocal();
+          return date != null &&
+              date.year == now.year &&
+              date.month == now.month;
+        })
+        .toList(growable: false);
   }
 
   _NextItem? _resolveNextItem({
@@ -216,7 +220,10 @@ class BicountHomeWidgetEntryBuilder {
       );
     }
 
-    final upcoming = _resolveUpcoming(data: data, currencyConfig: currencyConfig);
+    final upcoming = _resolveUpcoming(
+      data: data,
+      currencyConfig: currencyConfig,
+    );
     if (upcoming != null) {
       final recurringTypeId =
           upcoming.summary.recurringTransfert.recurringTransfertTypeId;
@@ -225,12 +232,12 @@ class BicountHomeWidgetEntryBuilder {
         label:
             '${upcoming.summary.recurringTransfert.title} — ${_relativeDay(context, upcoming.date)}',
         amountLabel:
-            '${isExpense ? '-' : '+'}${NumberFormatUtils.formatCurrency(
-          upcoming.summary.recurringTransfert.amount,
-          currencyCode: upcoming.summary.recurringTransfert.currency,
-        )}',
+            '${isExpense ? '-' : '+'}${NumberFormatUtils.formatCurrency(upcoming.summary.recurringTransfert.amount, currencyCode: upcoming.summary.recurringTransfert.currency)}',
         amountColor: isExpense ? negativeColor : positiveColor,
-        actionUri: _upcomingActionUri(upcoming.summary, upcoming.date).toString(),
+        actionUri: _upcomingActionUri(
+          upcoming.summary,
+          upcoming.date,
+        ).toString(),
       );
     }
 
@@ -370,27 +377,30 @@ class BicountHomeWidgetEntryBuilder {
     }
     dated.sort((left, right) => right.key.compareTo(left.key));
 
-    return dated.take(limit).map((entry) {
-      final transaction = entry.value;
-      final direction = directionService.resolveFromModel(
-        transaction: transaction,
-        currentUserId: data.user.uid,
-        friends: data.friends,
-      );
-      final isExpense = direction.sign == TransactionSign.negative;
-      return BicountHomeWidgetRecentItem(
-        label: transaction.name,
-        amountLabel:
-            '${isExpense ? '-' : '+'}${NumberFormatUtils.formatCurrency(transaction.amount, currencyCode: transaction.currency)}',
-        amountColor: isExpense ? negativeColor : positiveColor,
-        actionUri: BicountHomeWidgetAction.openTransactionUri(
-          transaction.tid ?? '',
-        ).toString(),
-      );
-    }).toList(growable: false);
+    return dated
+        .take(limit)
+        .map((entry) {
+          final transaction = entry.value;
+          final direction = directionService.resolveFromModel(
+            transaction: transaction,
+            currentUserId: data.user.uid,
+            friends: data.friends,
+          );
+          final isExpense = direction.sign == TransactionSign.negative;
+          return BicountHomeWidgetRecentItem(
+            label: transaction.name,
+            amountLabel:
+                '${isExpense ? '-' : '+'}${NumberFormatUtils.formatCurrency(transaction.amount, currencyCode: transaction.currency)}',
+            amountColor: isExpense ? negativeColor : positiveColor,
+            actionUri: BicountHomeWidgetAction.openTransactionUri(
+              transaction.tid ?? '',
+            ).toString(),
+          );
+        })
+        .toList(growable: false);
   }
 
-  SalaryOccurrenceEntity? _resolveConfirmation({
+  TransactionOccurrenceEntity? _resolveConfirmation({
     required MainEntity data,
     required CurrencyConfigEntity currencyConfig,
   }) {

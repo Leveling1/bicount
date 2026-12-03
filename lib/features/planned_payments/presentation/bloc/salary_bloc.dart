@@ -1,6 +1,6 @@
 import 'package:bicount/core/errors/failure.dart';
-import 'package:bicount/features/salary/domain/entities/salary_occurrence_entity.dart';
-import 'package:bicount/features/salary/domain/repositories/salary_repository.dart';
+import 'package:bicount/features/planned_payments/domain/entities/transaction_occurrence_entity.dart';
+import 'package:bicount/features/planned_payments/domain/repositories/salary_repository.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'salary_event.dart';

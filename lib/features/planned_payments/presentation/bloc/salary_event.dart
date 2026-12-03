@@ -7,11 +7,11 @@ sealed class SalaryEvent {
 final class SalaryOccurrenceConfirmRequested extends SalaryEvent {
   const SalaryOccurrenceConfirmRequested(this.occurrence);
 
-  final SalaryOccurrenceEntity occurrence;
+  final TransactionOccurrenceEntity occurrence;
 }
 
 final class SalaryAutomaticModeRequested extends SalaryEvent {
   const SalaryAutomaticModeRequested(this.occurrence);
 
-  final SalaryOccurrenceEntity occurrence;
+  final TransactionOccurrenceEntity occurrence;
 }

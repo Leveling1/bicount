@@ -2,8 +2,8 @@ import 'package:bicount/core/constants/state_app.dart';
 import 'package:bicount/features/recurring_fundings/data/models/recurring_transfert.model.dart';
 import 'package:equatable/equatable.dart';
 
-class SalaryPlanSummaryEntity extends Equatable {
-  const SalaryPlanSummaryEntity({
+class TransactionPlanSummaryEntity extends Equatable {
+  const TransactionPlanSummaryEntity({
     required this.recurringTransfert,
     required this.nextExpectedDate,
     required this.overdueCount,

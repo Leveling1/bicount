@@ -110,7 +110,7 @@ Main layout:
 - lib/features/profile
 - lib/features/project
 - lib/features/recurring_fundings
-- lib/features/salary
+- lib/features/planned_payments
 - lib/features/settings
 - lib/features/subscription
 - lib/features/transaction
@@ -1444,7 +1444,7 @@ Rules:
 - `/subscriptions` is now a live recurring charges route again and should surface the new recurring charge management screen; `/recurring-charges` is an explicit alias for the same surface
 - keep `/recurring-charges` as a redirect alias to `/subscriptions` rather than a second page builder, so widget/deep-link launches cannot stack two visually identical recurring charge pages
 - recurring incomes now have a dedicated management route at `/recurring-incomes`
-- recurring salary follow-up is now driven by `lib/features/recurring_fundings/presentation/screens/recurring_salary_screen.dart` and the shared `RecurringTransfertBloc`, not by the dormant legacy salary bloc flow
+- recurring salary follow-up is now driven by `lib/features/recurring_fundings/presentation/screens/planned_payments_screen.dart` and the shared `RecurringTransfertBloc`, not by the dormant legacy salary bloc flow
 - the salary confirmation sheet must let the user adjust the actually received amount before confirming the occurrence, and switching back to automatic mode must use that adjusted amount too
 - the Home recurring follow-up card and the Analysis dashboard recurring sections must both derive from `recurring_transfert` + `transactions`, not from removed `subscription`, `account_funding`, or `recurring_fundings` tables
 - recurring salary creation in `IncomeForm` must expose the old two modes again: manual confirmation or backend automatic
@@ -1798,3 +1798,35 @@ Carried forward deliberately, not oversights:
 - Match the visual edges of comparable elements within the same screen and
   across its loading and loaded states. Keep context-specific and responsive
   geometry, including the Wallets layout and insets supplied by a parent.
+
+## Planned Payments (2026-12-03)
+
+- Execution mode per recurring type: a subscription is always automatic (no
+  switch, no reminder). "Other recurring expense" and salary let the user choose
+  between confirming each occurrence and backend automation, through the shared
+  `TransferFormExecutionSection`. "Other recurring income" stays manual.
+- A plan the user must confirm is saved as a template only. No `transactions`
+  row exists until the occurrence is confirmed, for salaries and other expenses
+  alike. Automatic plans keep their first row created at submission, except
+  salaries.
+- `/recurring-fundings` is titled "Paiements planifiés" / "Planned Payments"
+  (`salaryTrackingTitle`). It shows salaries and planned expenses, split by the
+  shared `SegmentedControlWidget` (optional `labels`). The control only appears
+  when plans of both kinds exist; otherwise the single kind is shown.
+- `TransactionDashboardBuilder.build` takes `planTypeIds` (default: salary). Planned
+  expenses use `otherRecurringExpenseCode` only; subscriptions are managed at
+  `/subscriptions`.
+- Confirming a planned expense writes the chosen wallet on the sender side;
+  salaries keep the beneficiary side.
+- The Home card follows whichever kind is due first (pending confirmation wins,
+  tie goes to salaries) and switches title between "Gestion des salaires" and
+  "Gestion des dépenses planifiées".
+- Files shared by salaries and planned expenses were renamed away from
+  `salary_*`: `transaction_confirmation_card`, `transaction_occurrence_card`,
+  `transaction_occurrence_sheet`, `transaction_overview_metrics`,
+  `transaction_plan_card`, `transaction_status_badge`,
+  `transaction_screen_skeleton`, `home_transaction_status_card`, the three
+  `transaction_*_entity` files and `transaction_dashboard_builder`. The page is
+  `planned_payments_screen.dart`. The whole `salary` feature folder now lives in
+  `lib/features/planned_payments` (its dormant legacy bloc and repository keep
+  their `salary_*` names).

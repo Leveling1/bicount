@@ -3,19 +3,19 @@ import 'package:bicount/core/localization/l10n_extensions.dart';
 import 'package:bicount/core/themes/app_dimens.dart';
 import 'package:bicount/core/utils/date_format_utils.dart';
 import 'package:bicount/core/utils/number_format_utils.dart';
-import 'package:bicount/features/salary/domain/entities/salary_plan_summary_entity.dart';
-import 'package:bicount/features/salary/presentation/widgets/salary_status_badge.dart';
+import 'package:bicount/features/planned_payments/domain/entities/transaction_plan_summary_entity.dart';
+import 'package:bicount/features/planned_payments/presentation/widgets/transaction_status_badge.dart';
 import 'package:flutter/material.dart';
 
-class SalaryPlanCard extends StatelessWidget {
-  const SalaryPlanCard({
+class TransactionPlanCard extends StatelessWidget {
+  const TransactionPlanCard({
     super.key,
     required this.plan,
     required this.currencyCode,
     this.onTap,
   });
 
-  final SalaryPlanSummaryEntity plan;
+  final TransactionPlanSummaryEntity plan;
   final String currencyCode;
   final VoidCallback? onTap;
 
@@ -50,7 +50,7 @@ class SalaryPlanCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: AppDimens.spacingSmall),
-                  SalaryStatusBadge(
+                  TransactionStatusBadge(
                     label: plan.requiresConfirmation
                         ? context.l10n.salaryModeConfirm
                         : context.l10n.salaryModeAutomatic,

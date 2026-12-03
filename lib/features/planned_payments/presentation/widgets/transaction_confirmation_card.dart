@@ -4,17 +4,17 @@ import 'package:bicount/core/themes/app_dimens.dart';
 import 'package:bicount/core/themes/other_theme.dart';
 import 'package:bicount/core/utils/date_format_utils.dart';
 import 'package:bicount/core/utils/number_format_utils.dart';
-import 'package:bicount/features/salary/domain/entities/salary_occurrence_entity.dart';
+import 'package:bicount/features/planned_payments/domain/entities/transaction_occurrence_entity.dart';
 import 'package:flutter/material.dart';
 
-class SalaryConfirmationCard extends StatelessWidget {
-  const SalaryConfirmationCard({
+class TransactionConfirmationCard extends StatelessWidget {
+  const TransactionConfirmationCard({
     super.key,
     required this.occurrence,
     this.onTap,
   });
 
-  final SalaryOccurrenceEntity occurrence;
+  final TransactionOccurrenceEntity occurrence;
   final VoidCallback? onTap;
 
   @override
@@ -51,7 +51,9 @@ class SalaryConfirmationCard extends StatelessWidget {
                         width: AppSizes.dp30,
                         height: AppSizes.dp30,
                         child: Icon(
-                          Icons.arrow_downward,
+                          occurrence.isExpense
+                              ? Icons.arrow_upward
+                              : Icons.arrow_downward,
                           color: Theme.of(context).textTheme.bodyLarge?.color,
                         ),
                       ),
@@ -81,7 +83,9 @@ class SalaryConfirmationCard extends StatelessWidget {
                           if (occurrence.receivedDate != null) ...[
                             const SizedBox(height: AppDimens.spacingExtraSmall),
                             Text(
-                              context.l10n.salaryReceivedOn(
+                              context.occurrencePaidOn(
+                                occurrence.isExpense,
+
                                 formatDate(occurrence.receivedDate!),
                               ),
                               style: Theme.of(context).textTheme.bodySmall,
@@ -101,7 +105,10 @@ class SalaryConfirmationCard extends StatelessWidget {
                           ),
                         ),
                         Text(
-                          context.salaryOccurrenceStateLabel(occurrence.state),
+                          context.salaryOccurrenceStateLabel(
+                            occurrence.state,
+                            isExpense: occurrence.isExpense,
+                          ),
                           style: Theme.of(
                             context,
                           ).textTheme.bodyMedium?.copyWith(color: statusColor),

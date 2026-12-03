@@ -43,7 +43,9 @@ Uri _normalizeIncomingUri(Uri uri) {
   if (uri.scheme != AppConfig.appScheme) {
     return uri;
   }
-  final normalizedPath = uri.host.isEmpty ? uri.path : '/${uri.host}${uri.path}';
+  final normalizedPath = uri.host.isEmpty
+      ? uri.path
+      : '/${uri.host}${uri.path}';
   return uri.replace(scheme: '', host: '', path: normalizedPath);
 }
 

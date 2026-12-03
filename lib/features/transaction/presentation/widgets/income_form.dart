@@ -23,6 +23,7 @@ import 'package:bicount/features/transaction/domain/services/transaction_split_r
 import 'package:bicount/features/transaction/presentation/widgets/split_preview_result.dart';
 import 'package:bicount/features/transaction/presentation/widgets/transfer_form_debt_section.dart';
 import 'package:bicount/features/transaction/presentation/widgets/transfer_form_party_section.dart';
+import 'package:bicount/features/transaction/presentation/widgets/transfer_form_execution_section.dart';
 import 'package:bicount/features/transaction/presentation/widgets/transfer_form_recurring_section.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -33,6 +34,7 @@ import '../../../../core/themes/app_dimens.dart';
 import '../bloc/transaction_bloc.dart';
 import 'transaction_form_helpers.dart';
 
+part 'income/income_form_execution.dart';
 part 'income/income_form_helpers.dart';
 part 'income/income_form_interactions.dart';
 part 'income/income_form_prefill.dart';

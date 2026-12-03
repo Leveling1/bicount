@@ -1,8 +1,8 @@
 import 'package:bicount/core/themes/app_dimens.dart';
 import 'package:flutter/material.dart';
 
-class SalaryStatusBadge extends StatelessWidget {
-  const SalaryStatusBadge({
+class TransactionStatusBadge extends StatelessWidget {
+  const TransactionStatusBadge({
     super.key,
     required this.label,
     required this.color,

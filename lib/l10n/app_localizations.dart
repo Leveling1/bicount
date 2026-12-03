@@ -3257,10 +3257,34 @@ abstract class AppLocalizations {
   /// **'Bicount will ask if the salary has been received when the due date arrives.'**
   String get salaryReminderToggleHelper;
 
+  /// No description provided for @recurringExpenseConfirmBeforeCountingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm each payment before counting it'**
+  String get recurringExpenseConfirmBeforeCountingTitle;
+
+  /// No description provided for @recurringExpenseConfirmBeforeCountingHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn this off to let Bicount record each payment automatically when it is due.'**
+  String get recurringExpenseConfirmBeforeCountingHelper;
+
+  /// No description provided for @recurringExpenseReminderToggleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me on the due date'**
+  String get recurringExpenseReminderToggleTitle;
+
+  /// No description provided for @recurringExpenseReminderToggleHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Bicount will ask you to confirm the payment when the due date arrives.'**
+  String get recurringExpenseReminderToggleHelper;
+
   /// No description provided for @salaryTrackingTitle.
   ///
   /// In en, this message translates to:
-  /// **'Regular Inflows'**
+  /// **'Planned Payments'**
   String get salaryTrackingTitle;
 
   /// No description provided for @salaryEmptyState.
@@ -3412,6 +3436,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Salary Management'**
   String get salaryHomeCardTitle;
+
+  /// No description provided for @plannedPaymentsSegmentSalaries.
+  ///
+  /// In en, this message translates to:
+  /// **'Salaries'**
+  String get plannedPaymentsSegmentSalaries;
+
+  /// No description provided for @plannedPaymentsSegmentExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get plannedPaymentsSegmentExpenses;
+
+  /// No description provided for @plannedExpensePlansTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scheduled Expenses'**
+  String get plannedExpensePlansTitle;
+
+  /// No description provided for @plannedExpenseRecentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Payments'**
+  String get plannedExpenseRecentTitle;
+
+  /// No description provided for @plannedExpenseStatusPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get plannedExpenseStatusPaid;
+
+  /// No description provided for @plannedExpensePaidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on {date}'**
+  String plannedExpensePaidOn(Object date);
+
+  /// No description provided for @plannedExpenseConfirmPaymentCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm payment made'**
+  String get plannedExpenseConfirmPaymentCta;
+
+  /// No description provided for @plannedExpenseSetExactAmountPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the exact amount paid.'**
+  String get plannedExpenseSetExactAmountPaid;
+
+  /// No description provided for @plannedExpenseKeepAutomaticCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop reminders and record automatically'**
+  String get plannedExpenseKeepAutomaticCta;
+
+  /// No description provided for @plannedExpenseAutomaticModeHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment will be counted now and future payments will be recorded by the automatic backend flow.'**
+  String get plannedExpenseAutomaticModeHelper;
+
+  /// No description provided for @plannedExpenseReminderDisabledHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders are already disabled for this payment.'**
+  String get plannedExpenseReminderDisabledHelper;
+
+  /// No description provided for @plannedExpenseHomeCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned Expense Management'**
+  String get plannedExpenseHomeCardTitle;
+
+  /// No description provided for @plannedExpenseHomeCardNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next planned payment'**
+  String get plannedExpenseHomeCardNext;
 
   /// No description provided for @salaryHomeCardAttention.
   ///
@@ -4088,13 +4190,13 @@ abstract class AppLocalizations {
   /// No description provided for @analysisRecurringCalendar.
   ///
   /// In en, this message translates to:
-  /// **'Recurring calendar'**
+  /// **'Budget calendar'**
   String get analysisRecurringCalendar;
 
   /// No description provided for @analysisRecurringBudget.
   ///
   /// In en, this message translates to:
-  /// **'Recurring budget'**
+  /// **'Monthly budget'**
   String get analysisRecurringBudget;
 
   /// No description provided for @analysisRecurringBudgetMonth.
