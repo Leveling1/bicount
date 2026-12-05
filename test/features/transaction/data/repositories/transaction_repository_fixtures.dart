@@ -22,10 +22,13 @@ FriendsModel draftParty({required String username, required int relationType}) {
   );
 }
 
-CreateTransactionRequestEntity recurringExpenseRequest(FriendsModel party) {
+CreateTransactionRequestEntity recurringExpenseRequest(
+  FriendsModel party, {
+  DateTime? date,
+}) {
   return CreateTransactionRequestEntity(
     name: 'Subscription payment',
-    date: DateTime(2026, 4, 11).toIso8601String(),
+    date: (date ?? DateTime(2026, 4, 11)).toIso8601String(),
     totalAmount: 19.99,
     currency: 'USD',
     sender: currentUser(),

@@ -154,9 +154,16 @@ class TransactionRepositoryImpl extends TransactionRepository {
     if (_isRecurringSalary(transaction)) {
       return false;
     }
-    return !AppExecutionMode.requiresConfirmation(
+    if (AppExecutionMode.requiresConfirmation(
       _resolveRecurringExecutionMode(transaction),
-    );
+    )) {
+      return false;
+    }
+
+    // An automatic plan dated in the future is only a template: the backend
+    // records the occurrence, and notifies, when it falls due.
+    final dueDate = DateTime.tryParse(transaction.date);
+    return dueDate == null || !dueDate.isAfter(DateTime.now());
   }
 
   /// The user picks the mode for every recurring type. A subscription is

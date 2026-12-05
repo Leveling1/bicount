@@ -120,6 +120,37 @@ void main() {
   );
 
   test(
+    'automatic subscription dated in the future saves only the template',
+    () async {
+      final localDataSource = FakeTransactionLocalDataSource();
+      RecurringTransfertModel? savedRecurringTransfert;
+      final repository = TransactionRepositoryImpl(
+        localDataSource,
+        saveRecurringTransfert: (recurringTransfert) async {
+          savedRecurringTransfert = recurringTransfert;
+        },
+      );
+
+      await repository.createTransaction(
+        recurringExpenseRequest(
+          draftParty(
+            username: 'Netflix',
+            relationType: FriendConst.subscription,
+          ),
+          date: DateTime.now().add(const Duration(days: 30)),
+        ),
+      );
+
+      expect(localDataSource.savedTransactions, isEmpty);
+      expect(savedRecurringTransfert, isNotNull);
+      expect(
+        savedRecurringTransfert?.executionMode,
+        AppExecutionMode.backendAutomatic,
+      );
+    },
+  );
+
+  test(
     'recurring transaction reuses an existing matching placeholder friend instead of creating a duplicate',
     () async {
       final existingFriend = FriendsModel(
@@ -181,7 +212,10 @@ void main() {
       expect(savedDebt?.lenderId, 'created-1');
       expect(savedDebt?.borrowerId, currentUser().sid);
       expect(localDataSource.updatedTransaction, isNotNull);
-      expect(localDataSource.updatedTransaction?.type, TransactionTypes.debtCode);
+      expect(
+        localDataSource.updatedTransaction?.type,
+        TransactionTypes.debtCode,
+      );
       expect(localDataSource.updatedTransaction?.originId, savedDebt?.debtId);
       expect(localDataSource.updatedTransaction?.frequency, Frequency.oneTime);
       expect(
