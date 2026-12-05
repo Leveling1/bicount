@@ -159,24 +159,7 @@ extension _HomeWalletSceneLayout on _HomeWalletTransitionState {
       _dragging = _ready = _measuring = false;
     });
     widget.onSelectCoveredTab(tab);
-    try {
-      await _animation
-          .animateTo(
-            0,
-            duration: MediaQuery.disableAnimationsOf(context)
-                ? Duration.zero
-                : const Duration(milliseconds: 380),
-            curve: Curves.easeOutCubic,
-          )
-          .orCancel;
-    } on TickerCanceled {
-      return;
-    }
-    if (!mounted) return;
-    _updateScene(() {
-      _directTab = null;
-      _showWallet = _open = false;
-    });
+    await _finishDirect(complete: true);
   }
 
   List<HomeWalletCardPath> _measurePaths() {

@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'home_wallet_scene.dart';
+part 'home_wallet_drag.dart';
 
 class HomeWalletTransition extends StatefulWidget {
   const HomeWalletTransition({
@@ -48,6 +49,8 @@ class _HomeWalletTransitionState extends State<HomeWalletTransition>
   bool _ready = false;
   bool _measuring = false;
   double _position = 0;
+  double _pull = 0;
+  bool _pullingNext = false;
   int? _directTab;
 
   void _updateScene(VoidCallback update) => setState(update);
@@ -143,7 +146,7 @@ class _HomeWalletTransitionState extends State<HomeWalletTransition>
   @override
   Widget build(BuildContext context) {
     final forward = Directionality.of(context) == TextDirection.ltr ? -1 : 1;
-    final enabled = widget.enabled && _directTab == null;
+    final enabled = (widget.enabled && _directTab == null) || _pullingNext;
     final moving =
         _showWallet && (_measuring || _ready || _animation.value != 1);
     return WalletCardFlight(
@@ -160,32 +163,18 @@ class _HomeWalletTransitionState extends State<HomeWalletTransition>
             return GestureDetector(
               behavior: HitTestBehavior.opaque,
               onHorizontalDragStart: enabled
-                  ? (_) => _prepare(dragging: true)
+                  ? (_) {
+                      _pull = 0;
+                      _prepare(dragging: true);
+                    }
                   : null,
               onHorizontalDragUpdate: enabled
-                  ? (event) {
-                      if (!_dragging) return;
-                      _position = (_position + event.delta.dx * forward / width)
-                          .clamp(0.0, 1.0);
-                      if (_ready) _animation.value = _position;
-                    }
+                  ? (event) => _dragUpdate(event.delta.dx * forward / width)
                   : null,
               onHorizontalDragEnd: enabled
-                  ? (event) {
-                      if (!_dragging) return;
-                      final velocity = (event.primaryVelocity ?? 0) * forward;
-                      _go(
-                        velocity > 500 ||
-                            (velocity >= -500 &&
-                                _position > (_open ? .68 : .32)),
-                      );
-                    }
+                  ? (event) => _dragEnd((event.primaryVelocity ?? 0) * forward)
                   : null,
-              onHorizontalDragCancel: enabled
-                  ? () {
-                      if (_dragging) _go(_open);
-                    }
-                  : null,
+              onHorizontalDragCancel: enabled ? _dragCancel : null,
               child: _scene(moving, forward),
             );
           },
