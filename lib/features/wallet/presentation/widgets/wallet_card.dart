@@ -114,12 +114,16 @@ class WalletCard extends StatelessWidget {
                               ? AppSizes.dp14
                               : AppSizes.dp5,
                           height: AppSizes.dp5,
-                          decoration: BoxDecoration(
+                          decoration: ShapeDecoration(
                             color: i == selectedIndex
                                 ? Theme.of(context).colorScheme.onSurface
                                 : Theme.of(context).colorScheme.outlineVariant,
-                            borderRadius: BorderRadius.circular(
-                              AppDimens.borderRadiusExtraSmall,
+                            shape: const RoundedSuperellipseBorder(
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(
+                                  AppDimens.borderRadiusExtraSmall,
+                                ),
+                              ),
                             ),
                           ),
                         ),

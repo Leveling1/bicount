@@ -582,7 +582,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingsSectionLegal => 'Informations légales';
 
   @override
-  String get settingsConsumerTermsTitle => 'Conditions de consommateur';
+  String get settingsConsumerTermsTitle => 'Conditions d\'utilisation';
 
   @override
   String get settingsConsumerTermsDescription => 'Lisez nos conditions générales.';

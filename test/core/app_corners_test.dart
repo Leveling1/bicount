@@ -7,7 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   for (final theme in [AppTheme.lightTheme, AppTheme.darkTheme]) {
     testWidgets(
-      'wallet overlays preserve corners in ${theme.brightness.name}',
+      'wallet overlays use the app corners in ${theme.brightness.name}',
       (tester) async {
         final modalTitle = ValueKey(theme.brightness);
         Widget opener(String label) => Builder(
@@ -46,8 +46,38 @@ void main() {
         );
         expect(
           Theme.of(walletButton).elevatedButtonTheme.style?.shape?.resolve({}),
-          isA<RoundedRectangleBorder>(),
+          isA<RoundedSuperellipseBorder>(),
         );
+        for (final context in [appButton, walletButton]) {
+          final scoped = Theme.of(context);
+          expect(
+            scoped.textButtonTheme.style?.shape?.resolve({}),
+            isA<RoundedSuperellipseBorder>(),
+          );
+          expect(
+            scoped.filledButtonTheme.style?.shape?.resolve({}),
+            isA<RoundedSuperellipseBorder>(),
+          );
+          expect(
+            scoped.menuButtonTheme.style?.shape?.resolve({}),
+            isA<RoundedSuperellipseBorder>(),
+          );
+          expect(scoped.listTileTheme.shape, isA<RoundedSuperellipseBorder>());
+          expect(scoped.popupMenuTheme.shape, isA<RoundedSuperellipseBorder>());
+          expect(
+            scoped.datePickerTheme.shape,
+            isA<RoundedSuperellipseBorder>(),
+          );
+          expect(
+            scoped.floatingActionButtonTheme.shape,
+            isA<RoundedSuperellipseBorder>(),
+          );
+          expect(scoped.checkboxTheme.shape, isA<RoundedSuperellipseBorder>());
+          expect(
+            (scoped.tooltipTheme.decoration! as ShapeDecoration).shape,
+            isA<RoundedSuperellipseBorder>(),
+          );
+        }
 
         await tester.tap(find.text('App'));
         await tester.pumpAndSettle();
@@ -68,13 +98,13 @@ void main() {
         await tester.pumpAndSettle();
         expect(
           tester.widget<BottomSheet>(find.byType(BottomSheet)).shape,
-          isA<RoundedRectangleBorder>(),
+          isA<RoundedSuperellipseBorder>(),
         );
         expect(
           Theme.of(
             tester.element(find.byKey(modalTitle)),
           ).inputDecorationTheme.border,
-          isA<OutlineInputBorder>(),
+          isA<ShapedInputBorder>(),
         );
       },
     );

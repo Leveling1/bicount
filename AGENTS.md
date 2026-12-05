@@ -1756,12 +1756,30 @@ Carried forward deliberately, not oversights:
 
 ## Interface Corners
 
-- Use Flutter's rounded superellipse for rectangular UI with rounded corners.
-  Reuse the existing radius values and align fills, borders, clipping and ink.
-- The Wallets UI keeps its existing corner geometry. This includes its screen,
-  fields, menus, sheets, cards, placeholders, previews and transitions, and
-  wallet controls embedded in other features. Preserve these shapes when
-  changing the global theme or shared widgets.
+- Every rectangular UI element with rounded corners uses Flutter's rounded
+  superellipse (`RoundedSuperellipseBorder`, `ClipRSuperellipse`,
+  `ShapedInputBorder`), through `app_corners.dart` or the shared theme. Reuse
+  the existing radius values and align fills, borders, clipping and ink.
+- This covers the Wallets UI too: its screen, fields, menus, sheets, buttons,
+  toasts, and the wallet selectors embedded in other features. It also covers
+  Material defaults that would otherwise draw circular corners: popup menus,
+  the date picker dialog, the floating action button, tooltips and checkboxes.
+  Keep their shapes in `app_theme.dart` when changing the global theme.
+- Exactly two exceptions keep circular corners (`RoundedRectangleBorder`,
+  `ClipRRect`):
+  - wallet card faces (`wallet_card_face.dart`), with their press shape and
+    their card-sized placeholders (`preserveWalletCorners` on
+    `BicountSkeletonBox`);
+  - the shared `ContainerBody` in `home_wallet_scene.dart` while Home or
+    Wallets is shown (`preserveWalletCorners`).
+- `WalletCornerTheme` and `AppTheme.walletCorners` now only restore Material's
+  stock press feedback in the Wallets UI. They do not change shapes.
+- When a package draws its own circular corners, hide that part and draw it
+  with the superellipse. Super tooltips use `CustomToolTip.bubbleDecoration`.
+  The cashflow chart hides fl_chart's tooltip and shows its value through
+  `CashflowTooltipLayer`.
+- Circles (avatars, dots, calendar days) and full-width rows without corners
+  are not concerned.
 
 ## Press Feedback
 
@@ -1773,8 +1791,8 @@ Carried forward deliberately, not oversights:
   surface shape for local tap targets. Preserve the Wallets UI feedback outside
   dropdown selectors through its scoped theme.
 - Dropdown selectors use the shared press tint on the field and its choices,
-  including wallet selectors. Preserve the Wallets corner geometry and use
-  the same primary-color tint for both Material dropdown variants.
+  including wallet selectors. Use the superellipse press shape and the same
+  primary-color tint for both Material dropdown variants.
 
 ## Button Implementation
 

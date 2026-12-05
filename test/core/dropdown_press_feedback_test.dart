@@ -88,7 +88,7 @@ void main() {
           final style = Theme.of(tester.element(entry)).menuButtonTheme.style!;
           expect(style.overlayColor!.resolve({WidgetState.pressed}), tint);
           expect(style.overlayColor!.resolve({WidgetState.focused}), isNotNull);
-          expect(style.shape!.resolve({}), isA<RoundedRectangleBorder>());
+          expect(style.shape!.resolve({}), isA<RoundedSuperellipseBorder>());
           await tester.tap(entry);
         } else {
           final entry = find.text('Second wallet').hitTestable().last;
@@ -99,7 +99,7 @@ void main() {
             final decoration = widget.decoration;
             return decoration is ShapeDecoration &&
                 decoration.color == tint &&
-                decoration.shape is RoundedRectangleBorder;
+                decoration.shape is RoundedSuperellipseBorder;
           });
           expect(roundedTint, findsOneWidget);
           await press.up();

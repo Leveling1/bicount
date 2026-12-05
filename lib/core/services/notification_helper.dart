@@ -1,5 +1,4 @@
 import 'package:bicount/core/localization/l10n_extensions.dart';
-import 'package:bicount/core/themes/app_corners.dart';
 import 'package:bicount/core/themes/app_dimens.dart';
 import 'package:flutter/material.dart';
 import 'package:toastification/toastification.dart';
@@ -25,7 +24,6 @@ class NotificationHelper {
     ToastificationType type,
   ) {
     final theme = Theme.of(context);
-    final legacy = WalletCorners.of(context);
     const radius = BorderRadius.all(
       Radius.circular(AppDimens.borderRadiusLarge),
     );
@@ -44,32 +42,23 @@ class NotificationHelper {
       type: type,
       backgroundColor: theme.cardColor,
       foregroundColor: theme.textTheme.bodyLarge!.color,
-      borderRadius: legacy ? radius : BorderRadius.zero,
-      borderSide: legacy ? border : BorderSide.none,
-      boxShadow: legacy ? shadows : const [],
-      margin: legacy ? null : EdgeInsets.zero,
-      animationBuilder: legacy
-          ? null
-          : (
-              context,
-              animation,
-              alignment,
-              child,
-            ) => DefaultToastificationTransition(
-              animation: animation,
-              alignment: alignment,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 8,
-                ),
-                child: Container(
-                  decoration: ShapeDecoration(shape: shape, shadows: shadows),
-                  foregroundDecoration: ShapeDecoration(shape: shape),
-                  child: ClipRSuperellipse(borderRadius: radius, child: child),
-                ),
+      borderRadius: BorderRadius.zero,
+      borderSide: BorderSide.none,
+      boxShadow: const [],
+      margin: EdgeInsets.zero,
+      animationBuilder: (context, animation, alignment, child) =>
+          DefaultToastificationTransition(
+            animation: animation,
+            alignment: alignment,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              child: Container(
+                decoration: ShapeDecoration(shape: shape, shadows: shadows),
+                foregroundDecoration: ShapeDecoration(shape: shape),
+                child: ClipRSuperellipse(borderRadius: radius, child: child),
               ),
             ),
+          ),
       title: Text(
         title,
         style: TextStyle(

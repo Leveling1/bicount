@@ -39,7 +39,6 @@ class CustomAmountField extends StatelessWidget {
       decoration: appCornerDecoration(
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(AppDimens.borderRadiusLarge),
-        legacy: WalletCorners.of(context),
       ),
       child: Stack(
         children: [

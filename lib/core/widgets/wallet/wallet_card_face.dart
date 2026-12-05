@@ -59,7 +59,12 @@ class WalletCardFace extends StatelessWidget {
     );
     return onTap == null
         ? face
-        : BicountPressable(onTap: onTap, borderRadius: radius, child: face);
+        : BicountPressable(
+            onTap: onTap,
+            // Wallet card faces keep their circular corners.
+            customBorder: RoundedRectangleBorder(borderRadius: radius),
+            child: face,
+          );
   }
 
   Widget? _details(Color ink, WalletModel? wallet) {

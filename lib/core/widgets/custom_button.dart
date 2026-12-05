@@ -170,7 +170,6 @@ class _ProviderButton extends StatelessWidget {
                             borderRadius: BorderRadius.circular(
                               AppDimens.borderRadiusMedium,
                             ),
-                            legacy: WalletCorners.of(context),
                           ),
                           padding: const EdgeInsets.all(AppDimens.paddingSmall),
                           child: SvgPicture.asset(icon),
@@ -263,7 +262,6 @@ class CustomAuthIconButton extends StatelessWidget {
             ?.withValues(alpha: 0.4),
         customBorder: appCornerShape(
           borderRadius: BorderRadius.circular(AppDimens.borderRadiusMedium),
-          legacy: WalletCorners.of(context),
         ),
         onTap: loading ? null : onPressed,
         child: Padding(
@@ -379,7 +377,6 @@ class CustomIconButton extends StatelessWidget {
         hoverColor: Theme.of(context).cardColor.withValues(alpha: 0.4),
         customBorder: appCornerShape(
           borderRadius: BorderRadius.circular(AppDimens.borderRadiusMedium),
-          legacy: WalletCorners.of(context),
         ),
         onTap: loading ? null : onPressed,
         child: Center(

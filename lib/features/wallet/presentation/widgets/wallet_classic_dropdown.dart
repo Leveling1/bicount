@@ -72,11 +72,7 @@ class _WalletClassicDropdown extends StatelessWidget {
                       controlBuilder: (context, pressed) => DecoratedBox(
                         decoration: ShapeDecoration(
                           color: pressed ? tint : Colors.transparent,
-                          shape: const RoundedRectangleBorder(
-                            borderRadius: BorderRadius.all(
-                              Radius.circular(AppDimens.borderRadiusMedium),
-                            ),
-                          ),
+                          shape: appPressShape,
                         ),
                         child: Align(
                           alignment: AlignmentDirectional.centerStart,
