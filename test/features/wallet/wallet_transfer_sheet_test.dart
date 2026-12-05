@@ -13,6 +13,7 @@ import 'package:bicount/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart';
 
 class _CurrencyCubit extends Cubit<CurrencyState> implements CurrencyCubit {
   _CurrencyCubit()
@@ -29,6 +30,7 @@ class _WalletRepository implements WalletRepository {
   ];
 
   final transfers = <(String, String, double, String, String)>[];
+  final dates = <DateTime>[];
 
   @override
   Stream<List<WalletModel>> watch() => Stream.value(_wallets);
@@ -43,7 +45,9 @@ class _WalletRepository implements WalletRepository {
     required double amount,
     required String currency,
     required String title,
+    required DateTime date,
   }) async {
+    dates.add(date);
     transfers.add((from.id, to.id, amount, currency, title));
   }
 
@@ -52,6 +56,71 @@ class _WalletRepository implements WalletRepository {
 }
 
 void main() {
+  Future<(_WalletRepository, AppLocalizations)> openForm(
+    WidgetTester tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 680);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    final repository = _WalletRepository();
+    await tester.pumpWidget(
+      MultiBlocProvider(
+        providers: [
+          BlocProvider<CurrencyCubit>(create: (_) => _CurrencyCubit()),
+          BlocProvider(
+            create: (_) => WalletBloc(repository)..add(const WatchWallets()),
+          ),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.darkTheme,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('en'),
+          home: WalletScreen(onOpenTransactions: (_) {}),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final l10n = AppLocalizations.of(
+      tester.element(find.byType(WalletScreen)),
+    )!;
+    await tester.tap(find.byTooltip(l10n.walletTransfer));
+    await tester.pumpAndSettle();
+    return (repository, l10n);
+  }
+
+  testWidgets('the transfer form prefills today and accepts a title and date', (
+    tester,
+  ) async {
+    final (repository, l10n) = await openForm(tester);
+    final today = DateFormat('dd/MM/yyyy').format(DateTime.now());
+    expect(find.text(today), findsOneWidget);
+    expect(find.text('Transfer from Cash to Bank'), findsOneWidget);
+
+    final fields = find.descendant(
+      of: find.byType(BottomSheet),
+      matching: find.byType(TextFormField),
+    );
+    final date = fields.at(fields.evaluate().length - 2);
+    final title = fields.at(fields.evaluate().length - 1);
+    await tester.ensureVisible(date);
+    await tester.enterText(date, '02012026');
+    await tester.enterText(title, '  Rent  ');
+    final amountField = find.descendant(
+      of: find.byType(AmountNumber),
+      matching: find.byType(EditableText),
+    );
+    await tester.enterText(amountField, '10');
+    final save = find.widgetWithText(CustomButton, l10n.commonSave);
+    await tester.ensureVisible(save);
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+    expect(repository.transfers.single.$5, 'Rent');
+    final saved = repository.dates.single;
+    expect((saved.year, saved.month, saved.day), (2026, 1, 2));
+  });
+
   testWidgets(
     'wallet transfers open in a bottom sheet and use the entered amount and currency',
     (tester) async {

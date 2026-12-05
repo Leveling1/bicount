@@ -1738,6 +1738,20 @@ Carried forward deliberately, not oversights:
   owner's wallet and the Principal. There is deliberately no DELETE policy on
   `wallets`.
 
+- The internal transfer form has a date field, prefilled with today, and an
+  optional title field whose hint is the default title for the selected
+  wallets (`walletTransferTitle`). An empty title saves that default.
+  `WalletRepository.transfer` takes the transaction `date`; `createdAt` stays
+  the real creation instant.
+- An internal transfer is edited from its detail sheet with the same
+  `WalletTransferForm` (`initialTransfer`), never with `ExpenseForm` or
+  `IncomeForm`, which would rewrite its type and one of its two wallet
+  pointers. `WalletRepository.updateTransfer` rewrites the same row (same
+  `tid`, `gtid`, `createdAt`, type 8) through `updateWalletTransfer`. Exchange
+  metadata is kept only while amount and currency are unchanged. A title that
+  equals the generated default is left empty so it keeps following the wallets.
+  An archived wallet stays selectable only when the transfer already uses it.
+
 ## Interface Corners
 
 - Use Flutter's rounded superellipse for rectangular UI with rounded corners.

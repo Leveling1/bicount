@@ -20,10 +20,12 @@ import 'package:bicount/features/recurring_fundings/data/repositories/recurring_
 import 'package:bicount/features/recurring_fundings/presentation/bloc/recurring_transfert_bloc.dart';
 import 'package:bicount/features/planned_payments/domain/entities/transaction_occurrence_entity.dart';
 import 'package:bicount/features/planned_payments/domain/services/transaction_dashboard_builder.dart';
+import 'package:bicount/features/transaction/domain/entities/transaction_entity.dart';
 import 'package:bicount/features/transaction/presentation/bloc/transaction_bloc.dart';
 import 'package:bicount/features/transaction/presentation/widgets/transaction_detail_content.dart';
 import 'package:bicount/features/transaction/presentation/widgets/expense_form.dart';
 import 'package:bicount/features/transaction/presentation/widgets/income_form.dart';
+import 'package:bicount/features/wallet/presentation/widgets/wallet_transfer_edit.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -123,34 +125,7 @@ class _DetailTransactionScreenState extends State<DetailTransactionScreen> {
             (!_isEditing && current is TransactionError),
         listener: _onTransactionStateChanged,
         builder: (context, state) {
-          if (_isEditing) {
-            final editForm =
-                TransactionTypes.isIncomeType(transactionDetail.type)
-                ? IncomeForm(
-                    user: widget.transaction.user,
-                    friends: widget.transaction.friends,
-                    initialTransaction: transactionDetail,
-                    onCompleted: () => Navigator.of(context).maybePop(),
-                  )
-                : ExpenseForm(
-                    user: widget.transaction.user,
-                    friends: widget.transaction.friends,
-                    initialTransaction: transactionDetail,
-                    onCompleted: () => Navigator.of(context).maybePop(),
-                  );
-
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text(
-                  context.l10n.transactionEditTitle,
-                  style: Theme.of(context).textTheme.headlineLarge,
-                ),
-                AppDimens.spacerMedium,
-                editForm,
-              ],
-            );
-          }
+          if (_isEditing) return _buildEditView(context, transactionDetail);
 
           final pendingSalaryOccurrence = _findPendingSalaryOccurrence(context);
 
@@ -176,11 +151,7 @@ class _DetailTransactionScreenState extends State<DetailTransactionScreen> {
                     },
                   )
                 : null,
-            onEditPressed:
-                canManage &&
-                    !_isDebtRepayment &&
-                    transactionDetail.type !=
-                        TransactionTypes.walletTransferCode
+            onEditPressed: canManage && !_isDebtRepayment
                 ? () => setState(() => _isEditing = true)
                 : null,
             onConfirmSalaryPressed: pendingSalaryOccurrence != null

@@ -31,5 +31,17 @@ abstract interface class WalletRepository {
     required double amount,
     required String currency,
     required String title,
+    required DateTime date,
+  });
+
+  /// Rewrites an existing internal transfer of the current user in place.
+  Future<void> updateTransfer({
+    required String tid,
+    required WalletModel from,
+    required WalletModel to,
+    required double amount,
+    required String currency,
+    required String title,
+    required DateTime date,
   });
 }

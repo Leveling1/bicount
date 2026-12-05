@@ -5,6 +5,7 @@ import 'package:bicount/features/transaction/data/models/transaction.model.dart'
 import 'package:bicount/features/wallet/data/data_sources/local_datasource/wallet_balance_store.dart';
 import 'package:bicount/features/wallet/data/models/wallet_model.dart';
 import 'package:bicount/features/wallet/data/repositories/wallet_debt_cleanup.dart';
+import 'package:bicount/features/wallet/data/repositories/wallet_transfer_update.dart';
 import 'package:bicount/features/wallet/domain/repositories/wallet_repository.dart';
 import 'package:uuid/uuid.dart';
 
@@ -109,12 +110,33 @@ class WalletRepositoryImpl implements WalletRepository {
   }
 
   @override
+  Future<void> updateTransfer({
+    required String tid,
+    required WalletModel from,
+    required WalletModel to,
+    required double amount,
+    required String currency,
+    required String title,
+    required DateTime date,
+  }) => updateWalletTransfer(
+    _repository,
+    tid: tid,
+    from: from,
+    to: to,
+    amount: amount,
+    currency: currency,
+    title: title,
+    date: date,
+  );
+
+  @override
   Future<void> transfer({
     required WalletModel from,
     required WalletModel to,
     required double amount,
     required String currency,
     required String title,
+    required DateTime date,
   }) async {
     final uid = _repository.currentUserId;
     if (uid == null ||
@@ -138,7 +160,7 @@ class WalletRepositoryImpl implements WalletRepository {
         senderId: uid,
         senderWalletId: from.id,
         beneficiaryWalletId: to.id,
-        date: timestamp,
+        date: date.toUtc().toIso8601String(),
         note: '',
         amount: amount,
         currency: currency,
