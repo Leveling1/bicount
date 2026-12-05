@@ -66,38 +66,55 @@ class PlannedPaymentsBody extends StatelessWidget {
     }
 
     final hasBoth = salary.hasPlans && expense.hasPlans;
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(AppDimens.paddingMedium),
-      child: Column(
-        children: [
-          if (hasBoth) ...[
-            SegmentedControlWidget(
+    // The segment control sits outside the scrollable area so scrolling or
+    // switching tabs never moves it.
+    return Column(
+      children: [
+        if (hasBoth) ...[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppDimens.paddingMedium,
+              AppDimens.paddingMedium,
+              AppDimens.paddingMedium,
+              0,
+            ),
+            child: SegmentedControlWidget(
               controller: kind,
               labels: [
                 context.l10n.plannedPaymentsSegmentSalaries,
                 context.l10n.plannedPaymentsSegmentExpenses,
               ],
             ),
-            AppDimens.spacerMedium,
-          ],
-          ListenableBuilder(
+          ),
+          AppDimens.spacerMedium,
+        ],
+        Expanded(
+          child: ListenableBuilder(
             listenable: kind,
             builder: (context, _) {
               final showExpense =
                   expense.hasPlans &&
                   (!salary.hasPlans || kind.selectedIndex == 1);
               return SmoothSwitcher(
-                child: PlannedPaymentsContent(
+                child: SingleChildScrollView(
                   key: ValueKey(showExpense),
-                  dashboard: showExpense ? expense : salary,
-                  currencyCode: state.startData.referenceCurrencyCode,
-                  isExpense: showExpense,
+                  padding: EdgeInsets.fromLTRB(
+                    AppDimens.paddingMedium,
+                    hasBoth ? 0 : AppDimens.paddingMedium,
+                    AppDimens.paddingMedium,
+                    AppDimens.paddingMedium,
+                  ),
+                  child: PlannedPaymentsContent(
+                    dashboard: showExpense ? expense : salary,
+                    currencyCode: state.startData.referenceCurrencyCode,
+                    isExpense: showExpense,
+                  ),
                 ),
               );
             },
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

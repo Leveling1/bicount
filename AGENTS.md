@@ -1751,6 +1751,8 @@ Carried forward deliberately, not oversights:
   metadata is kept only while amount and currency are unchanged. A title that
   equals the generated default is left empty so it keeps following the wallets.
   An archived wallet stays selectable only when the transfer already uses it.
+  Its detail leaves out the sender and beneficiary card (both are the user);
+  the wallet card shows where the money went (`transactionShowsParties`).
 
 ## Interface Corners
 
