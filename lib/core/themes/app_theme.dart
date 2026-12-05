@@ -9,11 +9,37 @@ import 'app_gradient.dart';
 import 'dropdown_chevron_theme.dart';
 
 class AppTheme {
-  // Preserve the established popup surface, including in Wallets.
   static const _popupMenuTheme = PopupMenuThemeData(
-    shape: RoundedRectangleBorder(
+    shape: RoundedSuperellipseBorder(
       borderRadius: BorderRadius.all(
         Radius.circular(AppDimens.borderRadiusMedium),
+      ),
+    ),
+  );
+
+  static const _fabTheme = FloatingActionButtonThemeData(
+    shape: RoundedSuperellipseBorder(
+      borderRadius: BorderRadius.all(Radius.circular(AppSizes.dp16)),
+    ),
+  );
+
+  static const _datePickerShape = RoundedSuperellipseBorder(
+    borderRadius: BorderRadius.all(
+      Radius.circular(AppDimens.borderRadiusExtraLarge),
+    ),
+  );
+
+  static const _checkboxShape = RoundedSuperellipseBorder(
+    borderRadius: BorderRadius.all(Radius.circular(AppSizes.dp2)),
+  );
+
+  static TooltipThemeData _tooltipTheme(Color color) => TooltipThemeData(
+    decoration: ShapeDecoration(
+      color: color,
+      shape: const RoundedSuperellipseBorder(
+        borderRadius: BorderRadius.all(
+          Radius.circular(AppDimens.borderRadiusExtraSmall),
+        ),
       ),
     ),
   );
@@ -22,14 +48,18 @@ class AppTheme {
   static ThemeData get lightTheme => withAppPressFeedback(_lightTheme());
   static ThemeData get darkTheme => withAppPressFeedback(_darkTheme());
 
-  static final _lightWalletTheme = _lightTheme(legacyCorners: true);
-  static final _darkWalletTheme = _darkTheme(legacyCorners: true);
+  static final _lightWalletTheme = _lightTheme();
+  static final _darkWalletTheme = _darkTheme();
 
+  /// Scopes the Wallets UI back to Material's stock press feedback. Shapes stay
+  /// those of [theme], so wallet controls keep the app's rounded superellipse.
   static ThemeData walletCorners(ThemeData theme) {
     if (theme.extension<WalletCorners>() != null) return theme;
     final wallet = theme.brightness == Brightness.dark
         ? _darkWalletTheme
         : _lightWalletTheme;
+    ButtonStyle shaped(ButtonStyle? stock, ButtonStyle? app) =>
+        (stock ?? const ButtonStyle()).copyWith(shape: app?.shape);
     return theme.copyWith(
       extensions: [
         ...theme.extensions.values.where(
@@ -41,29 +71,45 @@ class AppTheme {
       splashColor: wallet.splashColor,
       highlightColor: wallet.highlightColor,
       checkboxTheme: wallet.checkboxTheme,
-      filledButtonTheme: wallet.filledButtonTheme,
+      filledButtonTheme: FilledButtonThemeData(
+        style: shaped(
+          wallet.filledButtonTheme.style,
+          theme.filledButtonTheme.style,
+        ),
+      ),
       floatingActionButtonTheme: wallet.floatingActionButtonTheme,
       iconButtonTheme: wallet.iconButtonTheme,
-      listTileTheme: wallet.listTileTheme,
-      menuButtonTheme: wallet.menuButtonTheme,
+      listTileTheme: wallet.listTileTheme.copyWith(
+        shape: theme.listTileTheme.shape,
+      ),
+      menuButtonTheme: MenuButtonThemeData(
+        style: shaped(
+          wallet.menuButtonTheme.style,
+          theme.menuButtonTheme.style,
+        ),
+      ),
       switchTheme: wallet.switchTheme,
-      textButtonTheme: wallet.textButtonTheme,
-      chipTheme: wallet.chipTheme,
+      textButtonTheme: TextButtonThemeData(
+        style: shaped(
+          wallet.textButtonTheme.style,
+          theme.textButtonTheme.style,
+        ),
+      ),
       datePickerTheme: wallet.datePickerTheme,
-      dialogTheme: wallet.dialogTheme,
-      dropdownMenuTheme: wallet.dropdownMenuTheme,
       elevatedButtonTheme: wallet.elevatedButtonTheme,
-      inputDecorationTheme: wallet.inputDecorationTheme,
       outlinedButtonTheme: wallet.outlinedButtonTheme,
     );
   }
 
-  static ThemeData _lightTheme({bool legacyCorners = false}) => ThemeData(
+  static ThemeData _lightTheme() => ThemeData(
     brightness: Brightness.light,
     primaryColor: AppColors.primaryColorLight,
     scaffoldBackgroundColor: AppColors.backgroundColorLight,
     iconTheme: const IconThemeData(color: AppColors.inactiveColorLight),
     popupMenuTheme: _popupMenuTheme,
+    floatingActionButtonTheme: _fabTheme,
+    checkboxTheme: const CheckboxThemeData(shape: _checkboxShape),
+    tooltipTheme: _tooltipTheme(Colors.grey[700]!.withValues(alpha: .9)),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       backgroundColor: AppColors.surfaceColorLight,
       selectedItemColor: AppColors.surfaceColorDark,
@@ -87,12 +133,10 @@ class AppTheme {
       contentPadding: AppDimens.paddingAllSmall,
       enabledBorder: appInputBorder(
         borderRadius: BorderRadius.circular(AppDimens.radiusMedium),
-        legacy: legacyCorners,
         borderSide: BorderSide.none,
       ),
       border: appInputBorder(
         borderRadius: BorderRadius.circular(AppDimens.radiusMedium),
-        legacy: legacyCorners,
         borderSide: BorderSide.none,
       ),
       floatingLabelStyle: TextStyle(
@@ -138,7 +182,6 @@ class AppTheme {
         shape: WidgetStateProperty.all<OutlinedBorder>(
           appCornerShape(
             borderRadius: BorderRadius.circular(AppDimens.radiusMedium),
-            legacy: legacyCorners,
           ),
         ),
         foregroundColor: WidgetStateProperty.all<Color>(
@@ -170,7 +213,6 @@ class AppTheme {
         shape: WidgetStateProperty.all<OutlinedBorder>(
           appCornerShape(
             borderRadius: BorderRadius.circular(AppDimens.radiusMedium),
-            legacy: legacyCorners,
             side: BorderSide(
               color: AppColors.surfaceColorLight,
               width: AppSizes.dp2,
@@ -232,6 +274,7 @@ class AppTheme {
 
     /// Date picker theme light
     datePickerTheme: DatePickerThemeData(
+      shape: _datePickerShape,
       // Couleurs de base
       backgroundColor: AppColors.cardColorLight,
       surfaceTintColor: Colors.transparent,
@@ -370,7 +413,6 @@ class AppTheme {
         shape: WidgetStateProperty.all(
           appCornerShape(
             borderRadius: BorderRadius.circular(AppDimens.borderRadiusSmall),
-            legacy: legacyCorners,
           ),
         ),
       ),
@@ -392,7 +434,6 @@ class AppTheme {
         shape: WidgetStateProperty.all(
           appCornerShape(
             borderRadius: BorderRadius.circular(AppDimens.borderRadiusSmall),
-            legacy: legacyCorners,
           ),
         ),
       ),
@@ -405,14 +446,12 @@ class AppTheme {
         fillColor: AppColors.cardColorLight,
         border: appInputBorder(
           borderRadius: BorderRadius.circular(AppDimens.borderRadiusSmall),
-          legacy: legacyCorners,
           borderSide: BorderSide(
             color: AppColors.primaryColorLight.withValues(alpha: 0.3),
           ),
         ),
         focusedBorder: appInputBorder(
           borderRadius: BorderRadius.circular(AppDimens.borderRadiusSmall),
-          legacy: legacyCorners,
           borderSide: const BorderSide(
             color: AppColors.primaryColorLight,
             width: AppSizes.dp2,
@@ -445,12 +484,10 @@ class AppTheme {
         hoverColor: AppColors.primaryColorLight,
         enabledBorder: appInputBorder(
           borderRadius: BorderRadius.circular(AppDimens.radiusLarge),
-          legacy: legacyCorners,
           borderSide: BorderSide.none,
         ),
         border: appInputBorder(
           borderRadius: BorderRadius.circular(AppDimens.radiusLarge),
-          legacy: legacyCorners,
           borderSide: BorderSide.none,
         ),
         floatingLabelStyle: TextStyle(
@@ -478,7 +515,6 @@ class AppTheme {
             borderRadius: BorderRadius.all(
               Radius.circular(AppDimens.radiusLarge),
             ),
-            legacy: legacyCorners,
           ),
         ),
         padding: WidgetStatePropertyAll(AppDimens.paddingAllSmall),
@@ -501,7 +537,6 @@ class AppTheme {
       surfaceTintColor: Colors.transparent,
       shape: appCornerShape(
         borderRadius: BorderRadius.circular(AppDimens.radiusExtraLarge),
-        legacy: legacyCorners,
       ),
       titleTextStyle: TextStyle(
         color: AppColors.textColorLight,
@@ -550,7 +585,6 @@ class AppTheme {
       }),
       shape: appCornerShape(
         borderRadius: BorderRadius.circular(AppDimens.borderRadiusMediumLarge),
-        legacy: legacyCorners,
       ),
       padding: const EdgeInsets.symmetric(
         horizontal: AppDimens.paddingMedium,
@@ -591,12 +625,15 @@ class AppTheme {
   );
 
   ///================== Dark Theme ==================///
-  static ThemeData _darkTheme({bool legacyCorners = false}) => ThemeData(
+  static ThemeData _darkTheme() => ThemeData(
     brightness: Brightness.dark,
     primaryColor: AppColors.primaryColorDark,
     scaffoldBackgroundColor: AppColors.backgroundColorDark,
     iconTheme: const IconThemeData(color: AppColors.inactiveColorDark),
     popupMenuTheme: _popupMenuTheme,
+    floatingActionButtonTheme: _fabTheme,
+    checkboxTheme: const CheckboxThemeData(shape: _checkboxShape),
+    tooltipTheme: _tooltipTheme(Colors.white.withValues(alpha: .9)),
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
       backgroundColor: Colors.black,
       selectedItemColor: AppColors.surfaceColorDark,
@@ -619,12 +656,10 @@ class AppTheme {
       hoverColor: AppColors.primaryColorDark,
       enabledBorder: appInputBorder(
         borderRadius: BorderRadius.circular(AppDimens.radiusMedium),
-        legacy: legacyCorners,
         borderSide: BorderSide.none,
       ),
       border: appInputBorder(
         borderRadius: BorderRadius.circular(AppDimens.radiusMedium),
-        legacy: legacyCorners,
         borderSide: BorderSide.none,
       ),
       floatingLabelStyle: TextStyle(
@@ -656,7 +691,6 @@ class AppTheme {
       surfaceTintColor: Colors.transparent,
       shape: appCornerShape(
         borderRadius: BorderRadius.circular(AppDimens.radiusExtraLarge),
-        legacy: legacyCorners,
       ),
       titleTextStyle: TextStyle(
         color: AppColors.textColorDark,
@@ -696,7 +730,6 @@ class AppTheme {
         shape: WidgetStateProperty.all<OutlinedBorder>(
           appCornerShape(
             borderRadius: BorderRadius.circular(AppDimens.radiusMedium),
-            legacy: legacyCorners,
           ),
         ),
         foregroundColor: WidgetStateProperty.all<Color>(
@@ -728,7 +761,6 @@ class AppTheme {
         shape: WidgetStateProperty.all<OutlinedBorder>(
           appCornerShape(
             borderRadius: BorderRadius.circular(AppDimens.radiusMedium),
-            legacy: legacyCorners,
             side: BorderSide(
               color: AppColors.surfaceColorDark,
               width: AppSizes.dp2,
@@ -791,6 +823,7 @@ class AppTheme {
 
     /// Date picker theme dark
     datePickerTheme: DatePickerThemeData(
+      shape: _datePickerShape,
       // Couleurs de base
       backgroundColor: AppColors.cardColorDark,
       surfaceTintColor: Colors.transparent,
@@ -930,7 +963,6 @@ class AppTheme {
         shape: WidgetStateProperty.all(
           appCornerShape(
             borderRadius: BorderRadius.circular(AppDimens.borderRadiusSmall),
-            legacy: legacyCorners,
           ),
         ),
       ),
@@ -952,7 +984,6 @@ class AppTheme {
         shape: WidgetStateProperty.all(
           appCornerShape(
             borderRadius: BorderRadius.circular(AppDimens.borderRadiusSmall),
-            legacy: legacyCorners,
           ),
         ),
       ),
@@ -965,14 +996,12 @@ class AppTheme {
         fillColor: AppColors.cardColorDark,
         border: appInputBorder(
           borderRadius: BorderRadius.circular(AppDimens.borderRadiusSmall),
-          legacy: legacyCorners,
           borderSide: BorderSide(
             color: AppColors.primaryColorDark.withValues(alpha: 0.3),
           ),
         ),
         focusedBorder: appInputBorder(
           borderRadius: BorderRadius.circular(AppDimens.borderRadiusSmall),
-          legacy: legacyCorners,
           borderSide: const BorderSide(
             color: AppColors.primaryColorDark,
             width: AppSizes.dp2,
@@ -1005,12 +1034,10 @@ class AppTheme {
         hoverColor: AppColors.primaryColorDark,
         enabledBorder: appInputBorder(
           borderRadius: BorderRadius.circular(AppDimens.radiusMedium),
-          legacy: legacyCorners,
           borderSide: BorderSide.none,
         ),
         border: appInputBorder(
           borderRadius: BorderRadius.circular(AppDimens.radiusMedium),
-          legacy: legacyCorners,
           borderSide: BorderSide.none,
         ),
         floatingLabelStyle: TextStyle(
@@ -1033,7 +1060,6 @@ class AppTheme {
             borderRadius: BorderRadius.all(
               Radius.circular(AppDimens.radiusMedium),
             ),
-            legacy: legacyCorners,
           ),
         ),
         // padding: WidgetStatePropertyAll(AppDimens.paddingAllSmall),
@@ -1080,7 +1106,6 @@ class AppTheme {
       }),
       shape: appCornerShape(
         borderRadius: BorderRadius.circular(AppDimens.borderRadiusMediumLarge),
-        legacy: legacyCorners,
       ),
       padding: const EdgeInsets.symmetric(
         horizontal: AppDimens.paddingMedium,

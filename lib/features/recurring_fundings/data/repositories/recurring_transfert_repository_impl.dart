@@ -68,6 +68,7 @@ class RecurringTransfertRepositoryImpl implements RecurringTransfertRepository {
     required double confirmedAmount,
     required String confirmedCurrency,
     String? walletId,
+    DateTime? receivedDate,
     bool switchToAutomatic = false,
   }) async {
     try {
@@ -76,6 +77,7 @@ class RecurringTransfertRepositoryImpl implements RecurringTransfertRepository {
         confirmedAmount: confirmedAmount,
         confirmedCurrency: confirmedCurrency,
         walletId: walletId,
+        receivedDate: receivedDate,
         switchToAutomatic: switchToAutomatic,
       );
     } catch (error, stackTrace) {

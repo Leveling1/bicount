@@ -1,5 +1,5 @@
-import 'package:bicount/core/themes/app_dimens.dart';
 import 'package:bicount/core/widgets/custom_button.dart';
+import 'package:bicount/core/widgets/custom_tool_tip.dart';
 import 'package:flutter/material.dart';
 import 'package:super_tooltip/super_tooltip.dart';
 
@@ -72,12 +72,10 @@ class _RecurringPlanInfoButtonState extends State<RecurringPlanInfoButton> {
     return SuperTooltip(
       controller: _controller,
       interactionConfig: const InteractionConfiguration(showOnTap: false),
-      style: TooltipStyle(
-        backgroundColor: theme.cardColor,
-        borderRadius: AppDimens.borderRadiusLarge,
-        shadowColor: Colors.black26,
-        shadowBlurRadius: AppSizes.dp20,
-      ),
+      arrowConfig: CustomToolTip.arrowConfig,
+      positionConfig: CustomToolTip.positionConfig,
+      decorationBuilder: (target) =>
+          CustomToolTip.bubbleDecoration(context, target),
       content: Text(widget.text, style: theme.textTheme.bodyMedium),
       child: CustomIconButton(
         icon: Icons.info_outlined,

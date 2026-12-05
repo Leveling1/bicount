@@ -24,7 +24,6 @@ Future<T?> showCustomBottomSheet<T>({
       borderRadius: BorderRadius.vertical(
         top: Radius.circular(AppDimens.radiusExtraLarge),
       ),
-      legacy: WalletCorners.of(context),
     ),
     constraints: BoxConstraints(
       minWidth: screenWidth,
@@ -64,7 +63,6 @@ Future<T?> showCustomBottomSheet<T>({
                       borderRadius: BorderRadius.circular(
                         AppDimens.borderRadiusFull,
                       ),
-                      legacy: WalletCorners.of(context),
                     ),
                   ),
                   const SizedBox(height: spacing),

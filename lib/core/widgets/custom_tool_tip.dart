@@ -19,14 +19,37 @@ class CustomToolTip extends StatefulWidget {
   final Color? backgroundColor;
   final TextStyle? textStyle;
 
+  static const arrowConfig = ArrowConfiguration();
+  static const positionConfig = PositionConfiguration();
+
+  /// The rounded superellipse bubble shared by every [SuperTooltip] in the
+  /// app. Use it with [arrowConfig] and [positionConfig].
+  static Decoration bubbleDecoration(
+    BuildContext context,
+    Offset target, {
+    Color? color,
+  }) {
+    return ShapeDecoration(
+      color: color ?? Theme.of(context).cardColor,
+      shadows: const [
+        BoxShadow(color: Colors.black26, blurRadius: AppSizes.dp20),
+      ],
+      shape: _TooltipBubbleBorder(
+        targetX: target.dx,
+        viewportWidth: MediaQuery.sizeOf(context).width,
+        radius: AppDimens.borderRadiusLarge,
+        arrowLength: arrowConfig.length,
+        arrowWidth: arrowConfig.baseWidth,
+      ),
+    );
+  }
+
   @override
   State<CustomToolTip> createState() => _CustomToolTipState();
 }
 
 class _CustomToolTipState extends State<CustomToolTip> {
   final _controller = SuperTooltipController();
-  static const _arrow = ArrowConfiguration();
-  static const _position = PositionConfiguration();
 
   @override
   void dispose() {
@@ -37,24 +60,15 @@ class _CustomToolTipState extends State<CustomToolTip> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final viewportWidth = MediaQuery.sizeOf(context).width;
     return SuperTooltip(
       controller: _controller,
       interactionConfig: const InteractionConfiguration(showOnTap: false),
-      arrowConfig: _arrow,
-      positionConfig: _position,
-      decorationBuilder: (target) => ShapeDecoration(
-        color: widget.backgroundColor ?? theme.cardColor,
-        shadows: const [
-          BoxShadow(color: Colors.black26, blurRadius: AppSizes.dp20),
-        ],
-        shape: _TooltipBubbleBorder(
-          targetX: target.dx,
-          viewportWidth: viewportWidth,
-          radius: AppDimens.borderRadiusLarge,
-          arrowLength: _arrow.length,
-          arrowWidth: _arrow.baseWidth,
-        ),
+      arrowConfig: CustomToolTip.arrowConfig,
+      positionConfig: CustomToolTip.positionConfig,
+      decorationBuilder: (target) => CustomToolTip.bubbleDecoration(
+        context,
+        target,
+        color: widget.backgroundColor,
       ),
       content: Text(
         widget.text,
@@ -96,7 +110,7 @@ class _TooltipBubbleBorder extends ShapeBorder {
     if (rect.isEmpty || arrowLength <= 0 || arrowWidth <= 0) return bubble;
 
     // Match SuperTooltip's centering and edge clamping for a downward bubble.
-    final margin = _CustomToolTipState._position.minimumOutsideMargin;
+    final margin = CustomToolTip.positionConfig.minimumOutsideMargin;
     final left = math.max(
       margin,
       math.min(targetX - rect.width / 2, viewportWidth - margin - rect.width),

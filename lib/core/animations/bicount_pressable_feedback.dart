@@ -13,10 +13,7 @@ extension _BicountPressableFeedback on _BicountPressableState {
         widget.customBorder ??
         (widget.borderRadius == BorderRadius.zero
             ? appPressShape
-            : appCornerShape(
-                borderRadius: widget.borderRadius,
-                legacy: legacy,
-              ));
+            : appCornerShape(borderRadius: widget.borderRadius));
     final surface = button == null && !widget.isControl;
     final tintShape = shape is OutlinedBorder
         ? shape.copyWith(side: BorderSide.none)

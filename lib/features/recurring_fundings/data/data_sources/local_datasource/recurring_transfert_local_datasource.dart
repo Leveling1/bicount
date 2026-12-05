@@ -23,6 +23,7 @@ abstract class RecurringTransfertLocalDataSource {
     required double confirmedAmount,
     required String confirmedCurrency,
     String? walletId,
+    DateTime? receivedDate,
     bool switchToAutomatic = false,
   });
 }

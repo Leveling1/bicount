@@ -59,6 +59,8 @@ String localizeRuntimeMessage(BuildContext context, String message) {
       return context.l10n.debtOnlyCreatorCanDelete;
     case 'Expected repayment amount cannot be lower than the amount already repaid.':
       return context.l10n.debtExpectedAmountTooLow;
+    case 'This debt has repayments recorded by someone else.':
+      return context.l10n.debtConvertForeignRepayments;
     case 'Debt repayments can only be managed from the debts screen.':
       return context.l10n.debtRepaymentManageFromDebtScreen;
     case 'Unable to save this friend right now.':

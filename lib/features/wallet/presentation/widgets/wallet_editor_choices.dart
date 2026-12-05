@@ -152,17 +152,19 @@ class _WalletColorChoices extends StatelessWidget {
                     child: Container(
                       width: AppSizes.dp46,
                       height: AppSizes.dp46,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(
-                          AppDimens.borderRadiusMedium,
-                        ),
-                        border: Border.all(
-                          color: index == selected
-                              ? colors.primary
-                              : colors.outlineVariant,
-                          width: index == selected
-                              ? AppSizes.dp2
-                              : AppDimens.thicknessThin,
+                      decoration: ShapeDecoration(
+                        shape: RoundedSuperellipseBorder(
+                          borderRadius: BorderRadius.circular(
+                            AppDimens.borderRadiusMedium,
+                          ),
+                          side: BorderSide(
+                            color: index == selected
+                                ? colors.primary
+                                : colors.outlineVariant,
+                            width: index == selected
+                                ? AppSizes.dp2
+                                : AppDimens.thicknessThin,
+                          ),
                         ),
                         gradient: walletFinishGradient(
                           walletFinishColor(index),

@@ -16,8 +16,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 part 'home_wallet_transition_fixtures.dart';
+part 'home_wallet_next_page_tests.dart';
 
 void main() {
+  _nextPageTests();
   const home = Key('home body');
   const preview = Key('wallet preview');
 

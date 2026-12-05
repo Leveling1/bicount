@@ -19,6 +19,10 @@ class _BudgetBarRow extends StatelessWidget {
   final Color color;
   final VoidCallback? onTap;
 
+  static const _barShape = RoundedSuperellipseBorder(
+    borderRadius: BorderRadius.all(Radius.circular(AppDimens.radiusSmall)),
+  );
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -58,10 +62,8 @@ class _BudgetBarRow extends StatelessWidget {
                   fit: StackFit.expand,
                   children: [
                     DecoratedBox(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(
-                          AppDimens.radiusSmall,
-                        ),
+                      decoration: ShapeDecoration(
+                        shape: _barShape,
                         color: theme.colorScheme.onSurface.withValues(
                           alpha: 0.07,
                         ),
@@ -74,10 +76,8 @@ class _BudgetBarRow extends StatelessWidget {
                         top: 0,
                         bottom: 0,
                         child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(
-                              AppDimens.radiusSmall,
-                            ),
+                          decoration: ShapeDecoration(
+                            shape: _barShape,
                             color: color,
                           ),
                         ),

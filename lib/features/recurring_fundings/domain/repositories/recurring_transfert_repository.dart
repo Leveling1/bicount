@@ -23,6 +23,7 @@ abstract class RecurringTransfertRepository {
     required double confirmedAmount,
     required String confirmedCurrency,
     String? walletId,
+    DateTime? receivedDate,
     bool switchToAutomatic = false,
   });
 }

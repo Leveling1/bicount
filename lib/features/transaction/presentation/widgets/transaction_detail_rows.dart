@@ -1,5 +1,10 @@
 part of 'transaction_detail_content.dart';
 
+/// An internal transfer is always from and to the user, so its detail leaves
+/// the sender and beneficiary card out.
+bool transactionShowsParties(TransactionEntity data) =>
+    data.type != TransactionTypes.walletTransferCode;
+
 extension on TransactionDetailContent {
   List<Widget> _detailRows(
     BuildContext context,
@@ -24,21 +29,22 @@ extension on TransactionDetailContent {
         ],
       ),
     ),
-    DetailsCard(
-      child: Column(
-        children: [
-          TransactionDetailRow(
-            title: context.l10n.commonSender,
-            content: sender,
-          ),
-          const SizedBox(height: AppDimens.spacingSmall),
-          TransactionDetailRow(
-            title: context.l10n.commonBeneficiary,
-            content: beneficiary,
-          ),
-        ],
+    if (transactionShowsParties(data))
+      DetailsCard(
+        child: Column(
+          children: [
+            TransactionDetailRow(
+              title: context.l10n.commonSender,
+              content: sender,
+            ),
+            const SizedBox(height: AppDimens.spacingSmall),
+            TransactionDetailRow(
+              title: context.l10n.commonBeneficiary,
+              content: beneficiary,
+            ),
+          ],
+        ),
       ),
-    ),
     if (debt != null) _buildDebtProgress(context, debt!),
     DetailsCard(
       child: Column(

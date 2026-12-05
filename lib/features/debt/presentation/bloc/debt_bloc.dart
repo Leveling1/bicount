@@ -12,6 +12,7 @@ class DebtBloc extends Bloc<DebtEvent, DebtState> {
     on<UpdateDebtRequested>(_onUpdateDebtRequested);
     on<DeleteDebtRequested>(_onDeleteDebtRequested);
     on<RecordDebtPaymentRequested>(_onRecordDebtPaymentRequested);
+    on<ConvertDebtRequested>(_onConvertDebtRequested);
   }
 
   final DebtRepository repository;
@@ -45,6 +46,24 @@ class DebtBloc extends Bloc<DebtEvent, DebtState> {
         DebtActionSuccess(
           targetId: event.request.debtId,
           message: 'Debt contract updated.',
+        ),
+      );
+    } on Failure catch (error) {
+      emit(DebtActionFailure(message: error.message));
+    }
+  }
+
+  Future<void> _onConvertDebtRequested(
+    ConvertDebtRequested event,
+    Emitter<DebtState> emit,
+  ) async {
+    emit(DebtActionInProgress(targetId: event.debtId));
+    try {
+      await repository.convertDebtToTransactions(event.debtId);
+      emit(
+        DebtActionSuccess(
+          targetId: event.debtId,
+          message: 'Debt contract converted.',
         ),
       );
     } on Failure catch (error) {

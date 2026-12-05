@@ -1,4 +1,3 @@
-import 'package:bicount/core/themes/app_corners.dart';
 import 'package:bicount/core/themes/app_dimens.dart';
 import 'package:flutter/material.dart';
 
@@ -41,20 +40,9 @@ const appPressShape = RoundedSuperellipseBorder(
 ButtonStyle dropdownItemPressStyle(ThemeData theme) {
   final style = theme.menuButtonTheme.style ?? const ButtonStyle();
   final onSurface = theme.colorScheme.onSurface;
-  final legacy = theme.extension<WalletCorners>() != null;
   return style.copyWith(
     splashFactory: NoSplash.splashFactory,
-    shape:
-        style.shape ??
-        WidgetStatePropertyAll(
-          legacy
-              ? const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.all(
-                    Radius.circular(AppDimens.borderRadiusMedium),
-                  ),
-                )
-              : appPressShape,
-        ),
+    shape: style.shape ?? const WidgetStatePropertyAll(appPressShape),
     overlayColor: WidgetStateProperty.resolveWith((states) {
       if (states.contains(WidgetState.disabled)) return Colors.transparent;
       if (states.contains(WidgetState.pressed)) {

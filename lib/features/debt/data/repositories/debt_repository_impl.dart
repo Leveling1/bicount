@@ -11,6 +11,7 @@ import 'package:bicount/features/debt/data/models/debt.model.dart';
 import 'package:bicount/features/debt/domain/entities/record_debt_payment_request_entity.dart';
 import 'package:bicount/features/debt/domain/entities/update_debt_request_entity.dart';
 import 'package:bicount/features/debt/domain/repositories/debt_repository.dart';
+import 'package:bicount/features/debt/domain/services/debt_conversion_service.dart';
 import 'package:bicount/features/main/data/models/friends.model.dart';
 import 'package:bicount/features/transaction/data/data_sources/local_datasource/transaction_local_datasource.dart';
 import 'package:bicount/features/transaction/data/models/transaction.model.dart';
@@ -29,6 +30,8 @@ part 'debt_repository_contract_edit.dart';
 part 'debt_repository_repayment.dart';
 
 part 'debt_repository_balance.dart';
+
+part 'debt_repository_conversion.dart';
 
 const _amountTolerance = 0.000001;
 
@@ -94,6 +97,10 @@ class DebtRepositoryImpl implements DebtRepository {
 
     return localDataSource.deleteDebt(debtId);
   }
+
+  @override
+  Future<void> convertDebtToTransactions(String debtId) async =>
+      _convertToTransactions(debtId);
 
   @override
   Future<void> deleteDebtLinkedTransaction(

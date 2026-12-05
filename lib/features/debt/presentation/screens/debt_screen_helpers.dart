@@ -110,6 +110,7 @@ void handleDebtStateChanged(BuildContext context, DebtState state) {
       'Debt payment recorded.' => context.l10n.debtPaymentRecordedSuccess,
       'Debt contract updated.' => context.l10n.debtUpdatedSuccess,
       'Debt contract deleted.' => context.l10n.debtDeletedSuccess,
+      'Debt contract converted.' => context.l10n.debtConvertedSuccess,
       _ => state.message,
     };
     NotificationHelper.showSuccessNotification(context, message);
@@ -140,7 +141,8 @@ Future<void> _openDebtEditSheet({
         listener: (context, state) {
           if (state is DebtActionSuccess &&
               state.targetId == summary.debt.debtId &&
-              state.message == 'Debt contract updated.') {
+              (state.message == 'Debt contract updated.' ||
+                  state.message == 'Debt contract converted.')) {
             Navigator.of(context).maybePop();
           }
         },
@@ -158,6 +160,11 @@ Future<void> _openDebtEditSheet({
               context.read<DebtBloc>().add(UpdateDebtRequested(request));
             },
             onCancel: () => Navigator.of(context).maybePop(),
+            onConvert: () {
+              context.read<DebtBloc>().add(
+                ConvertDebtRequested(summary.debt.debtId ?? ''),
+              );
+            },
           );
         },
       ),

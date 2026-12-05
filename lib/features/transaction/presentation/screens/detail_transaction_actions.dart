@@ -1,6 +1,36 @@
 part of 'detail_transaction_screen.dart';
 
 extension on _DetailTransactionScreenState {
+  Widget _buildEditView(BuildContext context, TransactionEntity detail) {
+    if (detail.type == TransactionTypes.walletTransferCode) {
+      return WalletTransferEdit(transfer: detail);
+    }
+    final editForm = TransactionTypes.isIncomeType(detail.type)
+        ? IncomeForm(
+            user: widget.transaction.user,
+            friends: widget.transaction.friends,
+            initialTransaction: detail,
+            onCompleted: () => Navigator.of(context).maybePop(),
+          )
+        : ExpenseForm(
+            user: widget.transaction.user,
+            friends: widget.transaction.friends,
+            initialTransaction: detail,
+            onCompleted: () => Navigator.of(context).maybePop(),
+          );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Text(
+          context.l10n.transactionEditTitle,
+          style: Theme.of(context).textTheme.headlineLarge,
+        ),
+        AppDimens.spacerMedium,
+        editForm,
+      ],
+    );
+  }
+
   Future<void> _confirmDebtDelete(BuildContext context, DebtModel debt) async {
     confirmDelete(
       context,
@@ -42,6 +72,7 @@ extension on _DetailTransactionScreenState {
       final message = switch (state.message) {
         'Debt contract updated.' => context.l10n.debtUpdatedSuccess,
         'Debt contract deleted.' => context.l10n.debtDeletedSuccess,
+        'Debt contract converted.' => context.l10n.debtConvertedSuccess,
         _ => state.message,
       };
       _runAfterFrame(() {

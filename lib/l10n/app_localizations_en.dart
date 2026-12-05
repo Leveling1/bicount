@@ -1803,7 +1803,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get plannedExpenseReminderDisabledHelper => 'Reminders are already disabled for this payment.';
 
   @override
-  String get plannedExpenseHomeCardTitle => 'Planned Expense Management';
+  String get plannedExpenseHomeCardTitle => 'Planned Expense';
 
   @override
   String get plannedExpenseHomeCardNext => 'Next planned payment';
@@ -2089,6 +2089,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get debtDeleteConfirmCta => 'Delete debt';
 
   @override
+  String get debtConvertToExpense => 'Convert to expense';
+
+  @override
+  String get debtConvertToIncome => 'Convert to income';
+
+  @override
+  String get debtConvertExpenseDescription => 'This debt will become an ordinary expense. The debt contract is deleted and the repayments already recorded become ordinary incomes. This cannot be undone.';
+
+  @override
+  String get debtConvertIncomeDescription => 'This debt will become an ordinary income. The debt contract is deleted and the repayments already recorded become ordinary expenses. This cannot be undone.';
+
+  @override
+  String get debtConvertConfirmCta => 'Convert';
+
+  @override
+  String get debtConvertedSuccess => 'Debt converted successfully.';
+
+  @override
+  String get debtConvertForeignRepayments => 'This debt has repayments recorded by someone else, so it cannot be converted.';
+
+  @override
   String transactionDebtToRepayTo(Object name) {
     return 'To repay $name';
   }
@@ -2282,6 +2303,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get walletTo => 'Receive in';
+
+  @override
+  String get occurrenceReceivedDateLabel => 'Date received';
+
+  @override
+  String get occurrencePaidDateLabel => 'Date paid';
+
+  @override
+  String get occurrenceDateInFuture => 'The date cannot be in the future.';
 
   @override
   String get walletNoMovements => 'No movements yet';
