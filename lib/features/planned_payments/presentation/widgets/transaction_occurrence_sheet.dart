@@ -3,10 +3,12 @@ import 'package:bicount/core/constants/backend_environment.dart';
 import 'package:bicount/core/localization/l10n_extensions.dart';
 import 'package:bicount/core/themes/app_dimens.dart';
 import 'package:bicount/core/utils/date_format_utils.dart';
+import 'package:bicount/core/utils/form_date_utils.dart';
 import 'package:bicount/core/utils/number_format_utils.dart';
 import 'package:bicount/core/widgets/custom_amount_field.dart';
 import 'package:bicount/core/widgets/details_card.dart';
 import 'package:bicount/features/planned_payments/domain/entities/transaction_occurrence_entity.dart';
+import 'package:bicount/features/planned_payments/presentation/widgets/transaction_occurrence_date_field.dart';
 import 'package:bicount/features/planned_payments/presentation/widgets/transaction_status_badge.dart';
 import 'package:bicount/features/wallet/presentation/widgets/wallet_picker.dart';
 import 'package:flutter/material.dart';
@@ -28,12 +30,14 @@ class TransactionOccurrenceSheet extends StatefulWidget {
     double confirmedAmount,
     String confirmedCurrency,
     String? walletId,
+    DateTime receivedDate,
   )
   onConfirmPressed;
   final void Function(
     double confirmedAmount,
     String confirmedCurrency,
     String? walletId,
+    DateTime receivedDate,
   )
   onAutomaticModePressed;
 
@@ -47,6 +51,7 @@ class _TransactionOccurrenceSheetState
   final _formKey = GlobalKey<FormState>();
   late final TextEditingController _amountController;
   late final TextEditingController _currencyController;
+  late final TextEditingController _dateController;
 
   @override
   void initState() {
@@ -57,12 +62,16 @@ class _TransactionOccurrenceSheetState
     _currencyController = TextEditingController(
       text: widget.occurrence.currency,
     );
+    _dateController = TextEditingController(
+      text: formatedDateTimeNumericFullYear(DateTime.now()),
+    );
   }
 
   @override
   void dispose() {
     _amountController.dispose();
     _currencyController.dispose();
+    _dateController.dispose();
     super.dispose();
   }
 
@@ -76,7 +85,7 @@ class _TransactionOccurrenceSheetState
 
   String? _walletId;
 
-  void _submit(void Function(double, String, String?) callback) {
+  void _submit(void Function(double, String, String?, DateTime) callback) {
     if (!(_formKey.currentState?.validate() ?? false)) {
       return;
     }
@@ -88,7 +97,11 @@ class _TransactionOccurrenceSheetState
     if (currency.isEmpty) {
       return;
     }
-    callback(amount, currency, _walletId);
+    final receivedDate = parseFormDate(_dateController.text);
+    if (receivedDate == null) {
+      return;
+    }
+    callback(amount, currency, _walletId, receivedDate);
   }
 
   @override
@@ -186,6 +199,11 @@ class _TransactionOccurrenceSheetState
                 ),
               ),
             ],
+            AppDimens.spacerMedium,
+            TransactionOccurrenceDateField(
+              controller: _dateController,
+              isExpense: occurrence.isExpense,
+            ),
             const SizedBox(height: AppDimens.spacingMedium),
             CustomButton(
               text: occurrence.isExpense

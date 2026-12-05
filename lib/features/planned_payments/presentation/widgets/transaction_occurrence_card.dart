@@ -21,97 +21,88 @@ class TransactionOccurrenceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final statusColor = _statusColor(context);
-    final expectedDate = formatDate(occurrence.expectedDate);
     final amount = NumberFormatUtils.formatCurrency(
       occurrence.amount,
       currencyCode: occurrence.currency,
     );
 
     return Container(
-      margin: const EdgeInsets.only(bottom: AppDimens.spacingMedium),
-      decoration: ShapeDecoration(
-        color: Colors.transparent,
-        shape: RoundedSuperellipseBorder(
-          borderRadius: BorderRadius.circular(AppDimens.borderRadiusLarge),
-        ),
-      ),
+      decoration: const BoxDecoration(color: Colors.transparent),
       child: Material(
         color: Colors.transparent,
         child: BicountPressable(
           onTap: onTap,
+          hoverColor: Theme.of(context).colorScheme.surfaceContainer,
           customBorder: RoundedSuperellipseBorder(
             borderRadius: BorderRadius.circular(AppDimens.borderRadiusLarge),
           ),
-          child: Column(
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          occurrence.source,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.titleSmall
-                              ?.copyWith(
-                                fontWeight: FontWeight.w600,
-                                color: Theme.of(
-                                  context,
-                                ).textTheme.titleMedium?.color,
-                              ),
-                        ),
-                        const SizedBox(height: AppDimens.spacingExtraSmall),
-                        Text(
-                          context.l10n.salaryExpectedOn(expectedDate),
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                        if (occurrence.receivedDate != null) ...[
-                          const SizedBox(height: AppDimens.spacingExtraSmall),
-                          Text(
-                            context.occurrencePaidOn(
-                              occurrence.isExpense,
-
-                              formatDate(occurrence.receivedDate!),
-                            ),
-                            style: Theme.of(context).textTheme.bodySmall,
-                          ),
-                        ],
-                      ],
-                    ),
-                  ),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      TransactionStatusBadge(
-                        label: context.salaryOccurrenceStateLabel(
-                          occurrence.state,
-                          isExpense: occurrence.isExpense,
-                        ),
-                        color: statusColor,
-                      ),
-                      const SizedBox(height: AppDimens.spacingMedium),
-                      Text(
-                        amount,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-              Divider(
-                color: Theme.of(context).cardColor,
-                height: AppDimens.spacingMedium,
-              ),
-            ],
+          child: Padding(
+            padding: AppDimens.paddingSmallCard,
+            child: _content(context, statusColor, amount),
           ),
         ),
       ),
+    );
+  }
+
+  Widget _content(BuildContext context, Color statusColor, String amount) {
+    final expectedDate = formatDate(occurrence.expectedDate);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                occurrence.source,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: Theme.of(context).textTheme.titleMedium?.color,
+                ),
+              ),
+              const SizedBox(height: AppDimens.spacingExtraSmall),
+              Text(
+                context.l10n.salaryExpectedOn(expectedDate),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              if (occurrence.receivedDate != null) ...[
+                const SizedBox(height: AppDimens.spacingExtraSmall),
+                Text(
+                  context.occurrencePaidOn(
+                    occurrence.isExpense,
+
+                    formatDate(occurrence.receivedDate!),
+                  ),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ],
+            ],
+          ),
+        ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            TransactionStatusBadge(
+              label: context.salaryOccurrenceStateLabel(
+                occurrence.state,
+                isExpense: occurrence.isExpense,
+              ),
+              color: statusColor,
+            ),
+            const SizedBox(height: AppDimens.spacingMedium),
+            Text(
+              amount,
+              style: Theme.of(
+                context,
+              ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+            ),
+          ],
+        ),
+      ],
     );
   }
 

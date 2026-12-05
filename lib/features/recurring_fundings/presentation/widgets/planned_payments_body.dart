@@ -108,6 +108,7 @@ class PlannedPaymentsBody extends StatelessWidget {
                     dashboard: showExpense ? expense : salary,
                     currencyCode: state.startData.referenceCurrencyCode,
                     isExpense: showExpense,
+                    data: state.startData,
                   ),
                 ),
               );

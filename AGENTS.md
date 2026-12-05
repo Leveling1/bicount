@@ -1710,6 +1710,12 @@ Carried forward deliberately, not oversights:
   to open Wallets. Gesture progress drives the card positions inside one
   stationary `ContainerBody`. From Wallets, selecting another main tab slides
   directly to that tab inside the same container.
+  A forward swipe on the open Wallets hands the scene to that same direct
+  slide, driven by the finger like a `PageView` page: Analysis follows the drag
+  (the tab is selected as soon as the pull passes 2% of the width) and
+  releasing past 32% of the width, or with a forward fling, lands on it; a
+  shorter release returns to the open Wallets and restores Home. A backward
+  swipe still returns Home (`home_wallet_drag.dart`).
 - A wallet's transaction action opens the main Transaction tab with that wallet
   selected, All types active, and any old search cleared. Use the transaction SVG;
   there is no separate wallet-history page.
@@ -1857,11 +1863,24 @@ Carried forward deliberately, not oversights:
   the sender side; income keeps the beneficiary side.
 - The Home card follows whichever kind is due first (pending confirmation wins,
   tie goes to income) and switches title between "Gestion des revenus" and
-  "Gestion des dépenses planifiées".
+  "Gestion des dépenses".
 - The app reports its language to `fcm_tokens.locale` (`FcmLocaleSync`) on every
   token sync and after a language change, so the server writes pushes in that
   language. The write retries without `locale` if the column is missing, so a
   rejected column can never leave the device without a token.
+- The confirmation sheet asks for the day the money was received or paid
+  (`TransactionOccurrenceDateField`), today by default and never in the future.
+  That day becomes the counted transaction's `date`; the due date still
+  identifies the occurrence (`recurring_occurrence_date`, `origin_occurrence_date`).
+  It applies to "keep automatic" too, since that action also records the
+  current occurrence.
+- A plan saved from the form with an automatic mode and a future date is only a
+  template: the backend records the occurrence when it falls due.
+- The recent deposits / recent payments cards (`TransactionOccurrenceCard`)
+  share the pressable style of the confirmation cards (padding, hover tint,
+  trailing chevron) and open the counted transaction in the same
+  `DetailTransactionScreen` sheet as the Transaction page
+  (`showOccurrenceTransactionDetails`). A card with no transaction is inert.
 - Files shared by salaries and planned expenses were renamed away from
   `salary_*`: `transaction_confirmation_card`, `transaction_occurrence_card`,
   `transaction_occurrence_sheet`, `transaction_overview_metrics`,
@@ -1905,3 +1924,29 @@ applied: `docs/planned_payments_backend_actions.md` (application order),
 - `TransactionDebtCounterpartyService` returns null when the debt, the role or
   the name cannot be resolved, and the card then keeps the time. It never falls
   back to a raw identifier.
+
+## Debt Conversion (2026-12-05)
+
+- The debt contract form (`DebtContractForm`) centers its title and ends with
+  an outlined action: "Convertir en dépense" for the lender, "Convertir en
+  revenu" for the borrower. It asks for confirmation (`confirmDelete`) first.
+  The action is hidden when `onConvert` is null. Both entry points pass it: the
+  debts screen sheet and the transaction detail sheet.
+- `DebtRepository.convertDebtToTransactions` turns the debt into ordinary
+  transactions. The principal and every repayment (`origin_id` = debt) become an
+  expense when the current user participant identity set is the sender, an
+  income when it is the beneficiary, and lose their `origin_id`. Amounts, FX,
+  dates and wallet pointers are untouched, so balances do not move. The rules
+  live in `DebtConversionService`.
+- The transactions are rewritten first and the `debts` row is deleted last. An
+  interruption leaves a contract whose rows are already ordinary, and running
+  the conversion again finishes it: the principal is found through
+  `principal_transaction_id`, not `origin_id`.
+- Only the debt creator can convert (same rule as editing). The backend only
+  lets a transaction's owner update it (RLS `auth.uid() = uid`), so a debt with
+  a repayment recorded by the other party is refused with
+  `debtConvertForeignRepayments` instead of orphaning that row.
+- The other party sees the same rows as ordinary transactions, and loses the
+  debt, since type and `origin_id` live on the shared transaction row.
+- Backend audit: no trigger or constraint requires `origin_id` or a contract
+  for type 6, `debts` DELETE is creator-only. No backend change is needed.

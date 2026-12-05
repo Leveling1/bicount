@@ -22,6 +22,9 @@ class FakeDebtRepository implements DebtRepository {
   }
 
   @override
+  Future<void> convertDebtToTransactions(String debtId) async {}
+
+  @override
   Future<void> deleteDebtLinkedTransaction(
     TransactionEntity transaction,
   ) async {

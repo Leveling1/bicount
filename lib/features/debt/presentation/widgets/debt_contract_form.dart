@@ -1,6 +1,7 @@
 import 'package:bicount/core/widgets/wallet_corner_theme.dart';
 import 'package:bicount/core/localization/l10n_extensions.dart';
 import 'package:bicount/core/utils/date_format_utils.dart';
+import 'package:bicount/core/utils/confirm_delete.dart';
 import 'package:bicount/core/utils/form_date_utils.dart';
 import 'package:bicount/core/widgets/custom_button.dart';
 import 'package:bicount/core/widgets/custom_form_text_field.dart';
@@ -16,6 +17,8 @@ part 'debt_contract_form_submission.dart';
 
 part 'debt_contract_form_submit_action.dart';
 
+part 'debt_contract_form_convert.dart';
+
 class DebtContractForm extends StatefulWidget {
   const DebtContractForm({
     super.key,
@@ -26,6 +29,7 @@ class DebtContractForm extends StatefulWidget {
     required this.isLoading,
     required this.onSubmit,
     this.onCancel,
+    this.onConvert,
   });
 
   final DebtModel debt;
@@ -35,6 +39,10 @@ class DebtContractForm extends StatefulWidget {
   final bool isLoading;
   final ValueChanged<UpdateDebtRequestEntity> onSubmit;
   final VoidCallback? onCancel;
+
+  /// Turns the debt into an ordinary expense or income. The form asks for
+  /// confirmation first. The action is hidden when this is null.
+  final VoidCallback? onConvert;
   @override
   State<DebtContractForm> createState() => _DebtContractFormState();
 }
@@ -99,9 +107,13 @@ class _DebtContractFormState extends State<DebtContractForm> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            context.l10n.debtEditTitle,
-            style: Theme.of(context).textTheme.headlineLarge,
+          SizedBox(
+            width: double.infinity,
+            child: Text(
+              context.l10n.debtEditTitle,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.headlineLarge,
+            ),
           ),
           const SizedBox(height: AppDimens.spacingMedium),
           DebtContractInfoLine(
@@ -174,6 +186,7 @@ class _DebtContractFormState extends State<DebtContractForm> {
             onPressed: _submit,
             loading: widget.isLoading,
           ),
+          _buildConvertButton(context),
           AppDimens.spacerMedium,
         ],
       ),

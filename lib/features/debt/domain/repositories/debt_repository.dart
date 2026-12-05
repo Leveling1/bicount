@@ -13,5 +13,9 @@ abstract class DebtRepository {
   Future<void> recordDebtPayment(RecordDebtPaymentRequestEntity request);
   Future<void> updateDebtContract(UpdateDebtRequestEntity request);
   Future<void> deleteDebtContract(String debtId);
+
+  /// Turns a debt into ordinary expenses or incomes: the contract disappears
+  /// and its principal and repayment transactions stop being debt rows.
+  Future<void> convertDebtToTransactions(String debtId);
   Future<void> deleteDebtLinkedTransaction(TransactionEntity transaction);
 }

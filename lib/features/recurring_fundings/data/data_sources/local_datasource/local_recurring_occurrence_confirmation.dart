@@ -6,6 +6,7 @@ extension on LocalRecurringTransfertDataSourceImpl {
     required double confirmedAmount,
     required String confirmedCurrency,
     String? walletId,
+    DateTime? receivedDate,
     bool switchToAutomatic = false,
   }) async {
     final currentPlan = await _findRecurringTransfert(
@@ -45,8 +46,9 @@ extension on LocalRecurringTransfertDataSourceImpl {
         senderWalletId: isExpense
             ? walletId ?? currentPlan.senderWalletId
             : currentPlan.senderWalletId,
+        // The money moved on the day the user entered, not on the due date.
         date: _scheduleService
-            .mergeDateWithCurrentTime(occurrence.expectedDate)
+            .mergeDateWithCurrentTime(receivedDate ?? occurrence.expectedDate)
             .toIso8601String(),
         note: currentPlan.note,
         amount: confirmedAmount,

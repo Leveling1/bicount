@@ -1803,7 +1803,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get plannedExpenseReminderDisabledHelper => 'Les rappels sont déjà désactivés pour ce paiement.';
 
   @override
-  String get plannedExpenseHomeCardTitle => 'Gestion des dépenses planifiées';
+  String get plannedExpenseHomeCardTitle => 'Gestion des dépenses';
 
   @override
   String get plannedExpenseHomeCardNext => 'Prochain paiement planifié';
@@ -2089,6 +2089,27 @@ class AppLocalizationsFr extends AppLocalizations {
   String get debtDeleteConfirmCta => 'Supprimer la dette';
 
   @override
+  String get debtConvertToExpense => 'Convertir en dépense';
+
+  @override
+  String get debtConvertToIncome => 'Convertir en revenu';
+
+  @override
+  String get debtConvertExpenseDescription => 'Cette dette deviendra une dépense normale. Le contrat de dette est supprimé et les remboursements déjà enregistrés deviennent des revenus normaux. Cette action est irréversible.';
+
+  @override
+  String get debtConvertIncomeDescription => 'Cette dette deviendra un revenu normal. Le contrat de dette est supprimé et les remboursements déjà enregistrés deviennent des dépenses normales. Cette action est irréversible.';
+
+  @override
+  String get debtConvertConfirmCta => 'Convertir';
+
+  @override
+  String get debtConvertedSuccess => 'Dette convertie avec succès.';
+
+  @override
+  String get debtConvertForeignRepayments => 'Cette dette contient des remboursements enregistrés par une autre personne. Elle ne peut pas être convertie.';
+
+  @override
   String transactionDebtToRepayTo(Object name) {
     return 'À rembourser à $name';
   }
@@ -2282,6 +2303,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get walletTo => 'Recevoir dans';
+
+  @override
+  String get occurrenceReceivedDateLabel => 'Date de réception';
+
+  @override
+  String get occurrencePaidDateLabel => 'Date de paiement';
+
+  @override
+  String get occurrenceDateInFuture => 'La date ne peut pas être dans le futur.';
 
   @override
   String get walletNoMovements => 'Aucun mouvement pour le moment';

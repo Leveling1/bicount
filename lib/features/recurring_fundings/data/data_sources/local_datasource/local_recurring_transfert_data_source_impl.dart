@@ -149,6 +149,7 @@ class LocalRecurringTransfertDataSourceImpl
     required double confirmedAmount,
     required String confirmedCurrency,
     String? walletId,
+    DateTime? receivedDate,
     bool switchToAutomatic = false,
   }) async {
     await _confirmOccurrence(
@@ -156,6 +157,7 @@ class LocalRecurringTransfertDataSourceImpl
       confirmedAmount: confirmedAmount,
       confirmedCurrency: confirmedCurrency,
       walletId: walletId,
+      receivedDate: receivedDate,
       switchToAutomatic: switchToAutomatic,
     );
   }

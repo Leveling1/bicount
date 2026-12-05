@@ -92,6 +92,11 @@ class _DetailTransactionScreenState extends State<DetailTransactionScreen> {
                   context.read<DebtBloc>().add(UpdateDebtRequested(request));
                 },
                 onCancel: () => setState(() => _isEditing = false),
+                onConvert: () {
+                  context.read<DebtBloc>().add(
+                    ConvertDebtRequested(principalDebt.debtId ?? ''),
+                  );
+                },
               );
             }
 

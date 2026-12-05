@@ -92,6 +92,7 @@ class RecurringTransfertBloc
         confirmedAmount: event.confirmedAmount,
         confirmedCurrency: event.confirmedCurrency,
         walletId: event.walletId,
+        receivedDate: event.receivedDate,
       );
       emit(
         RecurringTransfertActionSuccess(
@@ -117,6 +118,7 @@ class RecurringTransfertBloc
         confirmedAmount: event.confirmedAmount,
         confirmedCurrency: event.confirmedCurrency,
         walletId: event.walletId,
+        receivedDate: event.receivedDate,
         switchToAutomatic: true,
       );
       emit(

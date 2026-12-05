@@ -1,6 +1,8 @@
 import 'package:bicount/core/localization/l10n_extensions.dart';
 import 'package:bicount/core/services/open_occurrence_sheet.dart';
 import 'package:bicount/core/themes/app_dimens.dart';
+import 'package:bicount/features/main/domain/entities/main_entity.dart';
+import 'package:bicount/features/planned_payments/presentation/helpers/show_occurrence_transaction_details.dart';
 import 'package:bicount/features/recurring_fundings/domain/entities/recurring_plan_scope.dart';
 import 'package:bicount/features/recurring_fundings/presentation/widgets/recurring_plan_detail_sheet.dart';
 import 'package:bicount/features/planned_payments/domain/entities/transaction_dashboard_entity.dart';
@@ -18,11 +20,13 @@ class PlannedPaymentsContent extends StatelessWidget {
     required this.dashboard,
     required this.currencyCode,
     required this.isExpense,
+    required this.data,
   });
 
   final TransactionDashboardEntity dashboard;
   final String currencyCode;
   final bool isExpense;
+  final MainEntity data;
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +82,16 @@ class PlannedPaymentsContent extends StatelessWidget {
           ),
           const SizedBox(height: AppDimens.spacingSmall),
           ...dashboard.recentReceivedOccurrences.map(
-            (occurrence) => TransactionOccurrenceCard(occurrence: occurrence),
+            (occurrence) => TransactionOccurrenceCard(
+              occurrence: occurrence,
+              onTap: occurrence.receivedTransaction == null
+                  ? null
+                  : () => showOccurrenceTransactionDetails(
+                      context,
+                      data: data,
+                      transaction: occurrence.receivedTransaction!,
+                    ),
+            ),
           ),
         ],
       ],

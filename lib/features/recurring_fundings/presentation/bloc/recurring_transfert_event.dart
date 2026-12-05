@@ -30,12 +30,14 @@ class ConfirmSalaryOccurrenceRequested extends RecurringTransfertEvent {
     required this.confirmedAmount,
     required this.confirmedCurrency,
     this.walletId,
+    this.receivedDate,
   });
 
   final TransactionOccurrenceEntity occurrence;
   final double confirmedAmount;
   final String confirmedCurrency;
   final String? walletId;
+  final DateTime? receivedDate;
 }
 
 class ContinueSalaryAutomaticallyRequested extends RecurringTransfertEvent {
@@ -44,10 +46,12 @@ class ContinueSalaryAutomaticallyRequested extends RecurringTransfertEvent {
     required this.confirmedAmount,
     required this.confirmedCurrency,
     this.walletId,
+    this.receivedDate,
   });
 
   final TransactionOccurrenceEntity occurrence;
   final double confirmedAmount;
   final String confirmedCurrency;
   final String? walletId;
+  final DateTime? receivedDate;
 }

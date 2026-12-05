@@ -16,6 +16,12 @@ final class DeleteDebtRequested extends DebtEvent {
   final String debtId;
 }
 
+final class ConvertDebtRequested extends DebtEvent {
+  const ConvertDebtRequested(this.debtId);
+
+  final String debtId;
+}
+
 final class RecordDebtPaymentRequested extends DebtEvent {
   const RecordDebtPaymentRequested(this.request);
 

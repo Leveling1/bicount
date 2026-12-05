@@ -72,6 +72,7 @@ extension on _DetailTransactionScreenState {
       final message = switch (state.message) {
         'Debt contract updated.' => context.l10n.debtUpdatedSuccess,
         'Debt contract deleted.' => context.l10n.debtDeletedSuccess,
+        'Debt contract converted.' => context.l10n.debtConvertedSuccess,
         _ => state.message,
       };
       _runAfterFrame(() {

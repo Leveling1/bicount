@@ -40,24 +40,27 @@ Future<void> openOccurrenceSheet(
                   targetId == occurrence.occurrenceId ||
                   targetId ==
                       occurrence.recurringTransfert.recurringTransfertId,
-              onConfirmPressed: (confirmedAmount, confirmedCurrency, walletId) {
-                context.read<RecurringTransfertBloc>().add(
-                  ConfirmSalaryOccurrenceRequested(
-                    occurrence: occurrence,
-                    confirmedAmount: confirmedAmount,
-                    confirmedCurrency: confirmedCurrency,
-                    walletId: walletId,
-                  ),
-                );
-              },
+              onConfirmPressed:
+                  (confirmedAmount, confirmedCurrency, walletId, receivedDate) {
+                    context.read<RecurringTransfertBloc>().add(
+                      ConfirmSalaryOccurrenceRequested(
+                        occurrence: occurrence,
+                        confirmedAmount: confirmedAmount,
+                        confirmedCurrency: confirmedCurrency,
+                        walletId: walletId,
+                        receivedDate: receivedDate,
+                      ),
+                    );
+                  },
               onAutomaticModePressed:
-                  (confirmedAmount, confirmedCurrency, walletId) {
+                  (confirmedAmount, confirmedCurrency, walletId, receivedDate) {
                     context.read<RecurringTransfertBloc>().add(
                       ContinueSalaryAutomaticallyRequested(
                         occurrence: occurrence,
                         confirmedAmount: confirmedAmount,
                         confirmedCurrency: confirmedCurrency,
                         walletId: walletId,
+                        receivedDate: receivedDate,
                       ),
                     );
                   },

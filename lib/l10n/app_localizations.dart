@@ -3542,7 +3542,7 @@ abstract class AppLocalizations {
   /// No description provided for @plannedExpenseHomeCardTitle.
   ///
   /// In en, this message translates to:
-  /// **'Planned Expense Management'**
+  /// **'Planned Expense'**
   String get plannedExpenseHomeCardTitle;
 
   /// No description provided for @plannedExpenseHomeCardNext.
@@ -4103,6 +4103,48 @@ abstract class AppLocalizations {
   /// **'Delete debt'**
   String get debtDeleteConfirmCta;
 
+  /// No description provided for @debtConvertToExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert to expense'**
+  String get debtConvertToExpense;
+
+  /// No description provided for @debtConvertToIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert to income'**
+  String get debtConvertToIncome;
+
+  /// No description provided for @debtConvertExpenseDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This debt will become an ordinary expense. The debt contract is deleted and the repayments already recorded become ordinary incomes. This cannot be undone.'**
+  String get debtConvertExpenseDescription;
+
+  /// No description provided for @debtConvertIncomeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This debt will become an ordinary income. The debt contract is deleted and the repayments already recorded become ordinary expenses. This cannot be undone.'**
+  String get debtConvertIncomeDescription;
+
+  /// No description provided for @debtConvertConfirmCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert'**
+  String get debtConvertConfirmCta;
+
+  /// No description provided for @debtConvertedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt converted successfully.'**
+  String get debtConvertedSuccess;
+
+  /// No description provided for @debtConvertForeignRepayments.
+  ///
+  /// In en, this message translates to:
+  /// **'This debt has repayments recorded by someone else, so it cannot be converted.'**
+  String get debtConvertForeignRepayments;
+
   /// No description provided for @transactionDebtToRepayTo.
   ///
   /// In en, this message translates to:
@@ -4480,6 +4522,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Receive in'**
   String get walletTo;
+
+  /// No description provided for @occurrenceReceivedDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date received'**
+  String get occurrenceReceivedDateLabel;
+
+  /// No description provided for @occurrencePaidDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date paid'**
+  String get occurrencePaidDateLabel;
+
+  /// No description provided for @occurrenceDateInFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'The date cannot be in the future.'**
+  String get occurrenceDateInFuture;
 
   /// No description provided for @walletNoMovements.
   ///
