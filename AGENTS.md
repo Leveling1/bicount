@@ -1950,3 +1950,20 @@ applied: `docs/planned_payments_backend_actions.md` (application order),
   debt, since type and `origin_id` live on the shared transaction row.
 - Backend audit: no trigger or constraint requires `origin_id` or a contract
   for type 6, `debts` DELETE is creator-only. No backend change is needed.
+
+## Occurrence Edit (2026-12-05)
+
+- The detail sheet edits a plan occurrence (a row whose `origin_id` is a
+  `recurring_transfert` id) with the full creation form, every field prefilled:
+  amount, currency, wallet, party, date, title, note.
+- Its Recurring section is shown switched on, prefilled from the plan through
+  `RecurringEditPrefill` (type, frequency, execution mode, reminder), and
+  locked (`TransferFormRecurringSection.enabled = false`). Editing an
+  occurrence changes that row only, never the plan or other rows of its `gtid`.
+- The form sends no recurring options for it (`_sendsRecurring`). The
+  repository keeps the stored `type`, `origin_id`, occurrence date, frequency
+  and generation mode of any derived row. Before this, saving an occurrence
+  rewrote a subscription or salary into a plain expense or income.
+- Debts are out of this flow and unchanged: a principal debt still opens
+  `DebtContractForm`, a repayment still has no edit action, and the Debt
+  section stays hidden for derived rows.

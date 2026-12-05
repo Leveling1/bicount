@@ -6,7 +6,6 @@ extension _ExpenseFormSections on _ExpenseFormState {
     required TransactionState state,
     required List<String> friendNames,
     required SplitPreviewResult splitPreview,
-    required bool canEditAllFields,
   }) {
     return Column(
       children: [
@@ -22,38 +21,36 @@ extension _ExpenseFormSections on _ExpenseFormState {
             ),
           ),
         ],
-        if (canEditAllFields) ...[
-          AppDimens.spacerMedium,
-          TransferFormBeneficiariesSection(
-            beneficiaryController: _beneficiary,
-            friendNames: friendNames,
-            onAdd: _addBeneficiary,
-            validator: (value) {
-              if (_beneficiaryList.isNotEmpty) {
-                return null;
-              }
-              if (value == null || value.trim().isEmpty) {
-                return context.l10n.validationFieldRequired;
-              }
+        AppDimens.spacerMedium,
+        TransferFormBeneficiariesSection(
+          beneficiaryController: _beneficiary,
+          friendNames: friendNames,
+          onAdd: _addBeneficiary,
+          validator: (value) {
+            if (_beneficiaryList.isNotEmpty) {
               return null;
-            },
-          ),
+            }
+            if (value == null || value.trim().isEmpty) {
+              return context.l10n.validationFieldRequired;
+            }
+            return null;
+          },
+        ),
 
-          if (_beneficiaryList.isNotEmpty) ...[
-            AppDimens.spacerMedium,
-            TransferFormBeneficiaryList(
-              beneficiaries: _beneficiaryList,
-              sharesByKey: splitPreview.sharesByKey,
-              currency: selectedCurrency,
-              beneficiaryKeyOf: beneficiaryKey,
-              onRemove: _removeBeneficiary,
-              splitMode: _splitMode,
-              onSplitModeChanged: _onSplitModeChanged,
-              splitControllerFor: splitControllerFor,
-              onSplitValueChanged: _onSplitValueChanged,
-              errorMessage: splitPreview.errorMessage,
-            ),
-          ],
+        if (_beneficiaryList.isNotEmpty) ...[
+          AppDimens.spacerMedium,
+          TransferFormBeneficiaryList(
+            beneficiaries: _beneficiaryList,
+            sharesByKey: splitPreview.sharesByKey,
+            currency: selectedCurrency,
+            beneficiaryKeyOf: beneficiaryKey,
+            onRemove: _removeBeneficiary,
+            splitMode: _splitMode,
+            onSplitModeChanged: _onSplitModeChanged,
+            splitControllerFor: splitControllerFor,
+            onSplitValueChanged: _onSplitValueChanged,
+            errorMessage: splitPreview.errorMessage,
+          ),
         ],
         _buildPrimaryFields(context, friendNames),
         AppDimens.spacerExtraLarge,
@@ -78,14 +75,12 @@ extension _ExpenseFormSections on _ExpenseFormState {
           isDate: true,
           label: context.l10n.commonWhen,
         ),
-        if (canEditAllFields) ...[
-          AppDimens.spacerMedium,
-          CustomFormField(
-            controller: _name,
-            label: context.l10n.commonTitle,
-            hint: context.l10n.transferEnterTransactionName,
-          ),
-        ],
+        AppDimens.spacerMedium,
+        CustomFormField(
+          controller: _name,
+          label: context.l10n.commonTitle,
+          hint: context.l10n.transferEnterTransactionName,
+        ),
         AppDimens.spacerMedium,
         CustomFormField(
           controller: _note,
@@ -125,7 +120,7 @@ extension _ExpenseFormSections on _ExpenseFormState {
             ),
           ),
         ],
-        if (canEditAllFields && !_isDebt) ...[
+        if ((canEditAllFields || _isRecurring) && !_isDebt) ...[
           AppDimens.spacerMedium,
           SmoothInsert(
             visible: !_isDebt,
@@ -182,7 +177,6 @@ extension _ExpenseFormSections on _ExpenseFormState {
             state: state,
             friendNames: friendNames,
             splitPreview: splitPreview,
-            canEditAllFields: canEditAllFields,
           ),
         );
       },

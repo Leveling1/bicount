@@ -39,7 +39,7 @@ extension _ExpenseFormExecution on _ExpenseFormState {
   }
 
   int? get _selectedRecurringExecutionMode {
-    if (!_isRecurring || _isDebt) {
+    if (!_sendsRecurring) {
       return null;
     }
     return _recurringExecutionMode;

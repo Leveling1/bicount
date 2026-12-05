@@ -53,7 +53,15 @@ extension on TransactionRepositoryImpl {
         previousTransaction.tid,
       );
       final resolvedSplits = splitResolver.resolve(transaction);
-      final partyTransactionType = _resolvePartyTransactionType(transaction);
+      final storedOriginId =
+          currentRecord?.originId ?? previousTransaction.originId;
+      final canConvertBaseTransaction =
+          storedOriginId == null || storedOriginId.isEmpty;
+      // A derived row, such as a plan occurrence, keeps its own type: the
+      // form sends the plain expense or income type for it.
+      final partyTransactionType = canConvertBaseTransaction
+          ? _resolvePartyTransactionType(transaction)
+          : currentRecord?.type ?? previousTransaction.type;
       if (resolvedSplits.length != 1) {
         throw MessageFailure(
           message: 'Edit this transaction with one beneficiary only.',
@@ -73,10 +81,6 @@ extension on TransactionRepositoryImpl {
         resolvedParties: resolvedParties,
       );
 
-      final storedOriginId =
-          currentRecord?.originId ?? previousTransaction.originId;
-      final canConvertBaseTransaction =
-          storedOriginId == null || storedOriginId.isEmpty;
       if (!canConvertBaseTransaction &&
           (transaction.isDebt || transaction.isRecurring)) {
         throw MessageFailure(

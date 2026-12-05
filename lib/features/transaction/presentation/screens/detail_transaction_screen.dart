@@ -16,6 +16,7 @@ import 'package:bicount/features/debt/presentation/bloc/debt_bloc.dart';
 import 'package:bicount/features/debt/presentation/widgets/debt_contract_form.dart';
 import 'package:bicount/features/debt/presentation/screens/debt_screen_helpers.dart';
 import 'package:bicount/features/main/presentation/bloc/main_bloc.dart';
+import 'package:bicount/features/recurring_fundings/data/models/recurring_transfert.model.dart';
 import 'package:bicount/features/recurring_fundings/data/repositories/recurring_transfert_repository_impl.dart';
 import 'package:bicount/features/recurring_fundings/presentation/bloc/recurring_transfert_bloc.dart';
 import 'package:bicount/features/planned_payments/domain/entities/transaction_occurrence_entity.dart';

@@ -5,17 +5,20 @@ extension on _DetailTransactionScreenState {
     if (detail.type == TransactionTypes.walletTransferCode) {
       return WalletTransferEdit(transfer: detail);
     }
+    final linkedPlan = _linkedPlan(context, detail);
     final editForm = TransactionTypes.isIncomeType(detail.type)
         ? IncomeForm(
             user: widget.transaction.user,
             friends: widget.transaction.friends,
             initialTransaction: detail,
+            linkedPlan: linkedPlan,
             onCompleted: () => Navigator.of(context).maybePop(),
           )
         : ExpenseForm(
             user: widget.transaction.user,
             friends: widget.transaction.friends,
             initialTransaction: detail,
+            linkedPlan: linkedPlan,
             onCompleted: () => Navigator.of(context).maybePop(),
           );
     return Column(

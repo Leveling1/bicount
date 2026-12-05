@@ -11,11 +11,14 @@ class CustomChoiceChip extends StatelessWidget {
 
   final String label;
   final bool selected;
-  final ValueChanged<bool> onSelected;
+
+  /// Null shows the chip disabled.
+  final ValueChanged<bool>? onSelected;
 
   @override
   Widget build(BuildContext context) {
     return BicountPressable.control(
+      enabled: onSelected != null,
       child: ChoiceChip(
         label: Text(label),
         selected: selected,

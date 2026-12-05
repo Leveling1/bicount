@@ -104,6 +104,25 @@ extension on _DetailTransactionScreenState {
     return null;
   }
 
+  /// Recurring plan [detail] is an occurrence of, when known locally.
+  RecurringTransfertModel? _linkedPlan(
+    BuildContext context,
+    TransactionEntity detail,
+  ) {
+    final originId = detail.originId;
+    final mainState = context.read<MainBloc>().state;
+    if (originId == null || originId.isEmpty || mainState is! MainLoaded) {
+      return null;
+    }
+
+    for (final plan in mainState.startData.recurringTransferts) {
+      if (plan.recurringTransfertId == originId) {
+        return plan;
+      }
+    }
+    return null;
+  }
+
   bool get _isDebtRepayment {
     final originId = widget.transaction.transactionDetail.originId;
     if (originId == null || originId.isEmpty) {

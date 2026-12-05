@@ -114,11 +114,9 @@ extension _ExpenseFormSubmission on _ExpenseFormState {
         transactionType: transactionFormType,
         splitMode: _isEditing ? TransactionSplitMode.equal : _splitMode,
         splits: _buildSplitInputs(),
-        isRecurring: _isRecurring && !_isDebt,
-        recurringFrequency: _isRecurring && !_isDebt
-            ? _recurringFrequency
-            : null,
-        recurringTypeId: _isRecurring && !_isDebt ? _recurringTypeId : null,
+        isRecurring: _sendsRecurring,
+        recurringFrequency: _sendsRecurring ? _recurringFrequency : null,
+        recurringTypeId: _sendsRecurring ? _recurringTypeId : null,
         recurringExecutionMode: _selectedRecurringExecutionMode,
         recurringReminderEnabled: _selectedRecurringReminderEnabled,
         isDebt: _isDebt,

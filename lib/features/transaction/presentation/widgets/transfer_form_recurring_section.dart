@@ -1,10 +1,8 @@
 import 'package:bicount/core/animations/bicount_pressable.dart';
-import 'package:bicount/core/constants/subscription_const.dart';
-import 'package:bicount/core/constants/transaction_types.dart';
 import 'package:bicount/core/localization/l10n_extensions.dart';
 import 'package:bicount/core/themes/app_dimens.dart';
-import 'package:bicount/core/widgets/custom_choice_chip.dart';
 import 'package:bicount/features/transaction/presentation/widgets/transfer_form_execution_section.dart';
+import 'package:bicount/features/transaction/presentation/widgets/transfer_form_recurring_selectors.dart';
 import 'package:flutter/material.dart';
 
 /// Recurring toggle + animated frequency / type selectors shared by both
@@ -32,6 +30,9 @@ class TransferFormRecurringSection extends StatelessWidget {
   final ValueChanged<int> onFrequencyChanged;
   final ValueChanged<int> onTypeChanged;
   final String subtitle;
+
+  /// False shows the switch and every option read-only, as for an
+  /// occurrence of an existing plan.
   final bool enabled;
 
   /// Execution-mode switches. Null when the plan type has a fixed mode.
@@ -64,6 +65,7 @@ class TransferFormRecurringSection extends StatelessWidget {
           alignment: Alignment.topCenter,
           child: isRecurring
               ? _RecurringOptions(
+                  enabled: enabled,
                   frequency: frequency,
                   recurringTypeId: recurringTypeId,
                   executionControls: executionControls,
@@ -80,6 +82,7 @@ class TransferFormRecurringSection extends StatelessWidget {
 
 class _RecurringOptions extends StatelessWidget {
   const _RecurringOptions({
+    required this.enabled,
     required this.frequency,
     required this.recurringTypeId,
     required this.typeOptions,
@@ -88,6 +91,7 @@ class _RecurringOptions extends StatelessWidget {
     this.executionControls,
   });
 
+  final bool enabled;
   final int frequency;
   final int recurringTypeId;
   final List<int> typeOptions;
@@ -104,97 +108,22 @@ class _RecurringOptions extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _FrequencySelector(
+          TransferFormFrequencySelector(
             selected: frequency,
-            onChanged: onFrequencyChanged,
+            onChanged: enabled ? onFrequencyChanged : null,
           ),
           AppDimens.spacerMedium,
-          _TypeSelector(
+          TransferFormTypeSelector(
             selected: recurringTypeId,
             options: typeOptions,
-            onChanged: onTypeChanged,
+            onChanged: enabled ? onTypeChanged : null,
           ),
           if (controls != null) ...[
             AppDimens.spacerMedium,
-            TransferFormExecutionSection(controls: controls),
+            TransferFormExecutionSection(controls: controls, enabled: enabled),
           ],
         ],
       ),
-    );
-  }
-}
-
-class _FrequencySelector extends StatelessWidget {
-  const _FrequencySelector({required this.selected, required this.onChanged});
-
-  final int selected;
-  final ValueChanged<int> onChanged;
-
-  static const _frequencies = [
-    Frequency.weekly,
-    Frequency.monthly,
-    Frequency.quarterly,
-    Frequency.yearly,
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          context.l10n.recurringFrequencyLabel,
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
-        Wrap(
-          spacing: AppDimens.spacingSmall,
-          children: _frequencies.map((freq) {
-            final isSelected = freq == selected;
-            return CustomChoiceChip(
-              label: context.frequencyLabel(freq),
-              selected: isSelected,
-              onSelected: (_) => onChanged(freq),
-            );
-          }).toList(),
-        ),
-      ],
-    );
-  }
-}
-
-class _TypeSelector extends StatelessWidget {
-  const _TypeSelector({
-    required this.selected,
-    required this.options,
-    required this.onChanged,
-  });
-
-  final int selected;
-  final List<int> options;
-  final ValueChanged<int> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    if (options.length <= 1) return const SizedBox.shrink();
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          context.l10n.recurringTypeLabel,
-          style: Theme.of(context).textTheme.bodyMedium,
-        ),
-        Wrap(
-          spacing: AppDimens.spacingSmall,
-          children: options.map((typeId) {
-            return CustomChoiceChip(
-              label: TransactionTypes.typeLabel(context, typeId),
-              selected: typeId == selected,
-              onSelected: (_) => onChanged(typeId),
-            );
-          }).toList(),
-        ),
-      ],
     );
   }
 }

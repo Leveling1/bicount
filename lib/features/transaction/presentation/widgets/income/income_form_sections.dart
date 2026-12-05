@@ -6,7 +6,6 @@ extension _IncomeFormSections on _IncomeFormState {
     required TransactionState state,
     required List<String> friendNames,
     required SplitPreviewResult splitPreview,
-    required bool canEditAllFields,
   }) {
     return Column(
       children: [
@@ -23,13 +22,11 @@ extension _IncomeFormSections on _IncomeFormState {
             ),
           ),
         ],
-        if (canEditAllFields) ...[
-          AppDimens.spacerMedium,
-          TransferFormPartySection(
-            senderController: _sender,
-            friendNames: friendNames,
-          ),
-        ],
+        AppDimens.spacerMedium,
+        TransferFormPartySection(
+          senderController: _sender,
+          friendNames: friendNames,
+        ),
         _buildPrimaryFields(context, friendNames),
         AppDimens.spacerExtraLarge,
         CustomButton(
@@ -53,14 +50,12 @@ extension _IncomeFormSections on _IncomeFormState {
           isDate: true,
           label: context.l10n.commonWhen,
         ),
-        if (canEditAllFields) ...[
-          AppDimens.spacerMedium,
-          CustomFormField(
-            controller: _name,
-            label: context.l10n.commonTitle,
-            hint: context.l10n.transferEnterTransactionName,
-          ),
-        ],
+        AppDimens.spacerMedium,
+        CustomFormField(
+          controller: _name,
+          label: context.l10n.commonTitle,
+          hint: context.l10n.transferEnterTransactionName,
+        ),
         AppDimens.spacerMedium,
         CustomFormField(
           controller: _note,
@@ -90,7 +85,7 @@ extension _IncomeFormSections on _IncomeFormState {
             ),
           ),
         ],
-        if (canEditAllFields && !_isDebt) ...[
+        if ((canEditAllFields || _isRecurring) && !_isDebt) ...[
           AppDimens.spacerMedium,
           SmoothInsert(
             visible: !_isDebt,
@@ -147,7 +142,6 @@ extension _IncomeFormSections on _IncomeFormState {
             state: state,
             friendNames: friendNames,
             splitPreview: splitPreview,
-            canEditAllFields: canEditAllFields,
           ),
         );
       },

@@ -30,9 +30,16 @@ class TransferFormExecutionControls {
 }
 
 class TransferFormExecutionSection extends StatelessWidget {
-  const TransferFormExecutionSection({super.key, required this.controls});
+  const TransferFormExecutionSection({
+    super.key,
+    required this.controls,
+    this.enabled = true,
+  });
 
   final TransferFormExecutionControls controls;
+
+  /// False shows both switches read-only.
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -41,9 +48,10 @@ class TransferFormExecutionSection extends StatelessWidget {
     return Column(
       children: [
         BicountPressable.control(
+          enabled: enabled,
           child: SwitchListTile.adaptive(
             value: controls.requiresConfirmation,
-            onChanged: controls.onRequiresConfirmationChanged,
+            onChanged: enabled ? controls.onRequiresConfirmationChanged : null,
             title: Text(
               controls.confirmationTitle,
               style: textTheme.bodyMedium,
@@ -56,9 +64,10 @@ class TransferFormExecutionSection extends StatelessWidget {
           ),
         ),
         BicountPressable.control(
+          enabled: enabled,
           child: SwitchListTile.adaptive(
             value: controls.reminderEnabled,
-            onChanged: controls.onReminderChanged,
+            onChanged: enabled ? controls.onReminderChanged : null,
             title: Text(controls.reminderTitle, style: textTheme.bodyMedium),
             subtitle: Text(
               controls.requiresConfirmation

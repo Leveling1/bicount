@@ -18,7 +18,9 @@ import 'package:bicount/core/widgets/custom_form_text_field.dart';
 import 'package:bicount/features/authentification/data/models/user.model.dart';
 import 'package:bicount/features/main/data/models/friends.model.dart';
 import 'package:bicount/features/transaction/domain/entities/create_transaction_request_entity.dart';
+import 'package:bicount/features/recurring_fundings/data/models/recurring_transfert.model.dart';
 import 'package:bicount/features/transaction/domain/entities/transaction_entity.dart';
+import 'package:bicount/features/transaction/domain/services/recurring_edit_prefill.dart';
 import 'package:bicount/features/transaction/domain/services/transaction_split_resolver.dart';
 import 'package:bicount/features/transaction/presentation/widgets/split_preview_result.dart';
 import 'package:bicount/features/transaction/presentation/widgets/transfer_form_debt_section.dart';
@@ -48,6 +50,7 @@ class IncomeForm extends StatefulWidget {
     required this.user,
     required this.friends,
     this.initialTransaction,
+    this.linkedPlan,
     this.prefilledFriend,
     this.onCompleted,
   });
@@ -55,6 +58,9 @@ class IncomeForm extends StatefulWidget {
   final UserModel? user;
   final List<FriendsModel> friends;
   final TransactionEntity? initialTransaction;
+
+  /// Plan [initialTransaction] is an occurrence of, shown read-only.
+  final RecurringTransfertModel? linkedPlan;
   final FriendsModel? prefilledFriend;
   final VoidCallback? onCompleted;
 

@@ -96,15 +96,13 @@ extension _IncomeFormSubmission on _IncomeFormState {
         transactionType: transactionFormType,
         splitMode: TransactionSplitMode.equal,
         splits: _buildSplitInputs(),
-        isRecurring: _isRecurring && !_isDebt,
-        recurringFrequency: _isRecurring && !_isDebt
-            ? _recurringFrequency
-            : null,
-        recurringTypeId: _isRecurring && !_isDebt ? _recurringTypeId : null,
-        recurringExecutionMode: _isRecurring && !_isDebt
+        isRecurring: _sendsRecurring,
+        recurringFrequency: _sendsRecurring ? _recurringFrequency : null,
+        recurringTypeId: _sendsRecurring ? _recurringTypeId : null,
+        recurringExecutionMode: _sendsRecurring
             ? _recurringExecutionMode
             : null,
-        recurringReminderEnabled: _isRecurring && !_isDebt
+        recurringReminderEnabled: _sendsRecurring
             ? _recurringReminderEnabled
             : null,
         isDebt: _isDebt,
